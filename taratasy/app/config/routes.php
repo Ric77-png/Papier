@@ -27,4 +27,7 @@ $router->group('', function (Router $router) use ($config) {
             $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
         });
     }
+    $router->get('/hello', function () {
+        echo 'Hello World!';
+    });
 }, [SecurityHeadersMiddleware::class]);
