@@ -63,12 +63,15 @@ Anjasoa : regles de travail
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] FlightPHP installé
+- [x] Une première route répond dans le navigateur
+- [x] Choix de départ : ~~minimal~~ / squelette (barrer la mention inutile)
+- [x] Le rôle de chaque dossier ou fichier principal est compris
 
-**Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
+**Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**  
+Le navigateur envoie une requête à une URL (ex. http://localhost:8000/hello).  
+Flight reçoit la requête et recherche dans les routes celle qui correspond au chemin demandé.  
+Si une route correspond, Flight exécute la fonction associée et renvoie une réponse au client.  
 
 …
 
