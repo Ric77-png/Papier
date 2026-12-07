@@ -7,9 +7,9 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | RAKOTONIMARO Roger Ricardo |
+| Membre 1 (nom, prénom) | Ric77-png |
 | ETU 1 (numéro étudiant du membre 1) | 4308 |
-| Membre 2 (nom, prénom) | RAZAFINDRALAMBO Anjasoa Marcelle |
+| Membre 2 (nom, prénom) | Anjasoa06 |
 | ETU 2 (numéro étudiant du membre 2) | 4369 |
 | Contexte choisi (gargote, papeterie, autre) |papeterie|
 | Nom du projet | Taratasy |
