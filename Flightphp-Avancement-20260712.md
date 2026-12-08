@@ -120,8 +120,8 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 ## Étape 5 : Modèle de données et base SQLite
 
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
+- [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [x] Fichier `schema.sql` écrit
 - [ ] Fichier `seed.sql` avec des données de démonstration
 - [ ] Base SQLite créée à partir des scripts
 - [ ] Connexion PDO fonctionnelle
@@ -292,7 +292,6 @@ Le panier est conservé dans la session PHP.
 
 …
 
-**Difficultés rencontrées :** definition des attributs des entites et de leurs contraintes
 
 ---
 
