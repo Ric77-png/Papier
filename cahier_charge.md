@@ -1,1 +1,1 @@
-Application de gestion de papeterie (ventes, stock, fournisseurs) dont: gestion des articles en CRUD, Gestion du stock, Ventes(commandes des clients, Gestion des fournisseurs, authentification et roles)
+Application de gestion de papeterie (ventes, stock, fournisseurs, etc...) dont: gestion des articles en CRUD, Gestion du stock, Ventes(commandes des clients, Gestion des fournisseurs, authentification et roles)
