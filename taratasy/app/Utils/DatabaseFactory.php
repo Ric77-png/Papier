@@ -28,6 +28,7 @@ final class DatabaseFactory
      *
      * @throws InvalidArgumentException When driver is empty or unsupported
      */
+
     public static function create(Config $config): SimplePdo
     {
         $driver = strtolower((string) $config->get('database.driver', ''));
@@ -48,13 +49,22 @@ final class DatabaseFactory
             PDO::ATTR_EMULATE_PREPARES => false,
         ];
 
-        return new SimplePdo(
+        // Création de la connexion
+        $db = new SimplePdo(
             $dsn,
             $user !== null && $user !== '' ? (string) $user : null,
             $password !== null ? (string) $password : null,
             $options
         );
+
+        // Activation des clés étrangères pour SQLite
+        if ($driver === 'sqlite') {
+            $db->exec('PRAGMA foreign_keys = ON');
+        }
+
+        return $db;
     }
+
 
     private static function buildDsn(Config $config, string $driver): string
     {
