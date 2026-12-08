@@ -81,7 +81,7 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 
 - [x] Cahier des charges lu par les deux membres
 - [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -112,8 +112,8 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 **Pistes de recherche traitées :**
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
-|---|---|---|
-| … | … | … |
+|Structurer une app FlightPHP|squelette recupéré dans terminal(flightphp/skeleton), point d'entrée dans: public/index.php, routes dans: app/config/routes.php, il y a les controllers et views dans app/controller et app/vue, l'injection des dépendances se fait via le constructeur des controleurs|Docs FlightPHP/ packagist|
+| Sécuriser l'authentification|Ne jamais stocker de mot de passe en clair donc il faut dans inscription: password_hash($mdp, PASSWORD_DEFAULT) ,  dans connexion : password_verify($mdp, $hash) et stocker ensuite user_id et role dans $_SESSION| Bonnes pratiques PHP |
 
 ---
 
