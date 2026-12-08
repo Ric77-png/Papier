@@ -80,14 +80,34 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 ## Étape 4 : Cahier des charges et note de recherche
 
 - [x] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Consulter le catalogue | Oui | Oui | Oui | Oui |
+| Rechercher un produit | Oui | Oui | Oui | Oui |
+| Consulter les détails d'un produit | Oui | Oui | Oui | Oui |
+| Créer un compte | Oui | Non | Non | Non |
+| Se connecter | Oui | Oui | Oui | Oui |
+| Modifier son profil | Non | Oui | Oui | Oui |
+| Ajouter un produit au panier | Non | Oui | Non | Non |
+| Passer une commande | Non | Oui | Non | Non |
+| Consulter ses commandes | Non | Oui | Non | Non |
+| Annuler une commande | Non | Oui (si autorisé) | Oui | Oui |
+| Gérer les commandes | Non | Non | Oui | Oui |
+| Ajouter un produit | Non | Non | Oui | Oui |
+| Modifier un produit | Non | Non | Oui | Oui |
+| Supprimer un produit | Non | Non | Oui | Oui |
+| Gérer les catégories | Non | Non | Oui | Oui |
+| Gérer les stocks | Non | Non | Oui | Oui |
+| Consulter les statistiques | Non | Non | Oui | Oui |
+| Gérer les utilisateurs | Non | Non | Non | Oui |
+| Gérer les gestionnaires | Non | Non | Non | Oui |
+| Gérer les rôles et permissions | Non | Non | Non | Oui |
+| Configurer l'application | Non | Non | Non | Oui |
 
 **Pistes de recherche traitées :**
 
