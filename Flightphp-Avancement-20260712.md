@@ -292,7 +292,7 @@ Le panier est conservé dans la session PHP.
 
 …
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** definition des attributs des entites et de leurs contraintes
 
 ---
 
