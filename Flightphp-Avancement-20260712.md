@@ -119,7 +119,7 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
+- [x] Attributs, types, clés et contraintes définis pour chaque entité
 - [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
 - [ ] Fichier `schema.sql` écrit
 - [ ] Fichier `seed.sql` avec des données de démonstration
@@ -127,6 +127,168 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 - [ ] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
+
+### 1. Utilisateur
+
+Représente les personnes qui utilisent l'application : clients, gestionnaires et administrateurs.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| nom | TEXT | NOT NULL |
+| prenom | TEXT | NOT NULL |
+| email | TEXT | NOT NULL UNIQUE |
+| mot_de_passe | TEXT | NOT NULL |
+| telephone | TEXT | NULL |
+| role | TEXT | NOT NULL, CHECK (role IN ('utilisateur', 'gestionnaire', 'administrateur')) |
+| date_creation | TEXT | NOT NULL |
+| actif | INTEGER | NOT NULL DEFAULT 1, CHECK (actif IN (0, 1)) |
+
+**Choix importants :**
+- L'adresse email doit être unique.
+- Le mot de passe est enregistré sous forme de hash.
+- Le rôle détermine les permissions de l'utilisateur.
+- Suppression logique grâce à l'attribut `actif`.
+
+### 2. Categorie
+
+Représente les différentes catégories de produits de la papeterie.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| nom | TEXT | NOT NULL UNIQUE |
+| description | TEXT | NULL |
+| actif | INTEGER | NOT NULL DEFAULT 1, CHECK (actif IN (0, 1)) |
+
+**Choix importants :**
+- Le nom d'une catégorie doit être unique.
+- Une catégorie contenant des produits ne doit pas être supprimée physiquement.
+- Suppression logique grâce à l'attribut `actif`.
+
+### 3. Produit
+
+Représente les articles disponibles dans la papeterie.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| categorie_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Categorie(id) |
+| nom | TEXT | NOT NULL |
+| description | TEXT | NULL |
+| reference | TEXT | UNIQUE |
+| prix | INTEGER | NOT NULL, CHECK (prix >= 0) |
+| quantite_stock | INTEGER | NOT NULL DEFAULT 0, CHECK (quantite_stock >= 0) |
+| seuil_alerte | INTEGER | NOT NULL DEFAULT 5, CHECK (seuil_alerte >= 0) |
+| image | TEXT | NULL |
+| actif | INTEGER | NOT NULL DEFAULT 1, CHECK (actif IN (0, 1)) |
+
+**Choix importants :**
+- Chaque produit appartient à une catégorie.
+- Le prix est stocké en Ariary sous forme d'entier.
+- La quantité en stock ne peut pas être négative.
+- Une alerte est déclenchée lorsque le stock atteint ou passe sous le seuil défini.
+- Suppression logique grâce à l'attribut `actif`.
+
+### 4. Commande
+
+Représente une commande effectuée par un utilisateur.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| utilisateur_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Utilisateur(id) |
+| date_commande | TEXT | NOT NULL |
+| montant_total | INTEGER | NOT NULL, CHECK (montant_total >= 0) |
+| statut | TEXT | NOT NULL, CHECK (statut IN ('en_attente', 'validee', 'en_preparation', 'terminee', 'annulee')) |
+
+**Choix importants :**
+- Une commande appartient à un seul utilisateur.
+- Une commande contient une ou plusieurs lignes de commande.
+- Les statuts permettent de suivre l'évolution de la commande.
+- Une commande ne doit pas être supprimée physiquement afin de conserver l'historique.
+- Le stock est diminué lors de la validation de la commande.
+- En cas d'annulation après validation, les quantités sont remises en stock.
+
+### 5. LigneCommande
+
+Représente les produits et leurs quantités dans une commande.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| commande_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Commande(id) |
+| produit_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Produit(id) |
+| quantite | INTEGER | NOT NULL, CHECK (quantite > 0) |
+| prix_unitaire | INTEGER | NOT NULL, CHECK (prix_unitaire >= 0) |
+| sous_total | INTEGER | NOT NULL, CHECK (sous_total >= 0) |
+
+**Choix importants :**
+- Chaque ligne appartient à une seule commande.
+- Chaque ligne concerne un seul produit.
+- Le prix unitaire est conservé au moment de l'achat pour préserver l'historique.
+- Les lignes de commande sont conservées avec leur commande.
+- Les produits référencés ne doivent pas être supprimés physiquement.
+
+### 6. MouvementStock
+
+Permet de conserver l'historique des entrées et sorties de stock.
+
+| Attribut | Type SQLite | Contraintes |
+|---|---|---|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| produit_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Produit(id) |
+| utilisateur_id | INTEGER | NOT NULL, FOREIGN KEY REFERENCES Utilisateur(id) |
+| type_mouvement | TEXT | NOT NULL, CHECK (type_mouvement IN ('entree', 'sortie')) |
+| quantite | INTEGER | NOT NULL, CHECK (quantite > 0) |
+| motif | TEXT | NULL |
+| date_mouvement | TEXT | NOT NULL |
+
+**Choix importants :**
+- Chaque mouvement concerne un produit.
+- Chaque mouvement est effectué par un utilisateur autorisé.
+- Une entrée augmente la quantité disponible.
+- Une sortie diminue la quantité disponible.
+- Chaque mouvement est conservé pour assurer la traçabilité du stock.
+- Suppression physique interdite.
+
+### Gestion du panier
+
+Le panier est conservé dans la session PHP.
+
+**Choix importants :**
+- Aucun compte utilisateur n'est nécessaire pour stocker temporairement le panier en session.
+- Les produits et leurs quantités sont conservés pendant la navigation.
+- Lors de la validation, les données du panier sont enregistrées dans `Commande` et `LigneCommande`.
+- Le stock est vérifié à nouveau avant la validation définitive.
+
+### Relations entre les entités
+
+- Un utilisateur peut effectuer plusieurs commandes.
+- Une catégorie peut contenir plusieurs produits.
+- Un produit appartient à une seule catégorie.
+- Une commande contient plusieurs lignes de commande.
+- Une ligne de commande concerne un seul produit.
+- Un produit peut avoir plusieurs mouvements de stock.
+- Un utilisateur peut effectuer plusieurs mouvements de stock.
+
+### Gestion des stocks et des commandes
+
+- Lorsqu'une commande est validée, les quantités correspondantes sont retirées du stock.
+- Lorsqu'une commande validée est annulée, les quantités sont restituées.
+- Chaque entrée et sortie de stock est enregistrée dans `MouvementStock`.
+- Les opérations de modification du stock et d'enregistrement des mouvements sont effectuées dans une transaction SQLite.
+- Une commande terminée ne peut plus être annulée automatiquement.
+
+### Contraintes générales
+
+- Toutes les clés primaires sont des identifiants auto-incrémentés.
+- Les clés étrangères garantissent l'intégrité des relations.
+- Les clés étrangères SQLite sont activées avec `PRAGMA foreign_keys = ON`.
+- Les dates sont stockées au format ISO 8601 (`YYYY-MM-DD HH:MM:SS`).
+- Les suppressions logiques sont privilégiées pour les utilisateurs, catégories et produits.
+- Les commandes, lignes de commande et mouvements de stock sont conservés pour préserver l'historique.
+- Les montants sont stockés en Ariary sous forme d'entiers pour éviter les erreurs de calcul liées aux nombres décimaux.
 
 …
 
