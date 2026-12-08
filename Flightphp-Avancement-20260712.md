@@ -122,7 +122,7 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 - [x] Attributs, types, clés et contraintes définis pour chaque entité
 - [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
 - [x] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
+- [x] Fichier `seed.sql` avec des données de démonstration
 - [ ] Base SQLite créée à partir des scripts
 - [ ] Connexion PDO fonctionnelle
 
