@@ -29,7 +29,7 @@ return [
         'dbname' => '',
         'user' => '',
         'password' => '',
-        'file_path' => dirname(__DIR__, 2) . '/taratasy.db',
+        'file_path' => dirname(__DIR__, 2) . '/database.sqlite',
         'charset' => 'utf8mb4',
     ],
     'session' => [
