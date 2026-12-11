@@ -124,8 +124,8 @@ Si une route correspond, Flight exécute la fonction associée et renvoie une r�
 - [x] Fichier `schema.sql` écrit
 <<<<<<< HEAD
 - [x] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Base SQLite créée à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
@@ -297,21 +297,27 @@ Le panier est conservé dans la session PHP.
 ---
 
 ## Étape 6 : Première entité de bout en bout (clients)
-
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Liste | [x] | 10/12/26 | 4308 |
+| Pagination | [x] | 10/12/26 | 4308 |
+| Détail | [x] |10/12/26 | 4308 |
+| Page 404 pour un identifiant inexistant | [x] | 10/12/26 | 4308 |
+| Formulaire de création avec validation côté serveur | [x] | 10/12/26 | 4308 |
+| Modification | [x] | 10/12/26 | 4308 |
+| Suppression avec confirmation | [x] | 10/12/26 | 4308 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
+-Pour la liste, Dans ClientController, apres le routage dirigé vers le controller , on met 10 par page et la pagination se fait avec LIMIT et OFFSET, on compte le total pour savoir combien de pages a afficher et recuperer que les 10 clients de la page courante.
 
+-Pour le détail, toujours dans client controller, on execute le requete qui pointe son id, role et actif et pour le 404 , utilisation de la methode notFound() pour afficher la page 404
+
+-Pour la création avec validation, le route /clients/create c'est pour afficher le formulaire et /clients pour traiter l'envoi et dans la fonction store, on a la validation coté serveur en rendant le nom obligatoire, etc... , reafficher les erreurs en cas d'erreurs.
+
+Pour la modification, update a le meme role que store mais avec un UPDATE et une vérification que le client existait
+
+Suppression : Logique (champ actif) pour préserver l'intégrité référentielle avec les commandes.
 …
-
 ---
 
 ## Étape 7 : Authentification et rôles

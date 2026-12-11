@@ -22,8 +22,6 @@ use flight\debug\tracy\TracyExtensionLoader;
 use flight\Engine;
 use flight\Session;
 use Tracy\Debugger;
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
 
 // Runway loads config.php then services.php for config:get/set. No Engine yet.
 if (!isset($app) || !($app instanceof Engine) || !($config instanceof Config)) {
@@ -63,33 +61,43 @@ if (DatabaseFactory::isEnabled($config)) {
 }
 
 // ---------------------------------------------------------------------------
-// Twig
+// Vues PHP natives (remplace Twig)
 // ---------------------------------------------------------------------------
 $viewsPath = $projectRoot . $ds . 'app' . $ds . 'views';
-$twigCache = $projectRoot . $ds . 'app' . $ds . 'cache' . $ds . 'twig';
-if (!is_dir($twigCache)) {
-    mkdir($twigCache, 0775, true);
-}
 
-$loader = new FilesystemLoader($viewsPath);
-$twig = new Environment($loader, [
-    'cache' => $config->isDebug() ? false : $twigCache,
-    'debug' => $config->isDebug(),
-    'auto_reload' => $config->isDebug(),
-]);
+// Map Flight render → moteur PHP natif
+// Usage : $app->render('clients/index', ['clients' => $clients])
+// Charge app/views/clients/index.php et extrait les variables du tableau $data
+$app->map('render', function (string $template, array $data = []) use ($app, $viewsPath) {
+    // Enlever une éventuelle extension .php ou .twig déjà présente
+    $template = preg_replace('/\.(php|twig)$/', '', $template);
 
-$twig->addGlobal('csp_nonce', $nonce);
-$twig->addGlobal('app_env', $config->env());
-// Always trailing slash so {{ base_url }}posts joins correctly under subpaths
-$twig->addGlobal('base_url', $config->baseUrl());
+    $file = $viewsPath . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $template) . '.php';
 
-// Map Flight render → Twig (single documented view path)
-$app->map('render', function (string $template, array $data = []) use ($app, $twig) {
-    // Allow "welcome" or "welcome.twig"
-    if (substr($template, -5) !== '.twig') {
-        $template .= '.twig';
+    if (!is_file($file)) {
+        throw new RuntimeException("Vue introuvable : {$file}");
     }
-    $app->response()->write($twig->render($template, $data));
+
+    // Extraire les variables pour qu'elles soient accessibles dans la vue
+    extract($data, EXTR_SKIP);
+
+    // Capturer la sortie de la vue
+    ob_start();
+    require $file;
+    $content = ob_get_clean();
+
+    // Écrire dans la réponse Flight
+    $app->response()->write($content);
+});
+
+// Variables globales accessibles dans toutes les vues (comme les globals Twig)
+// On les injecte via une fonction helper que les vues peuvent appeler si besoin.
+$app->map('view_globals', function () use ($config, $nonce) {
+    return [
+        'app_env'  => $config->env(),
+        'base_url' => $config->baseUrl(),
+        'csp_nonce' => $nonce,
+    ];
 });
 
 // ---------------------------------------------------------------------------
@@ -118,7 +126,6 @@ $container = new Dice();
 $substitutions = [
     Engine::class => $app,
     Config::class => $config,
-    Environment::class => $twig,
     Session::class => $session,
 ];
 
@@ -132,7 +139,6 @@ $container = $container->addRule('*', [
 
 // Shared rules for classes resolved by name (belt + suspenders)
 $container = $container->addRule(Config::class, ['shared' => true]);
-$container = $container->addRule(Environment::class, ['shared' => true]);
 $container = $container->addRule(Session::class, ['shared' => true]);
 if ($db instanceof SimplePdo) {
     $container = $container->addRule(SimplePdo::class, ['shared' => true]);

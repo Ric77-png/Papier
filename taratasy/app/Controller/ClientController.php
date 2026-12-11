@@ -1,0 +1,205 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Controller\BaseController;
+
+class ClientController extends BaseController
+{
+    public function index(): void
+    {
+        $page = (int) ($this->app->request()->query['page'] ?? 1);
+        if ($page < 1) {
+            $page = 1;
+        }
+        $perPage = 10;
+        $offset = ($page - 1) * $perPage;
+
+        // Compter le total pour la pagination
+        $total = (int) $this->db->fetchField(
+            "SELECT COUNT(*) FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1"
+        );
+        $totalPages = (int) ceil($total / $perPage);
+        if ($totalPages < 1) {
+            $totalPages = 1;
+        }
+
+        // Récupérer la page demandée
+        $clients = $this->db->fetchAll(
+            "SELECT * FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom LIMIT ? OFFSET ?",
+            [$perPage, $offset]
+        );
+
+        $this->app->render('clients/index', [
+            'clients' => $clients,
+            'page' => $page,
+            'totalPages' => $totalPages,
+        ]);
+    }
+
+    public function show(string $id): void
+    {
+        $client = $this->db->fetchRow(
+            "SELECT * FROM Utilisateur WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+            [$id]
+        );
+
+        if (!$client) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->app->render('clients/show', ['client' => $client]);
+    }
+
+    public function create(): void
+    {
+        $this->app->render('clients/create', [
+            'errors' => [],
+            'old'    => [],
+        ]);
+    }
+
+    public function store(): void
+    {
+        $data = $this->app->request()->data;
+        $errors = [];
+
+        // Validation serveur
+        if (empty(trim($data['nom'] ?? ''))) {
+            $errors['nom'] = 'Le nom est obligatoire.';
+        }
+        if (empty(trim($data['prenom'] ?? ''))) {
+            $errors['prenom'] = 'Le prénom est obligatoire.';
+        }
+        if (empty($data['email'] ?? '') || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Email invalide.';
+        } elseif ($this->db->fetchField("SELECT 1 FROM Utilisateur WHERE email = ?", [$data['email']])) {
+            $errors['email'] = 'Cet email est déjà utilisé.';
+        }
+        if (empty($data['mot_de_passe'] ?? '') || strlen($data['mot_de_passe']) < 6) {
+            $errors['mot_de_passe'] = 'Le mot de passe doit faire au moins 6 caractères.';
+        }
+
+        if ($errors) {
+            $this->app->render('clients/create', ['errors' => $errors, 'old' => $data]);
+            return;
+        }
+
+        // Insertion
+        $this->db->runQuery(
+            "INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, date_creation, actif) 
+             VALUES (?, ?, ?, ?, ?, 'utilisateur', datetime('now'), 1)",
+            [
+                trim($data['nom']),
+                trim($data['prenom']),
+                $data['email'],
+                password_hash($data['mot_de_passe'], PASSWORD_DEFAULT),
+                !empty($data['telephone']) ? trim($data['telephone']) : null,
+            ]
+        );
+
+        $this->app->redirect('/clients');
+    }
+
+    public function edit(string $id): void
+    {
+        $client = $this->db->fetchRow(
+            "SELECT * FROM Utilisateur 
+             WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+            [$id]
+        );
+
+        if (!$client) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->app->render('clients/edit', [
+            'client' => $client,
+            'errors' => [],
+            'old'    => $client,
+        ]);
+    }
+
+    public function update(string $id): void
+    {
+        $client = $this->db->fetchRow(
+            "SELECT * FROM Utilisateur 
+             WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+            [$id]
+        );
+
+        if (!$client) {
+            $this->app->notFound();
+            return;
+        }
+
+        $data = $this->app->request()->data;
+        $errors = [];
+
+        // Validation serveur
+        if (empty(trim($data['nom'] ?? ''))) {
+            $errors['nom'] = 'Le nom est obligatoire.';
+        }
+        if (empty(trim($data['prenom'] ?? ''))) {
+            $errors['prenom'] = 'Le prénom est obligatoire.';
+        }
+        if (empty($data['email'] ?? '') || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Email invalide.';
+        } elseif ($data['email'] !== $client['email']) {
+            $exists = $this->db->fetchField(
+                "SELECT 1 FROM Utilisateur WHERE email = ? AND id != ?",
+                [$data['email'], $id]
+            );
+            if ($exists) {
+                $errors['email'] = 'Cet email est déjà utilisé par un autre compte.';
+            }
+        }
+        if (!empty($data['mot_de_passe']) && strlen($data['mot_de_passe']) < 6) {
+            $errors['mot_de_passe'] = 'Le mot de passe doit faire au moins 6 caractères.';
+        }
+
+        if ($errors) {
+            $this->app->render('clients/edit', [
+                'client' => $client,
+                'errors' => $errors,
+                'old'    => $data,
+            ]);
+            return;
+        }
+
+        // Requête UPDATE
+        $sql = "UPDATE Utilisateur 
+                SET nom = ?, prenom = ?, email = ?, telephone = ?";
+        $params = [
+            trim($data['nom']),
+            trim($data['prenom']),
+            $data['email'],
+            !empty($data['telephone']) ? trim($data['telephone']) : null,
+        ];
+
+        if (!empty($data['mot_de_passe'])) {
+            $sql .= ", mot_de_passe = ?";
+            $params[] = password_hash($data['mot_de_passe'], PASSWORD_DEFAULT);
+        }
+
+        $sql .= " WHERE id = ? AND role = 'utilisateur'";
+        $params[] = $id;
+
+        $this->db->runQuery($sql, $params);
+
+        $this->app->redirect('/clients');
+    }
+
+    public function destroy(string $id): void
+    {
+        $this->db->runQuery(
+            "UPDATE Utilisateur SET actif = 0 WHERE id = ? AND role = 'utilisateur'",
+            [$id]
+        );
+        $this->app->redirect('/clients');
+    }
+}
