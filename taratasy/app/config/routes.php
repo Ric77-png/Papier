@@ -1,3 +1,4 @@
+
 <?php
 
 /**
@@ -11,40 +12,51 @@
 use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Controller\ClientController;
+use App\Controller\AuthController;
 use App\Middleware\SecurityHeadersMiddleware;
+use App\Middleware\AuthMiddleware;
+use App\Middleware\RoleMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
-$router->group('', function (Router $router) use ($config) {
-    $router->get('/', [HomeController::class, 'index']);
+// ==========================================
+// ROUTES PUBLIQUES
+// ==========================================
 
-    // Posts demo requires SimplePdo (PostController). Skip when DB is disabled.
-    if (DatabaseFactory::isEnabled($config)) {
-        $router->get('/posts', [PostController::class, 'index']);
-        $router->get('/posts/@id:[0-9]+', [PostController::class, 'show']);
+$router->group('', function (Router $router) {
 
-        $router->group('/api', function (Router $router) {
-            $router->get('/posts', [PostController::class, 'apiIndex']);
-            $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
-        });
-    }
-    
-    $router->get('/hello', function () {
-        echo 'Hello World!';
-    });
-}, [SecurityHeadersMiddleware::class]);
+    // Inscription
+    $router->get('/register', [AuthController::class, 'registerForm']);
+    $router->post('/register', [AuthController::class, 'register']);
+
+    // Connexion
+    $router->get('/', [AuthController::class, 'loginForm']);
+    $router->post('/', [AuthController::class, 'login']);
+
+    // Déconnexion
+    $router->post('/logout', [AuthController::class, 'logout']);
+
+}, [
+    SecurityHeadersMiddleware::class
+]);
 
 // ==========================================
-// ROUTES CLIENTS
+// ROUTES CLIENTS (AUTHENTIFICATION REQUISE)
 // ==========================================
-// ATTENTION : /clients/create DOIT être avant /clients/@id
 
-$router->get('/clients/create', [ClientController::class, 'create']); 
-$router->post('/clients', [ClientController::class, 'store']);
+$router->group('/clients', function (Router $router) {
 
-$router->get('/clients', [ClientController::class, 'index']);
-$router->get('/clients/@id/edit', [ClientController::class, 'edit']);
-$router->post('/clients/@id', [ClientController::class, 'update']); 
-$router->post('/clients/@id/delete', [ClientController::class, 'destroy']);
+    $router->get('/create', [ClientController::class, 'create']);
+    $router->post('', [ClientController::class, 'store']);
 
-$router->get('/clients/@id', [ClientController::class, 'show']);
+    $router->get('', [ClientController::class, 'index']);
+    $router->get('/@id/edit', [ClientController::class, 'edit']);
+    $router->post('/@id', [ClientController::class, 'update']);
+    $router->post('/@id/delete', [ClientController::class, 'destroy']);
+    $router->get('/@id', [ClientController::class, 'show']);
+
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    RoleMiddleware::class
+]);

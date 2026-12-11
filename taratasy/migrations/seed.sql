@@ -8,13 +8,13 @@ BEGIN TRANSACTION;
 
 -- 1. UTILISATEURS
 INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, date_creation, actif) VALUES
-('Rakoto',  'Andry', 'admin@taratasy.mg',    '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000001', 'administrateur', '2026-01-05 08:00:00', 1),
-('Rabe',    'Soa',   'gestion1@taratasy.mg', '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000002', 'gestionnaire',   '2026-01-05 08:10:00', 1),
-('Razafy',  'Hery',  'gestion2@taratasy.mg', '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000003', 'gestionnaire',   '2026-01-05 08:20:00', 1),
-('Randria', 'Miora', 'miora@example.mg',     '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000010', 'utilisateur',    '2026-02-01 09:00:00', 1),
-('Rasoa',   'Feno',  'feno@example.mg',      '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000011', 'utilisateur',    '2026-02-10 10:30:00', 1),
-('Rakoto',  'Tiana', 'tiana@example.mg',     '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000012', 'utilisateur',    '2026-03-03 14:15:00', 1),
-('Andria',  'Lova',  'lova@example.mg',      '$2y$10$e0NR0kY3T8m1Qy5m5z7Y0eQ1s5c7x9VvL2p4Nn8Hq7Rr6Tt5Uu4Ww', '0340000013', 'utilisateur',    '2026-03-20 16:45:00', 0);
+('Rakoto',  'Andry', 'admin@taratasy.mg',    '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000001', 'administrateur', '2026-01-05 08:00:00', 1),
+('Rabe',    'Soa',   'gestion1@taratasy.mg', '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000002', 'gestionnaire',   '2026-01-05 08:10:00', 1),
+('Razafy',  'Hery',  'gestion2@taratasy.mg', '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000003', 'gestionnaire',   '2026-01-05 08:20:00', 1),
+('Randria', 'Miora', 'miora@example.mg',     '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000010', 'utilisateur',    '2026-02-01 09:00:00', 1),
+('Rasoa',   'Feno',  'feno@example.mg',      '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000011', 'utilisateur',    '2026-02-10 10:30:00', 1),
+('Rakoto',  'Tiana', 'tiana@example.mg',     '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000012', 'utilisateur',    '2026-03-03 14:15:00', 1),
+('Andria',  'Lova',  'lova@example.mg',      '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000013', 'utilisateur',    '2026-03-20 16:45:00', 0);
 
 -- 2. CATEGORIES
 INSERT INTO Categorie (nom, description, actif) VALUES
