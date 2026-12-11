@@ -14,20 +14,24 @@
     </thead>
     <tbody>
         <?php foreach ($clients as $client): ?>
-        <tr>
-            <td><?= htmlspecialchars($client['id']) ?></td>
-            <td><?= htmlspecialchars($client['nom']) ?></td>
-            <td><?= htmlspecialchars($client['prenom']) ?></td>
-            <td><?= htmlspecialchars($client['email']) ?></td>
-            <td>
-                <a href="/clients/<?= $client['id'] ?>">Voir</a>
-                <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
-                <form method="POST" action="/clients/<?= $client['id'] ?>/delete" style="display:inline;" onsubmit="return confirm('Supprimer ce client ?');">
-                    <button type="submit">Supprimer</button>
-                </form>
-            </td>
-        </tr>
+            <tr>
+                <td><?= htmlspecialchars($client['id']) ?></td>
+                <td><?= htmlspecialchars($client['nom']) ?></td>
+                <td><?= htmlspecialchars($client['prenom']) ?></td>
+                <td><?= htmlspecialchars($client['email']) ?></td>
+                <td>
+                    <a href="/clients/<?= $client['id'] ?>">Voir</a>
+                    <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
+                    <form method="POST" action="/clients/<?= $client['id'] ?>/delete" style="display:inline;"
+                        onsubmit="return confirm('Supprimer ce client ?');">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
         <?php endforeach; ?>
+        <form method="POST" action="/logout">
+            <button type="submit">Se déconnecter</button>
+        </form>
     </tbody>
 </table>
 

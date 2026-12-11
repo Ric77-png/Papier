@@ -324,15 +324,15 @@ Suppression : Logique (champ actif) pour préserver l'intégrité référentiell
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Inscription | [x] | 11-12-26 | ETU 2 |
+| Connexion avec mot de passe haché | [X] | 11-12-26  | ETU 2 |
+| Déconnexion | [x] | 11-12-26 | ETU 2 |
+| Protection des pages selon le rôle | [x] | 11-12-26 | ETU 2 |
+| Contrôle des droits sur chaque route | [x] | 11-12-26 | ETU 2 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
-
-…
+Supprimer ou modifier un client en tant de `gestionnaire` -> forbidden
+Acces direct a la page des clients via l'url `localhost:8000/clients` -> redirection direct vers la page de login 
 
 ---
 

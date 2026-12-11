@@ -1,4 +1,3 @@
-
 <?php
 
 /**
@@ -16,6 +15,7 @@ use App\Controller\AuthController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\RoleMiddleware;
+use App\Middleware\AdminMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
@@ -44,19 +44,29 @@ $router->group('', function (Router $router) {
 // ROUTES CLIENTS (AUTHENTIFICATION REQUISE)
 // ==========================================
 
+
 $router->group('/clients', function (Router $router) {
 
+    // Consultation et création : gestionnaire et administrateur
     $router->get('/create', [ClientController::class, 'create']);
     $router->post('', [ClientController::class, 'store']);
-
     $router->get('', [ClientController::class, 'index']);
-    $router->get('/@id/edit', [ClientController::class, 'edit']);
-    $router->post('/@id', [ClientController::class, 'update']);
-    $router->post('/@id/delete', [ClientController::class, 'destroy']);
     $router->get('/@id', [ClientController::class, 'show']);
+
+    // Modification et suppression : administrateur uniquement
+    $router->group('/@id', function (Router $router) {
+
+        $router->get('/edit', [ClientController::class, 'edit']);
+        $router->post('', [ClientController::class, 'update']);
+        $router->post('/delete', [ClientController::class, 'destroy']);
+
+    }, [
+        AdminMiddleware::class
+    ]);
 
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
     RoleMiddleware::class
 ]);
+

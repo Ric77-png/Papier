@@ -156,7 +156,7 @@ class AuthController extends BaseController
     $this->session->destroy($this->session->id());
 
     // Rediriger vers la connexion
-    $this->app->redirect('/login');
+    $this->app->redirect('/');
 }
 
 }
