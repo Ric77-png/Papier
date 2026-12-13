@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Controller\BaseController;
-
 class ClientController extends BaseController
 {
     public function index(): void
