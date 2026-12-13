@@ -22,16 +22,20 @@
             <td>
                 <a href="/clients/<?= $client['id'] ?>">Voir</a>
                 <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
-                <form method="POST" action="/clients/<?= $client['id'] ?>/delete" style="display:inline;" onsubmit="return confirm('Supprimer ce client ?');">
+                
+                <!-- Indicateur de chargement -->
+                <form method="POST" action="/clients/<?= $client['id'] ?>/delete" style="display:inline;" 
+                      onsubmit="if(confirm('Supprimer ce client ?')) { this.querySelector('button').disabled = true; this.querySelector('button').innerText = '...'; return true; } else { return false; }">
                     <button type="submit">Supprimer</button>
                 </form>
+                
             </td>
         </tr>
         <?php endforeach; ?>
     </tbody>
 </table>
 
-<!-- Pagination simple -->
+<!-- Pagination -->
 <div>
     <?php if ($page > 1): ?>
         <a href="/clients?page=<?= $page - 1 ?>">Précédent</a>

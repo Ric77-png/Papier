@@ -23,15 +23,15 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | Terminé | … |
-| 2 | Environnement installé | À faire | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
-| 5 | Modèle de données et base SQLite | À faire | … |
-| 6 | Première entité de bout en bout (clients) | À faire | … |
-| 7 | Authentification et rôles | À faire | … |
-| 8 | Maquettes et retours visuels | À faire | … |
-| 9 | Jalon de fin de séance | À faire | … |
+| 1 | Organisation du binôme | Terminé | 06/12/26 |
+| 2 | Environnement installé | Terminé | 06/12/26 |
+| 3 | Premier « Hello » avec Flight | Terminé | 06/12/26 |
+| 4 | Cahier des charges lu et note de recherche commencée | Terminé | 06/12/26 |
+| 5 | Modèle de données et base SQLite | Terminé | 07/12/26|
+| 6 | Première entité de bout en bout (clients) | Terminé | 10/12/26 |
+| 7 | Authentification et rôles | Terminé | 11/12/26 |
+| 8 | Maquettes et retours visuels | Terminé | 11/12/26 |
+| 9 | Jalon de fin de séance | Terminé |11/12/26 |
 
 ---
 
@@ -338,21 +338,24 @@ Suppression : Logique (champ actif) pour préserver l'intégrité référentiell
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [x] Croquis ou maquettes des écrans principaux ajoutés au dépôt
 - [ ] Messages de succès et d'erreur présents
 - [ ] État « liste vide » présent
-- [ ] Indicateur de chargement ou retour après une action
+- [x] Indicateur de chargement ou retour après une action
 
 **Décisions de design prises (couleurs, polices, composants) :** …
+- Interface sobre
+- Zones de formulaire avec fond bleu clair pour les champs obligatoires.
+- Messages d'erreur affichés en rouge sous les champs concernés.
+- Couleurs : fond blanc, en-têtes gris clair, boutons d'action sobres.
 
----
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [x] Dépôt Git propre, avec un historique de commits lisible
+- [x] `README` expliquant comment installer et lancer le projet
+- [x] Base SQLite créée par script
+- [x] Liste des clients affichée depuis la base
 
 **Adresse du dernier commit : …**
 
@@ -372,17 +375,23 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| 4308 | étapes: 1,2,4,5,6,8,9|
+| 4369 | étapes: 2,3,4,5,7 |
 
----
+--- 
 
 ## Bilan du binôme
 
 **Points réussis :** …
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :**
+Etape 8 : 
+Messages de succès et d'erreur présents et État « liste vide » présent.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** 
+Routage, fonctions flight par défaut , structure MVC de flight php, LIMIT et OFFSET
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** 
+-Ecrire les sql
+-Améliorer les compétences en routage , sur l'écriture des fonctions, les syntaxes, etc...
+-Droits sur les routes
