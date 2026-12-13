@@ -1,6 +1,7 @@
 <h1>Nouveau client</h1>
 
-<form method="POST" action="/clients">
+
+<form method="POST" action="/clients" onsubmit="return submitForm(this);">
     <div>
         <label for="nom">Nom *</label>
         <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($old['nom'] ?? '') ?>">
@@ -25,6 +26,22 @@
         <input type="password" id="mot_de_passe" name="mot_de_passe">
         <?php if (isset($errors['mot_de_passe'])): ?><span style="color:red;"><?= $errors['mot_de_passe'] ?></span><?php endif; ?>
     </div>
-    <button type="submit">Créer</button>
+    
+    <button type="submit" id="submit-btn" style="min-width: 140px;">Créer</button>
     <a href="/clients">Annuler</a>
 </form>
+
+
+<script>
+function submitForm(form) {
+    const btn = form.querySelector('#submit-btn');
+    btn.disabled = true;
+    btn.innerText = 'Création...'; 
+    
+    setTimeout(function() {
+        form.submit();
+    }, 1000);
+    
+    return false;
+}
+</script>

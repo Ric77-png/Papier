@@ -35,7 +35,7 @@
     </tbody>
 </table>
 
-<!-- Pagination simple -->
+<!-- Pagination -->
 <div>
     <?php if ($page > 1): ?>
         <a href="/clients?page=<?= $page - 1 ?>">Précédent</a>

@@ -100,6 +100,7 @@ class ClientController extends BaseController
                 !empty($data['telephone']) ? trim($data['telephone']) : null,
             ]
         );
+        
 
         $this->app->redirect('/clients');
     }
@@ -190,7 +191,8 @@ class ClientController extends BaseController
         $params[] = $id;
 
         $this->db->runQuery($sql, $params);
-
+        
+       
         $this->app->redirect('/clients');
     }
 
