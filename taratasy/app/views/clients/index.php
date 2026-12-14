@@ -32,6 +32,7 @@
         <form method="POST" action="/logout">
             <button type="submit">Se déconnecter</button>
         </form>
+        <a href="/commandes">Voir les commandes</a>
     </tbody>
 </table>
 

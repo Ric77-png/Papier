@@ -12,6 +12,7 @@ use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Controller\ClientController;
 use App\Controller\AuthController;
+use App\Controller\CommandeController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\RoleMiddleware;
@@ -70,3 +71,13 @@ $router->group('/clients', function (Router $router) {
     RoleMiddleware::class
 ]);
 
+$router->group('/commandes', function (Router $router) {
+
+    $router->get('', [CommandeController::class, 'index']);
+    $router->get('/@id', [CommandeController::class, 'show']);
+
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    RoleMiddleware::class
+]);
