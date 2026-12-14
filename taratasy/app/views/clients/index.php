@@ -45,4 +45,7 @@
     <?php if ($page < $totalPages): ?>
         <a href="/clients?page=<?= $page + 1 ?>">Suivant</a>
     <?php endif; ?>
+
+     <a href="/products">Voir les produits</a>
+     <a href="/categories">Voir les categories</a>
 </div>
