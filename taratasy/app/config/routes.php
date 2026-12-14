@@ -18,6 +18,8 @@ use App\Middleware\RoleMiddleware;
 use App\Middleware\AdminMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
+use App\Controller\ProductController;
+use App\Controller\CategoryController;
 
 // ==========================================
 // ROUTES PUBLIQUES
@@ -70,3 +72,32 @@ $router->group('/clients', function (Router $router) {
     RoleMiddleware::class
 ]);
 
+// Routes pour les produits 
+$router->group('/products', function (Router $router) {
+    $router->get('', [ProductController::class, 'index']);
+    $router->get('/create', [ProductController::class, 'create']);
+    $router->post('', [ProductController::class, 'store']);
+    
+
+    $router->get('/@id/edit', [ProductController::class, 'edit']);
+    $router->post('/@id', [ProductController::class, 'update']);
+    $router->post('/@id/delete', [ProductController::class, 'destroy']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);
+
+// Routes pour les catégories 
+$router->group('/categories', function (Router $router) {
+    $router->get('', [CategoryController::class, 'index']);
+    $router->get('/create', [CategoryController::class, 'create']);
+    $router->post('', [CategoryController::class, 'store']);
+    
+    
+    $router->get('/@id/edit', [CategoryController::class, 'edit']);
+    $router->post('/@id', [CategoryController::class, 'update']);
+    $router->post('/@id/delete', [CategoryController::class, 'destroy']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);
