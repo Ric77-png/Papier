@@ -4,10 +4,9 @@
 -- =====================================================
 PRAGMA foreign_keys = ON;
 
-BEGIN TRANSACTION;
 
 -- 1. UTILISATEURS
-INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, date_creation, actif) VALUES
+INSERT OR IGNORE INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, date_creation, actif) VALUES
 ('Rakoto',  'Andry', 'admin@taratasy.mg',    '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000001', 'administrateur', '2026-01-05 08:00:00', 1),
 ('Rabe',    'Soa',   'gestion1@taratasy.mg', '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000002', 'gestionnaire',   '2026-01-05 08:10:00', 1),
 ('Razafy',  'Hery',  'gestion2@taratasy.mg', '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000003', 'gestionnaire',   '2026-01-05 08:20:00', 1),
@@ -17,7 +16,7 @@ INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, date
 ('Andria',  'Lova',  'lova@example.mg',      '$2y$10$cHT3CKhS5Tvq5.ceGHgDau6v7vsbBXXUCcsmNZAEQ.kDPYLmTOmK6', '0340000013', 'utilisateur',    '2026-03-20 16:45:00', 0);
 
 -- 2. CATEGORIES
-INSERT INTO Categorie (nom, description, actif) VALUES
+INSERT OR IGNORE INTO Categorie (nom, description, actif) VALUES
 ('Ecriture',              'Stylos, crayons, feutres et marqueurs',            1),
 ('Papier',                'Cahiers, ramettes, blocs-notes et feuilles',       1),
 ('Classement',            'Chemises, classeurs, pochettes et boites archive', 1),
@@ -26,7 +25,7 @@ INSERT INTO Categorie (nom, description, actif) VALUES
 ('Ancienne gamme',        'Produits retires du catalogue',                     0);
 
 -- 3. PRODUITS
-INSERT INTO Produit (categorie_id, nom, description, reference, prix, quantite_stock, seuil_alerte, image, actif) VALUES
+INSERT OR IGNORE INTO Produit (categorie_id, nom, description, reference, prix, quantite_stock, seuil_alerte, image, actif) VALUES
 (1, 'Stylo bille bleu',        'Stylo bille encre bleue 0.7mm',        'STY-BLEU-001',  1500, 120, 20, NULL, 1),
 (1, 'Stylo bille rouge',       'Stylo bille encre rouge 0.7mm',       'STY-ROUGE-001', 1500,  80, 20, NULL, 1),
 (1, 'Crayon HB',               'Crayon graphite HB',                  'CRA-HB-001',     800, 200, 30, NULL, 1),
@@ -50,7 +49,7 @@ INSERT INTO Produit (categorie_id, nom, description, reference, prix, quantite_s
 -- commande 3 : 2x1500 + 1x3500 + 1x900 = 7400
 -- commande 4 : 1x12000 = 12000
 -- commande 5 : 1x4500 = 4500
-INSERT INTO Commande (utilisateur_id, date_commande, montant_total, statut) VALUES
+INSERT OR IGNORE INTO Commande (utilisateur_id, date_commande, montant_total, statut) VALUES
 (4, '2026-03-01 10:15:00',  9400, 'terminee'),
 (4, '2026-03-15 14:30:00', 18000, 'validee'),
 (5, '2026-03-18 09:05:00',  7400, 'en_preparation'),
@@ -58,7 +57,7 @@ INSERT INTO Commande (utilisateur_id, date_commande, montant_total, statut) VALU
 (6, '2026-03-25 11:20:00',  4500, 'annulee');
 
 -- 5. LIGNES DE COMMANDE (sous_total = quantite * prix_unitaire)
-INSERT INTO LigneCommande (commande_id, produit_id, quantite, prix_unitaire, sous_total) VALUES
+INSERT OR IGNORE INTO LigneCommande (commande_id, produit_id, quantite, prix_unitaire, sous_total) VALUES
 -- commande 1 (9400)
 (1,  1, 2,  1500,  3000),
 (1,  5, 1,  2500,  2500),
@@ -78,7 +77,7 @@ INSERT INTO LigneCommande (commande_id, produit_id, quantite, prix_unitaire, sou
 
 -- 6. MOUVEMENTS DE STOCK
 -- On trace les entrees initiales et les sorties liees aux commandes terminees/validees.
-INSERT INTO MouvementStock (produit_id, utilisateur_id, type_mouvement, quantite, motif, date_mouvement) VALUES
+INSERT OR IGNORE INTO MouvementStock (produit_id, utilisateur_id, type_mouvement, quantite, motif, date_mouvement) VALUES
 -- Entrees initiales (gestionnaire 2)
 ( 1, 2, 'entree', 120, 'Stock initial', '2026-01-10 09:00:00'),
 ( 2, 2, 'entree',  80, 'Stock initial', '2026-01-10 09:00:00'),
@@ -107,5 +106,3 @@ INSERT INTO MouvementStock (produit_id, utilisateur_id, type_mouvement, quantite
 ( 8, 3, 'sortie', 1, 'Commande 3', '2026-03-18 09:05:00'),
 -- Reapprovisionnement (exemple)
 (13, 2, 'entree', 20, 'Reapprovisionnement colle', '2026-03-20 08:00:00');
-
-COMMIT;

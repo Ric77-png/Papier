@@ -69,11 +69,11 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
-| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
-| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 14-12-26 | ETU 2 |
+| Création d'une commande avec plusieurs lignes | [x] | 14-12-26 | ETU 2 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [x] | 14-12-26 | ETU 2 |
+| Total de la commande recalculé à chaque modification des lignes | [x] | 14-12-26 | ETU 2 |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 14-12-26 | ETU 2 |
 | Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
 | Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |

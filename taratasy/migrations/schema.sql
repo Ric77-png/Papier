@@ -5,7 +5,6 @@
 
 PRAGMA foreign_keys = ON;
 
-BEGIN TRANSACTION;
 
 -- =====================================================
 -- 1. TABLE UTILISATEUR
@@ -170,4 +169,5 @@ CREATE INDEX IF NOT EXISTS idx_mouvement_utilisateur
 CREATE INDEX IF NOT EXISTS idx_mouvement_date
     ON MouvementStock(date_mouvement);
 
-COMMIT;
+
+
