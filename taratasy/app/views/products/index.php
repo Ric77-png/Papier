@@ -1,5 +1,7 @@
 <h1>Liste des produits</h1>
-<a href="/products/create">+ Nouveau produit</a>
+<?php if (in_array($_SESSION['role'] ?? '', ['gestionnaire', 'administrateur'], true)): ?>
+    <a href="/products/create">+ Nouveau produit</a>
+<?php endif; ?>
 
 <table border="1" style ="margin-top: 20px;">
     <thead>
@@ -29,13 +31,16 @@
                     <span style="color: green;">OK</span>
                 <?php endif; ?>
             </td>
-            <td>
-                <a href="/products/<?= $product['id'] ?>/edit">Modifier</a> 
-                <form method="POST" action="/products/<?= $product['id'] ?>/delete" style="display:inline;" 
-                      onsubmit="if(confirm('Supprimer ce produit ?')) { this.querySelector('button').disabled = true; this.querySelector('button').innerText = '...'; return true; } else { return false; }">
-                    <button type="submit">Supprimer</button>
-                </form>
-            </td>
+           <td>
+    <a href="/products/<?= $product['id'] ?>">Voir</a>
+    <?php if (in_array($_SESSION['role'] ?? '', ['gestionnaire', 'administrateur'], true)): ?>
+        <a href="/products/<?= $product['id'] ?>/edit">Modifier</a>
+        <form method="POST" action="/products/<?= $product['id'] ?>/delete" style="display:inline;"
+              onsubmit="if(confirm('Supprimer ce produit ?')) { this.querySelector('button').disabled = true; this.querySelector('button').innerText = '...'; return true; } else { return false; }">
+            <button type="submit">Supprimer</button>
+        </form>
+    <?php endif; ?>
+</td>
         </tr>
         <?php endforeach; ?>
     </tbody>

@@ -83,32 +83,38 @@ $router->group('/commandes', function (Router $router) {
     AuthMiddleware::class,
     RoleMiddleware::class
 ]);
-// Routes pour les produits 
+// Routes produits : lecture pour tous les connectés
 $router->group('/products', function (Router $router) {
     $router->get('', [ProductController::class, 'index']);
+    $router->get('/@id', [ProductController::class, 'show']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);
+
+// Routes produits 
+$router->group('/products', function (Router $router) {
     $router->get('/create', [ProductController::class, 'create']);
     $router->post('', [ProductController::class, 'store']);
-    
-
     $router->get('/@id/edit', [ProductController::class, 'edit']);
     $router->post('/@id', [ProductController::class, 'update']);
     $router->post('/@id/delete', [ProductController::class, 'destroy']);
 }, [
     SecurityHeadersMiddleware::class,
-    AuthMiddleware::class
+    AuthMiddleware::class,
+    RoleMiddleware::class   // <-- bloque les utilisateurs simples
 ]);
 
-// Routes pour les catégories 
+
 $router->group('/categories', function (Router $router) {
     $router->get('', [CategoryController::class, 'index']);
+}, [SecurityHeadersMiddleware::class, AuthMiddleware::class]);
+
+
+$router->group('/categories', function (Router $router) {
     $router->get('/create', [CategoryController::class, 'create']);
     $router->post('', [CategoryController::class, 'store']);
-    
-    
     $router->get('/@id/edit', [CategoryController::class, 'edit']);
     $router->post('/@id', [CategoryController::class, 'update']);
     $router->post('/@id/delete', [CategoryController::class, 'destroy']);
-}, [
-    SecurityHeadersMiddleware::class,
-    AuthMiddleware::class
-]);
+}, [SecurityHeadersMiddleware::class, AuthMiddleware::class, RoleMiddleware::class]);
