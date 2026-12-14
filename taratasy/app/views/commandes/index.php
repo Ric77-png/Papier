@@ -40,3 +40,4 @@
         <a href="/commandes?page=<?= $page + 1 ?>">Suivant</a>
     <?php endif; ?>
 </div>
+

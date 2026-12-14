@@ -73,7 +73,6 @@ $router->group('/clients', function (Router $router) {
     RoleMiddleware::class
 ]);
 
-<<<<<<< HEAD
 $router->group('/commandes', function (Router $router) {
 
     $router->get('', [CommandeController::class, 'index']);
@@ -84,7 +83,6 @@ $router->group('/commandes', function (Router $router) {
     AuthMiddleware::class,
     RoleMiddleware::class
 ]);
-=======
 // Routes pour les produits 
 $router->group('/products', function (Router $router) {
     $router->get('', [ProductController::class, 'index']);
@@ -114,4 +112,3 @@ $router->group('/categories', function (Router $router) {
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class
 ]);
->>>>>>> 91490c0c902accd6fe838a7ae840e7ae7f2f4266
