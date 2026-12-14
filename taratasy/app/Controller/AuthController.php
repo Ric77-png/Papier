@@ -86,7 +86,7 @@ class AuthController extends BaseController
             ]
         );
 
-        $this->app->redirect('/login');
+        $this->app->redirect('/');
     }
 
     public function registerForm(): void
