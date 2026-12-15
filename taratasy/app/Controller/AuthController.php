@@ -137,11 +137,17 @@ class AuthController extends BaseController
                 $this->session->set('user_nom', $user['nom']);
                 $this->session->set('user_prenom', $user['prenom']);
 
-                if ($this->session->get('user_role') === 'administrateur' || $this->session->get('user_role') === 'gestionnaire') {
+                $role = $this->session->get('user_role');
+
+                if ($role === 'administrateur') {
+                    $this->app->redirect('/admin/tableau-de-bord');
+                } elseif ($role === 'gestionnaire') {
                     $this->app->redirect('/clients');
                 } else {
                     $this->app->redirect('/accueil');
                 }
+
+                return;
                 return;
             }
         }

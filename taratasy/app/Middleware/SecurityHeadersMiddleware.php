@@ -7,9 +7,6 @@ namespace App\Middleware;
 use flight\Engine;
 use Tracy\Debugger;
 
-/**
- * Canonical middleware example — constructor injection + before().
- */
 class SecurityHeadersMiddleware
 {
     /** @var Engine<object> */
@@ -30,8 +27,9 @@ class SecurityHeadersMiddleware
     {
         $nonce = (string) $this->app->get('csp_nonce');
 
-        // Tracy debug bar injects inline CSS in development
+        // Tracy debug bar injects inline CSS in development.
         $styleSrc = "'self' 'nonce-{$nonce}'";
+
         if (class_exists(Debugger::class) && Debugger::$showBar === true) {
             $styleSrc = "'self' 'unsafe-inline'";
         }
@@ -42,6 +40,7 @@ class SecurityHeadersMiddleware
             . "img-src 'self' data:;";
 
         $response = $this->app->response();
+
         $response->header('X-Frame-Options', 'SAMEORIGIN');
         $response->header('Content-Security-Policy', $csp);
         $response->header('X-XSS-Protection', '1; mode=block');

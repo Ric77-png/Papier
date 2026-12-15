@@ -21,6 +21,8 @@ use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\ProductController;
 use App\Controller\CategoryController;
+use App\Controller\DashboardController;
+use App\Controller\ChiffreAffairesController;
 
 // ==========================================
 // ROUTES PUBLIQUES
@@ -199,4 +201,36 @@ $router->group('/accueil', function (Router $router) {
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class
+<<<<<<< HEAD
 ]);
+=======
+]);
+
+$router->group('/admin', function (Router $router) {
+    $router->get('/tableau-de-bord', [
+        DashboardController::class,
+        'index'
+    ]);
+
+    $router->get('/chiffre-affaires', [
+        ChiffreAffairesController::class,
+        'index'
+    ]);
+
+    $router->get('/commandes-en-attente', [
+        DashboardController::class,
+        'commandesEnAttente'
+    ]);
+
+    $router->get('/evolution-ca', [
+    DashboardController::class,
+    'evolutionCA'
+]);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    AdminMiddleware::class
+]);
+
+
+>>>>>>> dashboard

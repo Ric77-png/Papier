@@ -1,4 +1,7 @@
 <h1>Liste des clients</h1>
+<?php if (($user_role ?? '') === 'administrateur'): ?>
+    <a href="/admin/tableau-de-bord">← Retour au tableau de bord</a>
+<?php endif; ?>
 
 <a href="/clients/create">+ Nouveau client</a>
 
