@@ -2,23 +2,51 @@
 
 <a href="/clients/create">+ Nouveau client</a>
 
+<?php
+/** @var array<string, mixed> $filters */
+/** @var array<string, string> $sortLinks */
+/** @var array<string, string|null> $pagination */
+/** @var int $page */
+/** @var int $totalPages */
+?>
+<form method="GET" action="/clients" data-list-search style="margin-top: 16px;">
+    <label>Rechercher un client
+        <input type="search" name="q" value="<?= htmlspecialchars((string) ($filters['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Nom, prénom, e-mail, téléphone" data-search-debounce>
+    </label>
+    <label>Créé à partir du
+        <input type="date" name="date_from" value="<?= htmlspecialchars((string) ($filters['date_from'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+    </label>
+    <label>Jusqu'au
+        <input type="date" name="date_to" value="<?= htmlspecialchars((string) ($filters['date_to'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+    </label>
+    <input type="hidden" name="sort" value="<?= htmlspecialchars((string) ($sort ?? 'nom'), ENT_QUOTES, 'UTF-8') ?>">
+    <input type="hidden" name="direction" value="<?= htmlspecialchars((string) ($direction ?? 'asc'), ENT_QUOTES, 'UTF-8') ?>">
+    <button type="submit">Rechercher / filtrer</button>
+    <a href="<?= htmlspecialchars($resetUrl ?? '/clients', ENT_QUOTES, 'UTF-8') ?>">Réinitialiser</a>
+</form>
+
 <table border="1">
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Prénom</th>
-            <th>Email</th>
+            <th><a href="<?= htmlspecialchars($sortLinks['id'], ENT_QUOTES, 'UTF-8') ?>">ID ↕</a></th>
+            <th><a href="<?= htmlspecialchars($sortLinks['nom'], ENT_QUOTES, 'UTF-8') ?>">Nom ↕</a></th>
+            <th><a href="<?= htmlspecialchars($sortLinks['prenom'], ENT_QUOTES, 'UTF-8') ?>">Prénom ↕</a></th>
+            <th><a href="<?= htmlspecialchars($sortLinks['email'], ENT_QUOTES, 'UTF-8') ?>">Email ↕</a></th>
+            <th><a href="<?= htmlspecialchars($sortLinks['date'], ENT_QUOTES, 'UTF-8') ?>">Créé le ↕</a></th>
             <th>Actions</th>
         </tr>
     </thead>
     <tbody>
+        <?php if (empty($clients)): ?>
+            <tr><td colspan="6">Aucun client ne correspond à votre recherche ou à vos filtres.</td></tr>
+        <?php endif; ?>
         <?php foreach ($clients as $client): ?>
             <tr>
                 <td><?= htmlspecialchars($client['id']) ?></td>
                 <td><?= htmlspecialchars($client['nom']) ?></td>
                 <td><?= htmlspecialchars($client['prenom']) ?></td>
                 <td><?= htmlspecialchars($client['email']) ?></td>
+                <td><?= htmlspecialchars((string) $client['date_creation']) ?></td>
                 <td>
                     <a href="/clients/<?= $client['id'] ?>">Voir</a>
                     <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
@@ -38,14 +66,15 @@
 
 <!-- Pagination -->
 <div>
-    <?php if ($page > 1): ?>
-        <a href="/clients?page=<?= $page - 1 ?>">Précédent</a>
+    <?php if ($pagination['previous'] !== null): ?>
+        <a href="<?= htmlspecialchars($pagination['previous'], ENT_QUOTES, 'UTF-8') ?>">Précédent</a>
     <?php endif; ?>
     <span>Page <?= $page ?> / <?= $totalPages ?></span>
-    <?php if ($page < $totalPages): ?>
-        <a href="/clients?page=<?= $page + 1 ?>">Suivant</a>
+    <?php if ($pagination['next'] !== null): ?>
+        <a href="<?= htmlspecialchars($pagination['next'], ENT_QUOTES, 'UTF-8') ?>">Suivant</a>
     <?php endif; ?>
 
      <a href="/products">Voir les produits</a>
      <a href="/categories">Voir les categories</a>
 </div>
+<script src="/js/list-search.js" defer></script>
