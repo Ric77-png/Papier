@@ -396,7 +396,6 @@ $this->app->redirect('/commandes');
         ]);
     }
 
-<<<<<<< HEAD
     /**
      * Modifier les quantités des produits.
      *
@@ -629,9 +628,7 @@ $this->app->redirect('/commandes');
         $this->app->redirect('/accueil/mes-commandes');
     }
 
-=======
     
->>>>>>> formulaires
 }
 
 
