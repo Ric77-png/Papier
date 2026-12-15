@@ -32,6 +32,8 @@
 
 <!-- Pagination -->
 <div>
+    <a href="/commandes/create">Créer une commande</a>
+
     <?php if ($page > 1): ?>
         <a href="/commandes?page=<?= $page - 1 ?>">Précédent</a>
     <?php endif; ?>
