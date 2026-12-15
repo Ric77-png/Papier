@@ -21,6 +21,8 @@ use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\ProductController;
 use App\Controller\CategoryController;
+use App\Controller\DashboardController;
+use App\Controller\ChiffreAffairesController;
 
 // ==========================================
 // ROUTES PUBLIQUES
@@ -76,8 +78,8 @@ $router->group('/clients', function (Router $router) {
 $router->group('/commandes', function (Router $router) {
 
     $router->get('', [CommandeController::class, 'index']);
-      $router->get('/create', [CommandeController::class, 'create']);
-      $router->post('', [CommandeController::class, 'store']);
+    $router->get('/create', [CommandeController::class, 'create']);
+    $router->post('', [CommandeController::class, 'store']);
     $router->get('/@id', [CommandeController::class, 'show']);
     $router->post('/@id/annuler', [CommandeController::class, 'cancelByManager']);
 
@@ -169,3 +171,31 @@ $router->group('/accueil', function (Router $router) {
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class
 ]);
+
+$router->group('/admin', function (Router $router) {
+    $router->get('/tableau-de-bord', [
+        DashboardController::class,
+        'index'
+    ]);
+
+    $router->get('/chiffre-affaires', [
+        ChiffreAffairesController::class,
+        'index'
+    ]);
+
+    $router->get('/commandes-en-attente', [
+        DashboardController::class,
+        'commandesEnAttente'
+    ]);
+
+    $router->get('/evolution-ca', [
+    DashboardController::class,
+    'evolutionCA'
+]);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    AdminMiddleware::class
+]);
+
+

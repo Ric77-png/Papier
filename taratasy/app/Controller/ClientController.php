@@ -6,8 +6,21 @@ namespace App\Controller;
 
 use App\Controller\BaseController;
 use App\Utils\ListQuery;
+
+use flight\Session;
+
 class ClientController extends BaseController
 {
+    private Session $session;
+
+    public function __construct(
+        \flight\Engine $app,
+        ?\flight\database\SimplePdo $db,
+        Session $session
+    ) {
+        parent::__construct($app, $db);
+        $this->session = $session;
+    }
     public function index(): void
     {
         $query = $this->app->request()->query->getData();
@@ -77,6 +90,7 @@ class ClientController extends BaseController
             'sortLinks' => ListQuery::sortLinks('/clients', $queryParams, $sortColumns, $sort, $direction),
             'pagination' => $pagination,
             'resetUrl' => '/clients',
+            'user_role' => $this->session->get('user_role'),
         ]);
     }
 
@@ -99,7 +113,7 @@ class ClientController extends BaseController
     {
         $this->app->render('clients/create', [
             'errors' => [],
-            'old'    => [],
+            'old' => [],
         ]);
     }
 
@@ -141,7 +155,7 @@ class ClientController extends BaseController
                 !empty($data['telephone']) ? trim($data['telephone']) : null,
             ]
         );
-        
+
 
         $this->app->redirect('/clients');
     }
@@ -162,7 +176,7 @@ class ClientController extends BaseController
         $this->app->render('clients/edit', [
             'client' => $client,
             'errors' => [],
-            'old'    => $client,
+            'old' => $client,
         ]);
     }
 
@@ -208,7 +222,7 @@ class ClientController extends BaseController
             $this->app->render('clients/edit', [
                 'client' => $client,
                 'errors' => $errors,
-                'old'    => $data,
+                'old' => $data,
             ]);
             return;
         }
@@ -232,8 +246,8 @@ class ClientController extends BaseController
         $params[] = $id;
 
         $this->db->runQuery($sql, $params);
-        
-       
+
+
         $this->app->redirect('/clients');
     }
 

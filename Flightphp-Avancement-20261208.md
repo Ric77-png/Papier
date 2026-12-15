@@ -6,15 +6,15 @@
 
 ## Identité du binôme
 
-| Champ | Valeur |
-|---|---|
-| Membre 1 (user git) | Ric77-png |
-| ETU 1 (numéro étudiant du membre 1) | 4308 |
-| Membre 2 (user git) | Anjasoa06 |
-| ETU 2 (numéro étudiant du membre 2) | 4369 |
-| Contexte choisi (gargote, papeterie, autre) | papeterie |
-| Nom du projet | Taratasy |
-| Adresse du dépôt Git | https://github.com/Ric77-png/Papier |
+| Champ                                       | Valeur                              |
+| ------------------------------------------- | ----------------------------------- |
+| Membre 1 (user git)                         | Ric77-png                           |
+| ETU 1 (numéro étudiant du membre 1)         | 4308                                |
+| Membre 2 (user git)                         | Anjasoa06                           |
+| ETU 2 (numéro étudiant du membre 2)         | 4369                                |
+| Contexte choisi (gargote, papeterie, autre) | papeterie                           |
+| Nom du projet                               | Taratasy                            |
+| Adresse du dépôt Git                        | https://github.com/Ric77-png/Papier |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -33,30 +33,30 @@ Routages, fonctions, sql, pagination
 
 ## Vue d'ensemble
 
-| # | Étape | Statut | Date de fin |
-|---|---|---|---|
-| 1 | Produits et catégories | Terminé | … |
-| 2 | Commandes et lignes de commande | Terminé| … |
-| 3 | Tri, recherche et filtres | À faire | … |
-| 4 | Formulaires complets | À faire | … |
-| 5 | Suppression logique et suppression définitive | À faire | … |
-| 6 | Tableau de bord | À faire | … |
-| 7 | Profil et paramètres | À faire | … |
-| 8 | Navigation et retours à l'utilisateur | À faire | … |
-| 9 | Design finalisé | À faire | … |
-| 10 | Jalon final et démonstration | À faire | … |
+| #   | Étape                                         | Statut  | Date de fin |
+| --- | --------------------------------------------- | ------- | ----------- |
+| 1   | Produits et catégories                        | Terminé | …           |
+| 2   | Commandes et lignes de commande               | Terminé | …           |
+| 3   | Tri, recherche et filtres                     | À faire | …           |
+| 4   | Formulaires complets                          | À faire | …           |
+| 5   | Suppression logique et suppression définitive | À faire | …           |
+| 6   | Tableau de bord                               | À faire | …           |
+| 7   | Profil et paramètres                          | À faire | …           |
+| 8   | Navigation et retours à l'utilisateur         | À faire | …           |
+| 9   | Design finalisé                               | À faire | …           |
+| 10  | Jalon final et démonstration                  | À faire | …           |
 
 ---
 
 ## Étape 1 : Produits et catégories
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [x] |14/12/26 | ETU 1 |
-| Liste des produits avec leur catégorie | [x] | 14/12/26 | ETU 1 |
-| Détail d'un produit | [x] | 14/12/26 | ETU 1 |
-| Création et modification d'un produit (prix, stock, catégorie) | [x] | 14/12/26 | ETU 1 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 14/12/26 | ETU 1 |
+| Fonction                                                           | Fait | Date     | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------ | ---- | -------- | -------------------------------------- |
+| Tables `Category` et `Product` ajoutées au schéma                  | [x]  | 14/12/26 | ETU 1                                  |
+| Liste des produits avec leur catégorie                             | [x]  | 14/12/26 | ETU 1                                  |
+| Détail d'un produit                                                | [x]  | 14/12/26 | ETU 1                                  |
+| Création et modification d'un produit (prix, stock, catégorie)     | [x]  | 14/12/26 | ETU 1                                  |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x]  | 14/12/26 | ETU 1                                  |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 id categorie clé étrangère parce que chaque produits a une catégorie.
@@ -67,16 +67,16 @@ id categorie clé étrangère parce que chaque produits a une catégorie.
 
 ## Étape 2 : Commandes et lignes de commande
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 14-12-26 | ETU 2 |
-| Création d'une commande avec plusieurs lignes | [x] | 14-12-26 | ETU 2 |
-| Prix unitaire copié dans la ligne (`unit_price`) | [x] | 14-12-26 | ETU 2 |
-| Total de la commande recalculé à chaque modification des lignes | [x] | 14-12-26 | ETU 2 |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 14-12-26 | ETU 2 |
-| Liste et détail d'une commande avec le client et les lignes | [x] | 14-12-26 | ETU 2 |
-| Un utilisateur ne modifie que ses propres commandes | [x] | 15-12-26 | ETU 2 |
-| Annulation d'une commande par le gestionnaire | [x] | 15-12-26 | ETU 2 |
+| Fonction                                                                  | Fait | Date     | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ------------------------------------------------------------------------- | ---- | -------- | -------------------------------------- |
+| Tables `Order` et `OrderLine` ajoutées au schéma                          | [x]  | 14-12-26 | ETU 2                                  |
+| Création d'une commande avec plusieurs lignes                             | [x]  | 14-12-26 | ETU 2                                  |
+| Prix unitaire copié dans la ligne (`unit_price`)                          | [x]  | 14-12-26 | ETU 2                                  |
+| Total de la commande recalculé à chaque modification des lignes           | [x]  | 14-12-26 | ETU 2                                  |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [x]  | 14-12-26 | ETU 2                                  |
+| Liste et détail d'une commande avec le client et les lignes               | [x]  | 14-12-26 | ETU 2                                  |
+| Un utilisateur ne modifie que ses propres commandes                       | [x]  | 15-12-26 | ETU 2                                  |
+| Annulation d'une commande par le gestionnaire                             | [x]  | 15-12-26 | ETU 2                                  |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
@@ -94,13 +94,13 @@ Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au mo
 
 ## Étape 3 : Tri, recherche et filtres
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 15-12-26 | 2 |
-| Recherche textuelle avec délai de déclenchement | [x] | 15-12-26 | 2 |
-| Filtres (statut, date, catégorie) | [x] | 15-12-26 | 2 |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 15-12-26 | 2 |
-| Message clair quand aucun résultat ne correspond | [x] | 15-12-26 | 2 |
+| Fonction                                                              | Fait | Date     | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------------------------- | ---- | -------- | -------------------------------------- |
+| Tri par colonne sur l'ensemble des données (côté serveur)             | [x]  | 15-12-26 | 2                                      |
+| Recherche textuelle avec délai de déclenchement                       | [x]  | 15-12-26 | 2                                      |
+| Filtres (statut, date, catégorie)                                     | [x]  | 15-12-26 | 2                                      |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x]  | 15-12-26 | 2                                      |
+| Message clair quand aucun résultat ne correspond                      | [x]  | 15-12-26 | 2                                      |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 L’utilisateur choisit un filtre sur la page, et ses critères sont envoyés dans l’adresse (URL).  
@@ -120,11 +120,11 @@ La base renvoie les résultats correspondants, qui sont affichés dans la liste.
 - [x] Validation côté serveur au moins aussi stricte que côté client
 - [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
-| Formulaire | Règles de validation | Message d'erreur affiché |
-|---|---|---|
-| Produit(creation,modification) | Nom obligatoire ; catégorie obligatoire ; prix numérique ≥ 0 ; stock numérique ≥ 0 ; seuil d'alerte numérique (défaut 5) ;  | « Le nom est obligatoire. », « La catégorie est obligatoire. »etc...|
-|Categorie(creation,modification)|nom obligatoire et unique, description optionnelle|« Le nom est obligatoire. », « Cette catégorie existe déjà. »|
-|Commande(creation)|Client obligatoire et existant ; produit obligatoire et existant ; quantité entière > 0 ; stock suffisant |« Le client est obligatoire. », « Le produit est obligatoire. »etc... |
+| Formulaire                       | Règles de validation                                                                                                       | Message d'erreur affiché                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Produit(creation,modification)   | Nom obligatoire ; catégorie obligatoire ; prix numérique ≥ 0 ; stock numérique ≥ 0 ; seuil d'alerte numérique (défaut 5) ; | « Le nom est obligatoire. », « La catégorie est obligatoire. »etc...  |
+| Categorie(creation,modification) | nom obligatoire et unique, description optionnelle                                                                         | « Le nom est obligatoire. », « Cette catégorie existe déjà. »         |
+| Commande(creation)               | Client obligatoire et existant ; produit obligatoire et existant ; quantité entière > 0 ; stock suffisant                  | « Le client est obligatoire. », « Le produit est obligatoire. »etc... |
 ---
 
 ## Étape 5 : Suppression logique et suppression définitive
@@ -143,21 +143,30 @@ La base renvoie les résultats correspondants, qui sont affichés dans la liste.
 
 ## Étape 6 : Tableau de bord
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Commandes du jour | [ ] | … | … |
-| Chiffre d'affaires | [ ] | … | … |
-| Commandes en attente | [ ] | … | … |
-| Choix de la période | [ ] | … | … |
-| Graphique d'évolution adapté à la donnée | [ ] | … | … |
-| Totaux identiques à ceux des listes | [ ] | … | … |
+| Fonction                                 | Fait | Date     | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ---------------------------------------- | ---- | -------- | -------------------------------------- |
+| Commandes du jour                        | [x]  | 15.12.26 | ETU 2                                  |
+| Chiffre d'affaires                       | [x]  | 15.12.26 | ETU 2                                  |
+| Commandes en attente                     | [x]  | 15.12.26 | ETU 2                                  |
+| Choix de la période                      | [x]  | 15.12.26 | ETU 2                                  |
+| Graphique d'évolution adapté à la donnée | [x]  | 15.12.26 | ETU 2                                  |
+| Totaux identiques à ceux des listes      | [X]  | 15.12.26 | ETU 2                                  |
 
-**Type de graphique choisi et justification :** …
+**Type de graphique choisi et justification :**
+Graphique en courbes (linéaire) : choisi pour visualiser l'évolution du chiffre d'affaires au fil du temps et faciliter la comparaison entre les différentes périodes.    
+   …
 
 **Requête SQL principale du tableau de bord (à coller) :**
 
 ```sql
-…
+SELECT
+    strftime('%Y-%m', date_commande, '+3 hours') AS periode,
+    SUM(montant_total) AS chiffre_affaires,
+    COUNT(*) AS nombre_commandes
+FROM Commande
+WHERE statut IN ('validee', 'en_preparation', 'terminee')
+GROUP BY periode
+ORDER BY periode ASC;
 ```
 
 ---
@@ -229,8 +238,8 @@ La base renvoie les résultats correspondants, qui sont affichés dans la liste.
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
-|---|---|---|---|---|
-| … | … | … | … | … |
+| ----- | ------------- | ----------------------- | ---------------------- | ----------------------------------- |
+| …     | …             | …                       | …                      | …                                   |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
@@ -247,17 +256,17 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
-|---|---|---|---|---|
-| … | … | … | … | … |
+| ---- | ----- | ------- | ------------- | -------- |
+| …    | …     | …       | …             | …        |
 
 ---
 
 ## Répartition globale du travail
 
-| Membre | Principales contributions |
-|---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre           | Principales contributions |
+| ---------------- | ------------------------- |
+| Membre 1 (ETU 1) | …                         |
+| Membre 2 (ETU 2) | …                         |
 
 ---
 
