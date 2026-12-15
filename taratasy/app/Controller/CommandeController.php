@@ -7,6 +7,7 @@ namespace App\Controller;
 use flight\Engine;
 use flight\database\SimplePdo;
 use flight\Session;
+use App\Utils\ListQuery;
 
 class CommandeController extends BaseController
 {
@@ -20,7 +21,53 @@ class CommandeController extends BaseController
 
     public function index(): void
     {
-        $page = (int) ($this->app->request()->query['page'] ?? 1);
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $status = ListQuery::text($query, 'status', 20);
+        $validStatuses = ['en_attente', 'validee', 'en_preparation', 'terminee', 'annulee'];
+        if ($status !== '' && !in_array($status, $validStatuses, true)) {
+            $status = '';
+        }
+        $dateFrom = ListQuery::date(ListQuery::text($query, 'date_from', 10));
+        $dateTo = ListQuery::date(ListQuery::text($query, 'date_to', 10));
+        $categoryId = ListQuery::text($query, 'category', 12);
+        if ($categoryId !== '' && !ctype_digit($categoryId)) {
+            $categoryId = '';
+        }
+        $sortColumns = [
+            'id' => 'c.id',
+            'client' => 'u.nom',
+            'date' => 'c.date_commande',
+            'montant' => 'c.montant_total',
+            'statut' => 'c.statut',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'date', 'desc');
+        $where = ['1 = 1'];
+        $params = [];
+        if ($q !== '') {
+            $where[] = '(u.nom LIKE ? OR u.prenom LIKE ? OR u.email LIKE ? OR CAST(c.id AS TEXT) LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like, $like);
+        }
+        if ($status !== '') {
+            $where[] = 'c.statut = ?';
+            $params[] = $status;
+        }
+        if ($dateFrom !== '') {
+            $where[] = 'date(c.date_commande) >= date(?)';
+            $params[] = $dateFrom;
+        }
+        if ($dateTo !== '') {
+            $where[] = 'date(c.date_commande) <= date(?)';
+            $params[] = $dateTo;
+        }
+        if ($categoryId !== '') {
+            $where[] = 'EXISTS (SELECT 1 FROM LigneCommande lc JOIN Produit p ON p.id = lc.produit_id WHERE lc.commande_id = c.id AND p.categorie_id = ?)';
+            $params[] = $categoryId;
+        }
+        $whereSql = implode(' AND ', $where);
+
+        $page = (int) ($query['page'] ?? 1);
         if ($page < 1) {
             $page = 1;
         }
@@ -29,7 +76,8 @@ class CommandeController extends BaseController
 
         // Compter le total pour la pagination
         $total = (int) $this->db->fetchField(
-            "SELECT COUNT(*) FROM Commande "
+            "SELECT COUNT(*) FROM Commande c INNER JOIN Utilisateur u ON u.id = c.utilisateur_id WHERE {$whereSql}",
+            $params
         );
         $totalPages = (int) ceil($total / $perPage);
         if ($totalPages < 1) {
@@ -47,15 +95,32 @@ class CommandeController extends BaseController
             c.statut
              FROM Commande c 
              INNER JOIN Utilisateur u ON u.id = c.utilisateur_id
-              ORDER BY date_commande DESC LIMIT ? OFFSET ?",
-            [$perPage, $offset]
+             WHERE {$whereSql}
+              ORDER BY {$orderBy}, c.id DESC LIMIT ? OFFSET ?",
+            array_merge($params, [$perPage, $offset])
         );
-
+        $categories = $this->db->fetchAll('SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom');
+        $queryParams = [
+            'q' => $q, 'status' => $status, 'date_from' => $dateFrom,
+            'date_to' => $dateTo, 'category' => $categoryId,
+            'sort' => $sort, 'direction' => $direction,
+        ];
+        $pagination = [
+            'previous' => $page > 1 ? ListQuery::url('/commandes', array_merge($queryParams, ['page' => $page - 1])) : null,
+            'next' => $page < $totalPages ? ListQuery::url('/commandes', array_merge($queryParams, ['page' => $page + 1])) : null,
+        ];
 
         $this->app->render('commandes/index', [
             'commandes' => $commandes,
             'page' => $page,
             'totalPages' => $totalPages,
+            'categories' => $categories,
+            'filters' => ['q' => $q, 'status' => $status, 'date_from' => $dateFrom, 'date_to' => $dateTo, 'category' => $categoryId],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/commandes', $queryParams, $sortColumns, $sort, $direction),
+            'pagination' => $pagination,
+            'resetUrl' => '/commandes',
         ]);
     }
 
@@ -264,6 +329,42 @@ $this->app->redirect('/commandes');
             return;
         }
 
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $status = ListQuery::text($query, 'status', 20);
+        $validStatuses = ['en_attente', 'validee', 'en_preparation', 'terminee', 'annulee'];
+        if ($status !== '' && !in_array($status, $validStatuses, true)) {
+            $status = '';
+        }
+        $dateFrom = ListQuery::date(ListQuery::text($query, 'date_from', 10));
+        $dateTo = ListQuery::date(ListQuery::text($query, 'date_to', 10));
+        $sortColumns = [
+            'id' => 'c.id',
+            'date' => 'c.date_commande',
+            'montant' => 'c.montant_total',
+            'statut' => 'c.statut',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'date', 'desc');
+        $where = ['c.utilisateur_id = ?'];
+        $params = [$userId];
+        if ($q !== '') {
+            $where[] = '(CAST(c.id AS TEXT) LIKE ? OR c.statut LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like);
+        }
+        if ($status !== '') {
+            $where[] = 'c.statut = ?';
+            $params[] = $status;
+        }
+        if ($dateFrom !== '') {
+            $where[] = 'date(c.date_commande) >= date(?)';
+            $params[] = $dateFrom;
+        }
+        if ($dateTo !== '') {
+            $where[] = 'date(c.date_commande) <= date(?)';
+            $params[] = $dateTo;
+        }
+
         $commandes = $this->db->fetchAll(
             "SELECT
                 c.id,
@@ -275,13 +376,19 @@ $this->app->redirect('/commandes');
                 c.statut
             FROM Commande c
             INNER JOIN Utilisateur u ON u.id = c.utilisateur_id
-            WHERE c.utilisateur_id = ?
-            ORDER BY c.date_commande DESC",
-            [$userId]
+            WHERE " . implode(' AND ', $where) . "
+            ORDER BY {$orderBy}, c.id DESC",
+            $params
         );
+        $queryParams = ['q' => $q, 'status' => $status, 'date_from' => $dateFrom, 'date_to' => $dateTo, 'sort' => $sort, 'direction' => $direction];
 
         $this->app->render('accueil/commandes', [
-            'commandes' => $commandes
+            'commandes' => $commandes,
+            'filters' => ['q' => $q, 'status' => $status, 'date_from' => $dateFrom, 'date_to' => $dateTo],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/accueil/mes-commandes', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/accueil/mes-commandes',
         ]);
     }
 
