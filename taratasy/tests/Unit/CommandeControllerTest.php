@@ -46,4 +46,67 @@ class CommandeControllerTest extends TestCase
         $controller = new CommandeController($app, $db, $session);
         $controller->commandeByUser();
     }
+
+    public function testShowForUserRendersCommandeDetailsInsideAccueil(): void
+    {
+        $app = $this->getMockBuilder(Engine::class)
+            ->disableOriginalConstructor()
+            ->addMethods(['render'])
+            ->getMock();
+
+        $db = $this->getMockBuilder(SimplePdo::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['fetchRow', 'fetchAll'])
+            ->getMock();
+
+        $commande = new \flight\util\Collection([
+            'id' => 7,
+            'utilisateur_id' => 42,
+            'date_commande' => '2026-12-15 10:00:00',
+            'statut' => 'en_attente',
+            'montant_total' => 1500,
+        ]);
+        $lignes = [[
+            'id' => 3,
+            'produit_id' => 9,
+            'nom_produit' => 'Produit test',
+            'reference_produit' => 'REF-9',
+            'quantite' => 1,
+            'prix_unitaire' => 1500,
+            'sous_total' => 1500,
+        ]];
+
+        $db->expects($this->once())
+            ->method('fetchRow')
+            ->with(
+                $this->stringContains('utilisateur_id = ?'),
+                ['7', 42]
+            )
+            ->willReturn($commande);
+
+        $db->expects($this->once())
+            ->method('fetchAll')
+            ->with(
+                $this->stringContains('WHERE lc.commande_id = ?'),
+                ['7']
+            )
+            ->willReturn($lignes);
+
+        $session = new Session([
+            'start_session' => false,
+            'test_mode' => true,
+            'test_session_id' => 'commande-detail-test',
+        ]);
+        $session->set('user_id', 42);
+
+        $app->expects($this->once())
+            ->method('render')
+            ->with('accueil/show', [
+                'commande' => $commande,
+                'lignes' => $lignes,
+            ]);
+
+        $controller = new CommandeController($app, $db, $session);
+        $controller->showForUser('7');
+    }
 }

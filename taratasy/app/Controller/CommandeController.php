@@ -162,18 +162,313 @@ class CommandeController extends BaseController
             [$id]
         );
 
-        $this->app->render('commandes/show', [
+        $this->app->render('accueil/show', [
             'commande' => $commande,
             'lignes' => $lignes,
-            'back_url' => '/accueil/mes-commandes'
+        ]);
+    } 
+
+
+    /**
+     * Vérifie que la commande appartient au client
+     * et qu'elle est encore modifiable.
+     */
+    private function getCommandeModifiable(string $id, int $userId): ?array
+    {
+        $commande = $this->db->fetchRow(
+            "SELECT * FROM Commande
+             WHERE id = ? AND utilisateur_id = ? AND statut = 'en_attente'",
+            [$id, $userId]
+        );
+
+        return $commande ?: null;
+    }
+
+    /**
+     * Vérifie l'identité du client connecté.
+     */
+    private function getUserId(): ?int
+    {
+        $userId = $this->session->get('user_id');
+
+        return (is_int($userId) && $userId > 0) ? $userId : null;
+    }
+
+    /**
+     * Formulaire de modification d'une commande.
+     */
+    public function editForUser(string $id): void
+    {
+        $userId = $this->getUserId();
+
+        if ($userId === null) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commande = $this->getCommandeModifiable($id, $userId);
+
+        if (!$commande) {
+            $this->app->notFound();
+            return;
+        }
+
+        $lignes = $this->db->fetchAll(
+            "SELECT lc.*, p.nom AS nom_produit,
+                    p.reference AS reference_produit,
+                    p.quantite_stock
+             FROM LigneCommande lc
+             INNER JOIN Produit p ON p.id = lc.produit_id
+             WHERE lc.commande_id = ?
+             ORDER BY lc.id ASC",
+            [$id]
+        );
+
+        $produits = $this->db->fetchAll(
+            "SELECT id, nom, reference, prix, quantite_stock
+             FROM Produit
+             WHERE actif = 1
+             ORDER BY nom"
+        );
+
+        $this->app->render('accueil/modifier-commande', [
+            'commande' => $commande,
+            'lignes' => $lignes,
+            'produits' => $produits
         ]);
     }
 
-    
-<<<<<<< HEAD
+    /**
+     * Modifier les quantités des produits.
+     *
+     * Formulaire attendu : quantites[ID_LIGNE] = quantité
+     */
+    public function updateForUser(string $id): void
+    {
+        $userId = $this->getUserId();
 
-    
-=======
->>>>>>> etape2
+        if ($userId === null) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commande = $this->getCommandeModifiable($id, $userId);
+
+        if (!$commande) {
+            $this->app->notFound();
+            return;
+        }
+
+        $data = $this->app->request()->data;
+        $quantites = $data['quantites'] ?? [];
+
+        if (!is_array($quantites)) {
+            $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+            return;
+        }
+
+        // Vérifier toutes les quantités avant de modifier les lignes.
+        $modifications = [];
+
+        foreach ($quantites as $ligneId => $quantite) {
+            $ligneId = filter_var($ligneId, FILTER_VALIDATE_INT);
+            $quantite = filter_var($quantite, FILTER_VALIDATE_INT);
+
+            if (!$ligneId || !$quantite || $quantite < 1) {
+                $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+                return;
+            }
+
+            $ligne = $this->db->fetchRow(
+                "SELECT lc.id, lc.prix_unitaire, p.quantite_stock
+                 FROM LigneCommande lc
+                 INNER JOIN Produit p ON p.id = lc.produit_id
+                 WHERE lc.id = ? AND lc.commande_id = ?",
+                [$ligneId, $id]
+            );
+
+            if (!$ligne || $quantite > (int) $ligne['quantite_stock']) {
+                $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+                return;
+            }
+
+            $modifications[] = [
+                'id' => $ligneId,
+                'quantite' => $quantite,
+                'prix' => (int) $ligne['prix_unitaire']
+            ];
+        }
+
+        foreach ($modifications as $modification) {
+            $this->db->runQuery(
+                "UPDATE LigneCommande
+                 SET quantite = ?, sous_total = ?
+                 WHERE id = ? AND commande_id = ?",
+                [
+                    $modification['quantite'],
+                    $modification['quantite'] * $modification['prix'],
+                    $modification['id'],
+                    $id
+                ]
+            );
+        }
+
+        $this->app->redirect('/accueil/mes-commandes/' . $id);
+    }
+
+    /**
+     * Ajouter un produit à une commande.
+     */
+    public function addProductForUser(string $id): void
+    {
+        $userId = $this->getUserId();
+
+        if ($userId === null) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commande = $this->getCommandeModifiable($id, $userId);
+
+        if (!$commande) {
+            $this->app->notFound();
+            return;
+        }
+
+        $data = $this->app->request()->data;
+
+        $produitId = filter_var(
+            $data['produit_id'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        $quantite = filter_var(
+            $data['quantite'] ?? null,
+            FILTER_VALIDATE_INT
+        );
+
+        if (!$produitId || !$quantite || $quantite < 1) {
+            $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+            return;
+        }
+
+        $produit = $this->db->fetchRow(
+            "SELECT id, prix, quantite_stock
+             FROM Produit
+             WHERE id = ? AND actif = 1",
+            [$produitId]
+        );
+
+        if (!$produit || $quantite > (int) $produit['quantite_stock']) {
+            $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+            return;
+        }
+
+        $ligneExistante = $this->db->fetchRow(
+            "SELECT id, quantite
+             FROM LigneCommande
+             WHERE commande_id = ? AND produit_id = ?",
+            [$id, $produitId]
+        );
+
+        if ($ligneExistante) {
+            $nouvelleQuantite = (int) $ligneExistante['quantite'] + $quantite;
+
+            if ($nouvelleQuantite > (int) $produit['quantite_stock']) {
+                $this->app->redirect('/accueil/mes-commandes/' . $id . '/modifier');
+                return;
+            }
+
+            // Conserver le prix unitaire déjà enregistré.
+            $ligne = $this->db->fetchRow(
+                "SELECT prix_unitaire FROM LigneCommande WHERE id = ?",
+                [$ligneExistante['id']]
+            );
+
+            $prix = (int) $ligne['prix_unitaire'];
+
+            $this->db->runQuery(
+                "UPDATE LigneCommande
+                 SET quantite = ?, sous_total = ?
+                 WHERE id = ? AND commande_id = ?",
+                [
+                    $nouvelleQuantite,
+                    $nouvelleQuantite * $prix,
+                    $ligneExistante['id'],
+                    $id
+                ]
+            );
+        } else {
+            $prix = (int) $produit['prix'];
+
+            $this->db->runQuery(
+                "INSERT INTO LigneCommande
+                    (commande_id, produit_id, quantite, prix_unitaire, sous_total)
+                 VALUES (?, ?, ?, ?, ?)",
+                [
+                    $id,
+                    $produitId,
+                    $quantite,
+                    $prix,
+                    $quantite * $prix
+                ]
+            );
+        }
+
+        $this->app->redirect('/accueil/mes-commandes/' . $id);
+    }
+
+    /**
+     * Supprimer une ligne de commande.
+     */
+    public function deleteLineForUser(string $id, string $ligneId): void
+    {
+        $userId = $this->getUserId();
+
+        if ($userId === null) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commande = $this->getCommandeModifiable($id, $userId);
+
+        if (!$commande) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->db->runQuery(
+            "DELETE FROM LigneCommande
+             WHERE id = ? AND commande_id = ?",
+            [$ligneId, $id]
+        );
+
+        $this->app->redirect('/accueil/mes-commandes/' . $id);
+    }
+
+    /**
+     * Annuler une commande en attente.
+     */
+    public function cancelForUser(string $id): void
+    {
+        $userId = $this->getUserId();
+
+        if ($userId === null) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $this->db->runQuery(
+            "UPDATE Commande
+             SET statut = 'annulee'
+             WHERE id = ?
+               AND utilisateur_id = ?
+               AND statut = 'en_attente'",
+            [$id, $userId]
+        );
+
+        $this->app->redirect('/accueil/mes-commandes');
+    }
+
 }
 

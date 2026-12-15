@@ -119,17 +119,47 @@ $router->group('/categories', function (Router $router) {
     $router->post('/@id/delete', [CategoryController::class, 'destroy']);
 }, [SecurityHeadersMiddleware::class, AuthMiddleware::class, RoleMiddleware::class]);
 
+
 $router->group('/accueil', function (Router $router) {
 
     $router->get('', [ProductController::class, 'AllProducts']);
+
     $router->get('/mes-commandes', [
         CommandeController::class,
         'commandeByUser'
     ]);
+
     $router->get('/mes-commandes/@id', [
         CommandeController::class,
         'showForUser'
     ]);
+
+    $router->get('/mes-commandes/@id/modifier', [
+        CommandeController::class,
+        'editForUser'
+    ]);
+
+    $router->post('/mes-commandes/@id/modifier', [
+        CommandeController::class,
+        'updateForUser'
+    ]);
+
+    $router->post('/mes-commandes/@id/ajouter-produit', [
+        CommandeController::class,
+        'addProductForUser'
+    ]);
+
+    $router->post('/mes-commandes/@id/supprimer-ligne/@ligneId', [
+        CommandeController::class,
+        'deleteLineForUser'
+    ]);
+
+    $router->post('/mes-commandes/@id/annuler', [
+        CommandeController::class,
+        'cancelForUser'
+    ]);
+
+    // Route générique des produits : toujours à la fin.
     $router->get('/@id', [ProductController::class, 'detailProduit']);
 
 }, [
