@@ -59,6 +59,7 @@ Routages, fonctions, sql, pagination
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 14/12/26 | ETU 1 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
+id categorie clé étrangère parce que chaque produits a une catégorie.
 
 …
 
@@ -111,16 +112,17 @@ Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au mo
 
 ## Étape 4 : Formulaires complets
 
-- [ ] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
-- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
-- [ ] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Message d'erreur affiché près du champ concerné
+- [x] Saisie conservée après une erreur
+- [x] Protection contre le double envoi (bouton désactivé ou jeton)
+- [x] Validation côté serveur au moins aussi stricte que côté client
+- [x] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
-| … | … | … |
-
+| Produit(creation,modification) | Nom obligatoire ; catégorie obligatoire ; prix numérique ≥ 0 ; stock numérique ≥ 0 ; seuil d'alerte numérique (défaut 5) ;  | « Le nom est obligatoire. », « La catégorie est obligatoire. »etc...|
+|Categorie(creation,modification)|nom obligatoire et unique, description optionnelle|« Le nom est obligatoire. », « Cette catégorie existe déjà. »|
+|Commande(creation)|Client obligatoire et existant ; produit obligatoire et existant ; quantité entière > 0 ; stock suffisant |« Le client est obligatoire. », « Le produit est obligatoire. »etc... |
 ---
 
 ## Étape 5 : Suppression logique et suppression définitive

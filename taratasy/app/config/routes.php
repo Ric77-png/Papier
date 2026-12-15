@@ -76,6 +76,8 @@ $router->group('/clients', function (Router $router) {
 $router->group('/commandes', function (Router $router) {
 
     $router->get('', [CommandeController::class, 'index']);
+      $router->get('/create', [CommandeController::class, 'create']);
+      $router->post('', [CommandeController::class, 'store']);
     $router->get('/@id', [CommandeController::class, 'show']);
     $router->post('/@id/annuler', [CommandeController::class, 'cancelByManager']);
 
