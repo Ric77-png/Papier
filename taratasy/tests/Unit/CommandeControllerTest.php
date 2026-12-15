@@ -109,4 +109,67 @@ class CommandeControllerTest extends TestCase
         $controller = new CommandeController($app, $db, $session);
         $controller->showForUser('7');
     }
+
+    public function testGestionnaireCanCancelPendingCommande(): void
+    {
+        $app = $this->getMockBuilder(Engine::class)
+            ->disableOriginalConstructor()
+            ->addMethods(['request', 'redirect'])
+            ->getMock();
+        $app->method('request')->willReturn((object) [
+            'data' => ['csrf_token' => 'valid-token'],
+        ]);
+        $app->expects($this->once())
+            ->method('redirect')
+            ->with('/commandes/7');
+
+        $db = $this->getMockBuilder(SimplePdo::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['runQuery'])
+            ->getMock();
+        $db->expects($this->once())
+            ->method('runQuery')
+            ->with(
+                $this->stringContains("statut = 'en_attente'"),
+                ['annulee', '7']
+            );
+
+        $session = new Session([
+            'start_session' => false,
+            'test_mode' => true,
+            'test_session_id' => 'commande-annulation-test',
+        ]);
+        $session->set('user_role', 'gestionnaire');
+        $session->set('csrf_token', 'valid-token');
+
+        $controller = new CommandeController($app, $db, $session);
+        $controller->cancelByManager('7');
+    }
+
+    public function testClientCannotCancelCommandeFromManagementAction(): void
+    {
+        $app = $this->getMockBuilder(Engine::class)
+            ->disableOriginalConstructor()
+            ->addMethods(['redirect'])
+            ->getMock();
+        $app->expects($this->once())
+            ->method('redirect')
+            ->with('/');
+
+        $db = $this->getMockBuilder(SimplePdo::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['runQuery'])
+            ->getMock();
+        $db->expects($this->never())->method('runQuery');
+
+        $session = new Session([
+            'start_session' => false,
+            'test_mode' => true,
+            'test_session_id' => 'commande-annulation-client-test',
+        ]);
+        $session->set('user_role', 'utilisateur');
+
+        $controller = new CommandeController($app, $db, $session);
+        $controller->cancelByManager('7');
+    }
 }

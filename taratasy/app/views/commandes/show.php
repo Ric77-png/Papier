@@ -1,3 +1,7 @@
+<?php
+/** @var bool $canCancel */
+/** @var string $csrfToken */
+?>
 <h1>Détails de la commande #<?= htmlspecialchars((string)$commande['id']) ?></h1>
 
 <h2>Informations de la commande</h2>
@@ -20,6 +24,14 @@
         <td><?= number_format((float)$commande['montant_total'], 0, ',', ' ') ?> Ar</td>
     </tr>
 </table>
+
+<?php if (($canCancel ?? false) && $commande['statut'] === 'en_attente'): ?>
+    <h2>Actions</h2>
+    <form action="/commandes/<?= (int) $commande['id'] ?>/annuler" method="POST">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+        <button type="submit">Annuler cette commande</button>
+    </form>
+<?php endif; ?>
 
 <h2>Lignes de commande</h2>
 

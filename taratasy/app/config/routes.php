@@ -77,6 +77,7 @@ $router->group('/commandes', function (Router $router) {
 
     $router->get('', [CommandeController::class, 'index']);
     $router->get('/@id', [CommandeController::class, 'show']);
+    $router->post('/@id/annuler', [CommandeController::class, 'cancelByManager']);
 
 }, [
     SecurityHeadersMiddleware::class,

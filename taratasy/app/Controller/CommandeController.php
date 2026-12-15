@@ -90,11 +90,51 @@ class CommandeController extends BaseController
             [$id]
         );
 
+        $role = $this->session->get('user_role');
+        $canCancel = in_array($role, ['gestionnaire', 'administrateur'], true)
+            && $commande['statut'] === 'en_attente';
+        $csrfToken = $this->session->get('csrf_token');
+        if (!is_string($csrfToken) || $csrfToken === '') {
+            $csrfToken = bin2hex(random_bytes(32));
+            $this->session->set('csrf_token', $csrfToken);
+        }
+
         // 3. Afficher les détails
         $this->app->render('commandes/show', [
             'commande' => $commande,
-            'lignes' => $lignes
+            'lignes' => $lignes,
+            'canCancel' => $canCancel,
+            'csrfToken' => $csrfToken,
         ]);
+    }
+
+    /** Annule une commande en attente depuis l'espace de gestion. */
+    public function cancelByManager(string $id): void
+    {
+        $role = $this->session->get('user_role');
+        if (!in_array($role, ['gestionnaire', 'administrateur'], true)) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $data = $this->app->request()->data;
+        $submittedToken = $data['csrf_token'] ?? null;
+        $sessionToken = $this->session->get('csrf_token');
+        if (
+            !is_string($submittedToken)
+            || !is_string($sessionToken)
+            || !hash_equals($sessionToken, $submittedToken)
+        ) {
+            $this->app->redirect('/commandes/' . rawurlencode($id));
+            return;
+        }
+
+        $this->db->runQuery(
+            "UPDATE Commande SET statut = ? WHERE id = ? AND statut = 'en_attente'",
+            ['annulee', $id]
+        );
+
+        $this->app->redirect('/commandes/' . rawurlencode($id));
     }
 
     public function commandeByUser(): void

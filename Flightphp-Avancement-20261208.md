@@ -74,10 +74,14 @@ Routages, fonctions, sql, pagination
 | Total de la commande recalculé à chaque modification des lignes | [x] | 14-12-26 | ETU 2 |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [x] | 14-12-26 | ETU 2 |
 | Liste et détail d'une commande avec le client et les lignes | [x] | 14-12-26 | ETU 2 |
-| Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
-| Annulation d'une commande par le gestionnaire | [ ] | … | … |
+| Un utilisateur ne modifie que ses propres commandes | [x] | 15-12-26 | ETU 2 |
+| Annulation d'une commande par le gestionnaire | [x] | 15-12-26 | ETU 2 |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
+
+Le total d'une commande est calculé en additionnant les sous-totaux de toutes ses lignes (quantité × prix unitaire).  
+Des triggers SQLite recalculent automatiquement ce total après chaque ajout, modification ou suppression d'une ligne.  
+Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au moment de la commande, même si le prix du produit change ensuite 
 
 …
 
