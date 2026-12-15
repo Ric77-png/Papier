@@ -50,14 +50,8 @@ class ProductController extends BaseController
             "SELECT p.*, c.nom AS categorie_nom 
              FROM Produit p 
              JOIN Categorie c ON p.categorie_id = c.id 
-<<<<<<< HEAD
              WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL 
              ORDER BY p.nom"
-=======
-             WHERE " . implode(' AND ', $where) . "
-             ORDER BY {$orderBy}, p.id ASC",
-            $params
->>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
         );
         $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
         $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];

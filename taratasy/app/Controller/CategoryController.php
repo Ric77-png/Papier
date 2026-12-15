@@ -32,12 +32,7 @@ class CategoryController extends BaseController
         }
         $whereSql = $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
         $categories = $this->db->fetchAll(
-<<<<<<< HEAD
             "SELECT * FROM Categorie WHERE deleted_at IS NULL ORDER BY nom"
-=======
-             "SELECT * FROM Categorie{$whereSql} ORDER BY {$orderBy}, id ASC",
-             $params
->>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
         );
         $queryParams = ['q' => $q, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 

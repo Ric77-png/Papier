@@ -44,9 +44,8 @@ $router->group('', function (Router $router) {
 ]);
 
 // ==========================================
-// ROUTES CLIENTS (AUTHENTIFICATION REQUISE)
+// ROUTES CLIENTS
 // ==========================================
-
 
 $router->group('/clients', function (Router $router) {
 
@@ -56,12 +55,15 @@ $router->group('/clients', function (Router $router) {
     $router->get('', [ClientController::class, 'index']);
     $router->get('/@id', [ClientController::class, 'show']);
 
-    // Modification et suppression : administrateur uniquement
+    // Modification et suppression logique : administrateur uniquement
     $router->group('/@id', function (Router $router) {
 
         $router->get('/edit', [ClientController::class, 'edit']);
         $router->post('', [ClientController::class, 'update']);
         $router->post('/delete', [ClientController::class, 'destroy']);
+
+        // Suppression définitive : administrateur uniquement
+        $router->post('/force-delete', [ClientController::class, 'forceDelete']);
 
     }, [
         AdminMiddleware::class
@@ -73,11 +75,15 @@ $router->group('/clients', function (Router $router) {
     RoleMiddleware::class
 ]);
 
+// ==========================================
+// ROUTES COMMANDES
+// ==========================================
+
 $router->group('/commandes', function (Router $router) {
 
     $router->get('', [CommandeController::class, 'index']);
-      $router->get('/create', [CommandeController::class, 'create']);
-      $router->post('', [CommandeController::class, 'store']);
+    $router->get('/create', [CommandeController::class, 'create']);
+    $router->post('', [CommandeController::class, 'store']);
     $router->get('/@id', [CommandeController::class, 'show']);
     $router->post('/@id/annuler', [CommandeController::class, 'cancelByManager']);
 
@@ -86,7 +92,12 @@ $router->group('/commandes', function (Router $router) {
     AuthMiddleware::class,
     RoleMiddleware::class
 ]);
-// Routes produits : lecture pour tous les connectés
+
+// ==========================================
+// ROUTES PRODUITS
+// ==========================================
+
+// Lecture pour tous les connectés
 $router->group('/products', function (Router $router) {
     $router->get('', [ProductController::class, 'index']);
     $router->get('/@id', [ProductController::class, 'show']);
@@ -95,33 +106,53 @@ $router->group('/products', function (Router $router) {
     AuthMiddleware::class
 ]);
 
-// Routes produits 
+// Écriture pour gestionnaire/administrateur
 $router->group('/products', function (Router $router) {
     $router->get('/create', [ProductController::class, 'create']);
     $router->post('', [ProductController::class, 'store']);
     $router->get('/@id/edit', [ProductController::class, 'edit']);
     $router->post('/@id', [ProductController::class, 'update']);
     $router->post('/@id/delete', [ProductController::class, 'destroy']);
+
+    // Suppression définitive : administrateur uniquement
+    $router->post('/@id/force-delete', [ProductController::class, 'forceDelete']);
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
-    RoleMiddleware::class   // <-- bloque les utilisateurs simples
+    RoleMiddleware::class
 ]);
 
+// ==========================================
+// ROUTES CATEGORIES
+// ==========================================
 
+// Lecture pour tous les connectés
 $router->group('/categories', function (Router $router) {
     $router->get('', [CategoryController::class, 'index']);
-}, [SecurityHeadersMiddleware::class, AuthMiddleware::class]);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);
 
-
+// Écriture pour gestionnaire/administrateur
 $router->group('/categories', function (Router $router) {
     $router->get('/create', [CategoryController::class, 'create']);
     $router->post('', [CategoryController::class, 'store']);
     $router->get('/@id/edit', [CategoryController::class, 'edit']);
     $router->post('/@id', [CategoryController::class, 'update']);
     $router->post('/@id/delete', [CategoryController::class, 'destroy']);
-}, [SecurityHeadersMiddleware::class, AuthMiddleware::class, RoleMiddleware::class]);
 
+    // Suppression définitive : administrateur uniquement
+    $router->post('/@id/force-delete', [CategoryController::class, 'forceDelete']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    RoleMiddleware::class
+]);
+
+// ==========================================
+// ROUTES ACCUEIL (espace utilisateur connecté)
+// ==========================================
 
 $router->group('/accueil', function (Router $router) {
 
