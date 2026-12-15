@@ -158,6 +158,154 @@ class AuthController extends BaseController
         ]);
     }
 
+
+    public function profileForm(): void
+    {
+        $userId = (int) $this->session->get('user_id');
+
+        $user = $this->db->fetchRow(
+            "SELECT id, nom, prenom, email
+         FROM Utilisateur
+         WHERE id = ?",
+            [$userId]
+        );
+
+        if (!$user) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $this->app->render('auth/profile', [
+            'user' => $user,
+            'errors' => [],
+            'old' => [],
+            'user_role' => $this->session->get('user_role'),
+        ]);
+    }
+
+    public function updateProfile(): void
+    {
+        $userId = (int) $this->session->get('user_id');
+        $data = $this->app->request()->data;
+
+        $nom = trim($data['nom'] ?? '');
+        $prenom = trim($data['prenom'] ?? '');
+        $email = trim($data['email'] ?? '');
+
+        $errors = [];
+
+        if ($nom === '') {
+            $errors['nom'] = 'Le nom est obligatoire.';
+        }
+
+        if ($prenom === '') {
+            $errors['prenom'] = 'Le prénom est obligatoire.';
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Adresse email invalide.';
+        } elseif (
+            $this->db->fetchField(
+                "SELECT 1 FROM Utilisateur
+         WHERE email = ? COLLATE NOCASE AND id != ?",
+                [$email, $userId]
+            )
+        ) {
+            $errors['email'] = 'Cet email est déjà utilisé.';
+        }
+
+        $user = [
+            'id' => $userId,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email,
+        ];
+
+        if (!empty($errors)) {
+            $this->app->render('auth/profile', [
+                'user' => $user,
+                'errors' => $errors,
+                'old' => $user,
+                'user_role' => $this->session->get('user_role'),
+            ]);
+            return;
+        }
+
+        $this->db->runQuery(
+            "UPDATE Utilisateur
+         SET nom = ?, prenom = ?, email = ?
+         WHERE id = ?",
+            [$nom, $prenom, $email, $userId]
+        );
+
+        // Actualiser les informations de session
+        $this->session->set('user_nom', $nom);
+        $this->session->set('user_prenom', $prenom);
+
+        $this->app->redirect('/profil');
+    }
+
+    public function changePassword(): void
+    {
+        $userId = (int) $this->session->get('user_id');
+        $data = $this->app->request()->data;
+
+        $ancien = $data['ancien_mot_de_passe'] ?? '';
+        $nouveau = $data['nouveau_mot_de_passe'] ?? '';
+        $confirmation = $data['confirmation_mot_de_passe'] ?? '';
+
+        $errors = [];
+
+        $user = $this->db->fetchRow(
+            "SELECT id, nom, prenom, email, mot_de_passe
+         FROM Utilisateur
+         WHERE id = ?",
+            [$userId]
+        );
+
+        if (!$user || !password_verify($ancien, $user['mot_de_passe'])) {
+            $errors[] = "L'ancien mot de passe est incorrect.";
+        }
+
+        if (strlen($nouveau) < 6) {
+            $errors[] = "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+        }
+
+        if ($nouveau !== $confirmation) {
+            $errors[] = "La confirmation du nouveau mot de passe ne correspond pas.";
+        }
+
+        if (!empty($errors)) {
+            $this->app->render('auth/profile', [
+                'user' => $user,
+                'errors' => [],
+                'old' => [],
+                'user_role' => $this->session->get('user_role'),
+                'passwordErrors' => $errors,
+            ]);
+            return;
+        }
+
+        $motDePasseHash = password_hash($nouveau, PASSWORD_DEFAULT);
+
+        $this->db->runQuery(
+            "UPDATE Utilisateur
+         SET mot_de_passe = ?
+         WHERE id = ?",
+            [$motDePasseHash, $userId]
+        );
+
+        $this->app->render('auth/profile', [
+            'user' => $user,
+            'errors' => [],
+            'old' => [],
+            'user_role' => $this->session->get('user_role'),
+            'passwordErrors' => [],
+            'passwordSuccess' => 'Votre mot de passe a été modifié avec succès.',
+        ]);
+    }
+
+
     public function logout(): void
     {
         // Vider les données de session

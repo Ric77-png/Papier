@@ -80,7 +80,6 @@
 </table>
 
 <a href="/clients">Retour</a>
-<<<<<<< HEAD
 
 <!-- suppression définitive -->
 <div>
@@ -91,6 +90,4 @@
     </form>
 <?php endif; ?>
 </div>
-=======
 <script src="/js/list-search.js" defer></script>
->>>>>>> 532724d01726520a873aa09995bb2e25c637ec12

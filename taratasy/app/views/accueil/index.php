@@ -2,6 +2,9 @@
 <a href="/accueil/mes-commandes">
     Mes commandes
 </a>
+<p>
+    <a href="/profil">Mon profil</a>
+</p>
 <form method="POST" action="/logout">
     <button type="submit">Se déconnecter</button>
 </form>

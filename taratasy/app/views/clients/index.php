@@ -2,6 +2,9 @@
 <?php if (($user_role ?? '') === 'administrateur'): ?>
     <a href="/admin/tableau-de-bord">← Retour au tableau de bord</a>
 <?php endif; ?>
+<p>
+    <a href="/profil">Mon profil</a>
+</p>
 
 <a href="/clients/create">+ Nouveau client</a>
 
@@ -57,6 +60,14 @@
                         onsubmit="return confirm('Supprimer ce client ?');">
                         <button type="submit">Supprimer</button>
                     </form>
+                    
+<?php if (($_SESSION['role'] ?? '') === 'administrateur'): ?>
+    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete" style="display:inline;"
+          onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
+        <button type="submit" style="color:red;">Supprimer définitivement</button>
+    </form>
+<?php endif; ?>
+
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -80,17 +91,7 @@
      <a href="/products">Voir les produits</a>
      <a href="/categories">Voir les categories</a>
 </div>
-<<<<<<< HEAD
 
 <!-- suppression définitive -->
-<div>
-<?php if (($_SESSION['role'] ?? '') === 'administrateur'): ?>
-    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete" style="display:inline;"
-          onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
-        <button type="submit" style="color:red;">Supprimer définitivement</button>
-    </form>
-<?php endif; ?>
-</div>
-=======
+
 <script src="/js/list-search.js" defer></script>
->>>>>>> 532724d01726520a873aa09995bb2e25c637ec12

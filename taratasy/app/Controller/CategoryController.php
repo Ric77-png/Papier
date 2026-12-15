@@ -105,7 +105,8 @@ class CategoryController extends BaseController
 
     public function destroy(string $id): void
 {
-  $this->db->runQuery(
+ $produitsLies = $this->db->fetchField("SELECT COUNT(*) FROM Produit WHERE categorie_id = ?", [$id]);
+    $this->db->runQuery(
     "UPDATE Categorie SET deleted_at = ? WHERE id = ?",
     [$this->now(), $id]
 );

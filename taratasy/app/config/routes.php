@@ -201,9 +201,6 @@ $router->group('/accueil', function (Router $router) {
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class
-<<<<<<< HEAD
-]);
-=======
 ]);
 
 $router->group('/admin', function (Router $router) {
@@ -232,5 +229,14 @@ $router->group('/admin', function (Router $router) {
     AdminMiddleware::class
 ]);
 
-
->>>>>>> dashboard
+$router->group('/profil', function (Router $router) {
+    $router->get('', [AuthController::class, 'profileForm']);
+    $router->post('', [AuthController::class, 'updateProfile']);
+    $router->post('/mot-de-passe', [
+    AuthController::class,
+    'changePassword'
+]);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);

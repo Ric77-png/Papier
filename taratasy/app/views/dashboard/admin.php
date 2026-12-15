@@ -20,6 +20,11 @@
 <p>
     <a href="/clients">Gérer les clients</a>
 </p>
+<p>
+    <p>
+    <a href="/profil">Mon profil</a>
+</p>
+</p>
 
 <h2>Commandes du jour</h2>
 
