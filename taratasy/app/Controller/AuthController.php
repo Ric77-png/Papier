@@ -21,54 +21,46 @@ class AuthController extends BaseController
     }
 
 
+
     public function register(): void
     {
         $data = $this->app->request()->data;
         $errors = [];
 
-        // Validation du nom
-        if (empty(trim($data['nom'] ?? ''))) {
+        $nom = trim($data['nom'] ?? '');
+        $prenom = trim($data['prenom'] ?? '');
+        $email = trim($data['email'] ?? '');
+        $password = $data['mot_de_passe'] ?? '';
+
+        if ($nom === '') {
             $errors['nom'] = 'Le nom est obligatoire.';
         }
 
-        // Validation du prénom
-        if (empty(trim($data['prenom'] ?? ''))) {
+        if ($prenom === '') {
             $errors['prenom'] = 'Le prénom est obligatoire.';
         }
-
-        // Validation de l'email
-        $email = trim($data['email'] ?? '');
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors['email'] = 'Adresse email invalide.';
         } elseif (
             $this->db->fetchField(
-                "SELECT 1 FROM Utilisateur WHERE email = ?",
+                "SELECT 1 FROM Utilisateur WHERE email = ? COLLATE NOCASE",
                 [$email]
             )
         ) {
             $errors['email'] = 'Cet email est déjà utilisé.';
         }
 
-        // Validation du mot de passe
-        $password = $data['mot_de_passe'] ?? '';
-
         if (strlen($password) < 6) {
             $errors['mot_de_passe'] =
                 'Le mot de passe doit contenir au moins 6 caractères.';
         }
 
-        // Validation de la confirmation
-        if ($password !== ($data['confirmation'] ?? '')) {
-            $errors['confirmation'] =
-                'Les mots de passe ne correspondent pas.';
-        }
-
-        // En cas d'erreurs
         if (!empty($errors)) {
             $this->app->render('auth/register', [
                 'errors' => $errors,
                 'old' => $data,
+                'nonce' => (string) $this->app->get('csp_nonce'),
             ]);
             return;
         }
@@ -76,24 +68,59 @@ class AuthController extends BaseController
         // Création du compte
         $this->db->runQuery(
             "INSERT INTO Utilisateur
-        (nom, prenom, email, mot_de_passe, role, actif)
-        VALUES (?, ?, ?, ?, 'utilisateur', 1)",
+         (nom, prenom, email, mot_de_passe, role, actif)
+         VALUES (?, ?, ?, ?, 'utilisateur', 1)",
             [
-                trim($data['nom']),
-                trim($data['prenom']),
+                $nom,
+                $prenom,
                 $email,
                 password_hash($password, PASSWORD_DEFAULT),
             ]
         );
 
-        $this->app->redirect('/');
+        // Récupération de l'identifiant du nouvel utilisateur
+        $userId = (int) $this->db->fetchField(
+            "SELECT last_insert_rowid()"
+        );
+
+        // Récupération des informations du compte créé
+        $user = $this->db->fetchRow(
+            "SELECT id, nom, prenom, role
+         FROM Utilisateur
+         WHERE id = ? AND actif = 1",
+            [$userId]
+        );
+
+        if (!$user) {
+            throw new \RuntimeException(
+                "Impossible de récupérer le compte nouvellement créé."
+            );
+        }
+
+        // Initialisation de la session comme pour le login
+        $this->session->regenerate();
+
+        $this->session->set('user_id', (int) $user['id']);
+        $this->session->set('user_role', $user['role']);
+        $this->session->set('user_nom', $user['nom']);
+        $this->session->set('user_prenom', $user['prenom']);
+
+        // Message de succès pour l'accueil
+        $this->session->set(
+            'success_message',
+            'Votre compte a été créé avec succès ! Bienvenue sur Taratasy.'
+        );
+
+        $this->app->redirect('/accueil');
     }
+
 
     public function registerForm(): void
     {
         $this->app->render('auth/register', [
             'errors' => [],
             'old' => [],
+            'nonce' => (string) $this->app->get('csp_nonce'),
         ]);
     }
 
