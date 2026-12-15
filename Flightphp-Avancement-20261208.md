@@ -96,14 +96,16 @@ Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au mo
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 15-12-26 | 2 |
+| Recherche textuelle avec délai de déclenchement | [x] | 15-12-26 | 2 |
+| Filtres (statut, date, catégorie) | [x] | 15-12-26 | 2 |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [x] | 15-12-26 | 2 |
+| Message clair quand aucun résultat ne correspond | [x] | 15-12-26 | 2 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
-
+L’utilisateur choisit un filtre sur la page, et ses critères sont envoyés dans l’adresse (URL).  
+Le contrôleur lit ces critères et les ajoute à la requête SQL.  
+La base renvoie les résultats correspondants, qui sont affichés dans la liste.  
 …
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
