@@ -4,9 +4,20 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Controller\BaseController;
+use flight\Engine;
+use flight\database\SimplePdo;
+use flight\Session;
+
 class CommandeController extends BaseController
 {
+    private Session $session;
+
+    public function __construct(Engine $app, ?SimplePdo $db, Session $session)
+    {
+        parent::__construct($app, $db);
+        $this->session = $session;
+    }
+
     public function index(): void
     {
         $page = (int) ($this->app->request()->query['page'] ?? 1);
@@ -159,7 +170,10 @@ class CommandeController extends BaseController
     }
 
     
+<<<<<<< HEAD
 
     
+=======
+>>>>>>> etape2
 }
 
