@@ -204,10 +204,26 @@ class AuthController extends BaseController
 
         $this->app->render('auth/profile', [
             'user' => $user,
-            'errors' => [],
-            'old' => [],
             'user_role' => $this->session->get('user_role'),
+
+            // Messages et erreurs temporaires
+            'profileSuccess' => $this->session->get('profileSuccess'),
+            'profileError' => $this->session->get('profileError'),
+            'passwordSuccess' => $this->session->get('passwordSuccess'),
+
+            // Données conservées après une erreur
+            'errors' => $this->session->get('profileErrors') ?? [],
+            'passwordErrors' => $this->session->get('passwordErrors') ?? [],
+            'old' => $this->session->get('oldProfile') ?? [],
         ]);
+
+        // Nettoyage des messages temporaires
+        $this->session->set('profileSuccess', null);
+        $this->session->set('profileError', null);
+        $this->session->set('passwordSuccess', null);
+        $this->session->set('profileErrors', null);
+        $this->session->set('passwordErrors', null);
+        $this->session->set('oldProfile', null);
     }
 
     public function updateProfile(): void
@@ -222,15 +238,15 @@ class AuthController extends BaseController
         $errors = [];
 
         if ($nom === '') {
-            $errors['nom'] = 'Le nom est obligatoire.';
+            $errors[] = 'Le nom est obligatoire.';
         }
 
         if ($prenom === '') {
-            $errors['prenom'] = 'Le prénom est obligatoire.';
+            $errors[] = 'Le prénom est obligatoire.';
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = 'Adresse email invalide.';
+            $errors[] = 'Adresse email invalide.';
         } elseif (
             $this->db->fetchField(
                 "SELECT 1 FROM Utilisateur
@@ -238,40 +254,52 @@ class AuthController extends BaseController
                 [$email, $userId]
             )
         ) {
-            $errors['email'] = 'Cet email est déjà utilisé.';
+            $errors[] = 'Cet email est déjà utilisé.';
         }
 
-        $user = [
-            'id' => $userId,
-            'nom' => $nom,
-            'prenom' => $prenom,
-            'email' => $email,
-        ];
-
         if (!empty($errors)) {
-            $this->app->render('auth/profile', [
-                'user' => $user,
-                'errors' => $errors,
-                'old' => $user,
-                'user_role' => $this->session->get('user_role'),
+            $this->session->set('profileError', 'Impossible de modifier votre profil.');
+            $this->session->set('profileErrors', $errors);
+            $this->session->set('oldProfile', [
+                'nom' => $nom,
+                'prenom' => $prenom,
+                'email' => $email,
             ]);
+
+            $this->app->redirect('/profil');
             return;
         }
 
-        $this->db->runQuery(
-            "UPDATE Utilisateur
-         SET nom = ?, prenom = ?, email = ?
-         WHERE id = ?",
-            [$nom, $prenom, $email, $userId]
-        );
+        try {
+            $this->db->runQuery(
+                "UPDATE Utilisateur
+             SET nom = ?, prenom = ?, email = ?
+             WHERE id = ?",
+                [$nom, $prenom, $email, $userId]
+            );
 
-        // Actualiser les informations de session
-        $this->session->set('user_nom', $nom);
-        $this->session->set('user_prenom', $prenom);
+            $this->session->set('user_nom', $nom);
+            $this->session->set('user_prenom', $prenom);
+
+            $this->session->set(
+                'profileSuccess',
+                'Votre profil a été modifié avec succès !'
+            );
+        } catch (\Throwable $e) {
+            $this->session->set(
+                'profileError',
+                'Une erreur est survenue lors de la modification de votre profil.'
+            );
+
+            $this->session->set('oldProfile', [
+                'nom' => $nom,
+                'prenom' => $prenom,
+                'email' => $email,
+            ]);
+        }
 
         $this->app->redirect('/profil');
     }
-
     public function changePassword(): void
     {
         $userId = (int) $this->session->get('user_id');
@@ -303,36 +331,34 @@ class AuthController extends BaseController
         }
 
         if (!empty($errors)) {
-            $this->app->render('auth/profile', [
-                'user' => $user,
-                'errors' => [],
-                'old' => [],
-                'user_role' => $this->session->get('user_role'),
-                'passwordErrors' => $errors,
-            ]);
+            $this->session->set('passwordErrors', $errors);
+            $this->app->redirect('/profil');
             return;
         }
 
-        $motDePasseHash = password_hash($nouveau, PASSWORD_DEFAULT);
+        try {
+            $motDePasseHash = password_hash($nouveau, PASSWORD_DEFAULT);
 
-        $this->db->runQuery(
-            "UPDATE Utilisateur
-         SET mot_de_passe = ?
-         WHERE id = ?",
-            [$motDePasseHash, $userId]
-        );
+            $this->db->runQuery(
+                "UPDATE Utilisateur
+             SET mot_de_passe = ?
+             WHERE id = ?",
+                [$motDePasseHash, $userId]
+            );
 
-        $this->app->render('auth/profile', [
-            'user' => $user,
-            'errors' => [],
-            'old' => [],
-            'user_role' => $this->session->get('user_role'),
-            'passwordErrors' => [],
-            'passwordSuccess' => 'Votre mot de passe a été modifié avec succès.',
-        ]);
+            $this->session->set(
+                'passwordSuccess',
+                'Votre mot de passe a été modifié avec succès !'
+            );
+        } catch (\Throwable $e) {
+            $this->session->set(
+                'passwordErrors',
+                ['Une erreur est survenue lors du changement de mot de passe.']
+            );
+        }
+
+        $this->app->redirect('/profil');
     }
-
-
     public function logout(): void
     {
         // Vider les données de session

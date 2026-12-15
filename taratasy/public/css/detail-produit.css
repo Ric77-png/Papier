@@ -1,0 +1,474 @@
+
+/* ==========================================
+   TARATASY — DÉTAIL PRODUIT
+   Style fiche de papeterie pastel
+========================================== */
+
+.product-detail-page {
+    width: min(900px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 55px;
+    color: #173B4D;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* EN-TÊTE */
+
+.product-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 25px;
+    border: 1px solid #E9DDF0;
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 95% 10%, rgba(245,183,197,.5), transparent 25%),
+        radial-gradient(circle at 75% 100%, rgba(54,220,200,.2), transparent 30%),
+        #FFF9D9;
+}
+
+.product-detail-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #087F73;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.product-detail-header h1 {
+    margin: 0 0 6px;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 2.6rem;
+}
+
+.product-detail-header p {
+    margin: 0;
+    color: #58717C;
+    font-size: 14px;
+}
+
+.product-back {
+    padding: 11px 15px;
+    border: 1px solid #D8C8EF;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #49317A;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.product-back:hover {
+    background: #F1EAFE;
+    transform: translateY(-2px);
+}
+
+/* FICHE PRODUIT */
+
+.product-sheet {
+    position: relative;
+    padding: 27px 30px;
+    overflow: hidden;
+    border: 1px solid #E5DDEB;
+    border-radius: 22px;
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 39px,
+            rgba(54,220,200,.055) 40px
+        ),
+        #FFFFFF;
+    box-shadow: 0 8px 24px rgba(23,59,77,.06);
+}
+
+.product-sheet-decoration {
+    position: absolute;
+    top: 100px;
+    right: 20px;
+    color: rgba(220,203,250,.3);
+    font-size: 120px;
+    pointer-events: none;
+}
+
+.product-sheet-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-category-tag {
+    padding: 7px 13px;
+    border: 1px solid #D8C8EF;
+    border-radius: 20px;
+    background: #F1EAFE;
+    color: #49317A;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.product-stock-badge {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.product-stock-available {
+    background: #DDF5E9;
+    color: #08634F;
+}
+
+.product-stock-low {
+    background: #FFF4A8;
+    color: #684F00;
+}
+
+.product-stock-empty {
+    background: #FCE5EA;
+    color: #762D40;
+}
+
+/* CONTENU PRINCIPAL */
+
+.product-main-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 32px 0;
+}
+
+.product-illustration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    border: 1px dashed #CDBBE7;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 30% 20%, #FFFFFF, transparent 45%),
+        #F1EAFE;
+}
+
+.product-illustration span {
+    color: #8B70B8;
+    font-family: "Patrick Hand", cursive;
+    font-size: 90px;
+    line-height: 1.1;
+}
+
+.product-illustration small {
+    color: #49317A;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.product-main-info {
+    min-width: 0;
+}
+
+.product-reference {
+    color: #58717C;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.product-main-info h2 {
+    margin: 9px 0 20px;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+/* PRIX */
+
+.product-price-card {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 190px;
+    padding: 13px 18px;
+    border: 1px solid #BCEAE1;
+    border-radius: 15px;
+    background: #E9FAF5;
+}
+
+.product-price-card span {
+    color: #58717C;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.product-price-card strong {
+    color: #087F73;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+/* SÉPARATEUR */
+
+.product-sheet-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 5px 0 23px;
+    color: #B49AD8;
+}
+
+.product-sheet-divider span:first-child,
+.product-sheet-divider span:last-child {
+    flex: 1;
+    height: 1px;
+    border-top: 1px dashed #D8C8EF;
+}
+
+/* DESCRIPTION */
+
+.product-description-section {
+    margin-bottom: 25px;
+}
+
+.product-section-label {
+    color: #087F73;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.product-description-section h3 {
+    margin: 5px 0 9px;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.8rem;
+}
+
+.product-description-section p {
+    margin: 0;
+    color: #58717C;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMATIONS */
+
+.product-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.product-information-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #E5DDEB;
+    border-radius: 15px;
+    background: #FFFDF5;
+}
+
+.information-stock {
+    background: #E9FAF5;
+    border-color: #BCEAE1;
+}
+
+.information-alert {
+    background: #FFF9D9;
+    border-color: #F0DDA0;
+}
+
+.information-category {
+    background: #F1EAFE;
+    border-color: #D8C8EF;
+}
+
+.information-icon {
+    font-size: 25px;
+}
+
+.product-information-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.product-information-card div span {
+    color: #58717C;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.product-information-card div strong {
+    color: #173B4D;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* PIED DE PAGE */
+
+.product-detail-footer {
+    padding-top: 25px;
+    text-align: center;
+}
+
+.product-detail-footer a {
+    color: #087F73;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.product-detail-footer a:hover {
+    text-decoration: underline;
+}
+
+/* TABLETTE */
+
+@media (max-width: 750px) {
+    .product-information-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-information-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .product-detail-page {
+        width: calc(100% - 26px);
+        padding: 19px 0 40px;
+    }
+
+    .product-detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 22px 19px;
+        border-radius: 18px;
+    }
+
+    .product-detail-header h1 {
+        font-size: 2.25rem;
+    }
+
+    .product-detail-header p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .product-back {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .product-sheet {
+        padding: 19px 16px;
+        border-radius: 18px;
+    }
+
+    .product-sheet-top {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .product-category-tag,
+    .product-stock-badge {
+        font-size: 11px;
+    }
+
+    .product-main-content {
+        grid-template-columns: 1fr;
+        gap: 19px;
+        padding: 24px 0;
+    }
+
+    .product-illustration {
+        width: 145px;
+        margin: 0 auto;
+        border-radius: 19px;
+    }
+
+    .product-illustration span {
+        font-size: 75px;
+    }
+
+    .product-main-info {
+        text-align: center;
+    }
+
+    .product-reference {
+        font-size: 11px;
+    }
+
+    .product-main-info h2 {
+        margin: 8px 0 16px;
+        font-size: 2.2rem;
+    }
+
+    .product-price-card {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        align-items: center;
+        padding: 13px;
+    }
+
+    .product-price-card strong {
+        font-size: 24px;
+    }
+
+    .product-description-section h3 {
+        font-size: 1.7rem;
+    }
+
+    .product-description-section p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .product-information-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .product-information-card:last-child {
+        grid-column: auto;
+    }
+
+    .product-information-card {
+        padding: 13px;
+    }
+
+    .product-information-card div span {
+        font-size: 12px;
+    }
+
+    .product-information-card div strong {
+        font-size: 15px;
+    }
+}

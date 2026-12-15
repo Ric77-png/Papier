@@ -1,0 +1,374 @@
+
+/* =========================================
+   PROFIL - TARATASY
+========================================= */
+
+.profile-page {
+    width: min(900px, calc(100% - 32px));
+    margin: 35px auto 55px;
+    color: #173B4D;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* En-tête */
+
+.profile-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 28px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    background: #FFF9D9;
+    border: 1px solid #F0E6B9;
+    border-radius: 5px 18px 18px 18px;
+    box-shadow: 3px 4px 0 rgba(23, 59, 77, 0.06);
+}
+
+.profile-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 100%;
+    background: #F5B7C5;
+}
+
+.profile-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #087F73;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.profile-header h1 {
+    margin: 0;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.profile-header p {
+    margin: 5px 0 0;
+    color: #58717C;
+    font-size: 14px;
+}
+
+.profile-back {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    color: #173B4D;
+    background: #FFFFFF;
+    border: 1px solid #DCE8E3;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.profile-back:hover {
+    background: #E5FAF5;
+    border-color: #36DCC8;
+}
+
+/* Feuilles */
+
+.profile-card {
+    position: relative;
+    padding: 27px 30px;
+    margin-bottom: 25px;
+    background: #FFFFFF;
+    border: 1px solid #DCE8E3;
+    border-radius: 4px 16px 16px 16px;
+    box-shadow:
+        3px 4px 0 #F0F0E9,
+        0 5px 15px rgba(23, 59, 77, 0.045);
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25px;
+    right: 25px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #36DCC8 0%,
+        #DCCBFA 50%,
+        #F5B7C5 100%
+    );
+    border-radius: 0 0 5px 5px;
+}
+
+/* Titres des sections */
+
+.profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px dashed #DCE8E3;
+}
+
+.profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    background: #DCCBFA;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.profile-icon-lock {
+    background: #F5B7C5;
+}
+
+.profile-card-heading h2 {
+    margin: 0;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.profile-card-heading p {
+    margin: 3px 0 0;
+    color: #58717C;
+    font-size: 13px;
+}
+
+/* Champs */
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 22px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profile-field-full {
+    grid-column: 1 / -1;
+}
+
+.profile-field label {
+    color: #173B4D;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.profile-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    box-sizing: border-box;
+    color: #173B4D;
+    background: #FFFEFA;
+    border: 1px solid #DCE8E3;
+    border-radius: 8px;
+    outline: none;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.profile-field input:hover {
+    border-color: #A9DCD2;
+}
+
+.profile-field input:focus {
+    background: #FFFFFF;
+    border-color: #36DCC8;
+    box-shadow: 0 0 0 3px rgba(54, 220, 200, 0.13);
+}
+
+/* Boutons */
+
+.profile-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 19px;
+    border-top: 1px dashed #DCE8E3;
+}
+
+.profile-button {
+    min-height: 44px;
+    padding: 11px 20px;
+    color: #FFFFFF;
+    background: #087F73;
+    border: 1px solid #087F73;
+    border-radius: 8px;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-button:hover {
+    background: #06675E;
+    transform: translateY(-1px);
+}
+
+.profile-button-secondary {
+    background: #173B4D;
+    border-color: #173B4D;
+}
+
+.profile-button-secondary:hover {
+    background: #0E2B3A;
+}
+
+/* Messages */
+
+.profile-alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-alert p {
+    margin: 3px 0;
+}
+
+.profile-alert-error {
+    color: #8D3045;
+    background: #FCE8ED;
+    border: 1px solid #F5B7C5;
+}
+
+.profile-alert-success {
+    color: #075E53;
+    background: #E5FAF5;
+    border: 1px solid #36DCC8;
+    font-weight: 700;
+}
+
+/* Pied de page */
+
+.profile-footer {
+    margin-top: 28px;
+    color: #58717C;
+    text-align: center;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 16px;
+}
+
+.profile-footer span {
+    color: #087F73;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+    .profile-page {
+        width: calc(100% - 24px);
+        margin: 20px auto 35px;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px 20px 20px 24px;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .profile-header h1 {
+        font-size: 31px;
+    }
+
+    .profile-header p {
+        font-size: 13px;
+    }
+
+    .profile-card {
+        padding: 23px 17px;
+        margin-bottom: 20px;
+    }
+
+    .profile-card-heading {
+        gap: 11px;
+        margin-bottom: 19px;
+        padding-bottom: 16px;
+    }
+
+    .profile-card-heading h2 {
+        font-size: 23px;
+    }
+
+    .profile-card-heading p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .profile-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 19px;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .profile-field-full {
+        grid-column: auto;
+    }
+
+    .profile-field label {
+        font-size: 13px;
+    }
+
+    .profile-field input {
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    .profile-form-footer {
+        margin-top: 20px;
+    }
+
+    .profile-button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .profile-back {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-card-heading h2 {
+        font-size: 21px;
+    }
+
+    .profile-card {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+}

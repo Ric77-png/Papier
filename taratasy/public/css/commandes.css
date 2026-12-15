@@ -1,0 +1,580 @@
+
+/* ==========================================
+   TARATASY — MES COMMANDES
+   Ambiance : carnet et papeterie pastel
+========================================== */
+
+.orders-page {
+    width: min(1000px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 60px;
+    color: #173B4D;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* EN-TÊTE */
+
+.orders-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 34px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid #E9DDF0;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 95% 15%, rgba(245,183,197,.55), transparent 24%),
+        radial-gradient(circle at 80% 100%, rgba(54,220,200,.22), transparent 30%),
+        #FFF9D9;
+    box-shadow: 0 8px 22px rgba(23,59,77,.06);
+}
+
+.orders-header::after {
+    content: "✿";
+    position: absolute;
+    right: 190px;
+    bottom: -35px;
+    color: rgba(180,145,210,.22);
+    font-size: 115px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.orders-header > div {
+    position: relative;
+    z-index: 1;
+}
+
+.orders-eyebrow {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 9px;
+    border-radius: 20px;
+    background: #DCCBFA;
+    color: #49317A;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.orders-header h1 {
+    margin: 0 0 7px;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 2.7rem;
+    line-height: 1.1;
+}
+
+.orders-header p {
+    margin: 0;
+    color: #58717C;
+    font-size: 15px;
+}
+
+.orders-back {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border: 1px solid #D8C8EF;
+    border-radius: 13px;
+    background: #FFFFFF;
+    color: #49317A;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.orders-back:hover {
+    background: #DCCBFA;
+    transform: translateY(-2px);
+}
+
+/* FILTRES — PETIT CARNET */
+
+.orders-filters {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 14px;
+    align-items: end;
+    padding: 21px;
+    margin-bottom: 25px;
+    border: 1px solid #E5DDEB;
+    border-radius: 20px;
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            rgba(54,220,200,.07) 35px
+        ),
+        #FFFFFF;
+    box-shadow: 0 6px 18px rgba(23,59,77,.045);
+}
+
+.order-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.order-field label {
+    color: #173B4D;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.order-field input,
+.order-field select {
+    width: 100%;
+    min-height: 43px;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #DCE8E3;
+    border-radius: 11px;
+    outline: none;
+    background: #FFFDF5;
+    color: #173B4D;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.order-field input:focus,
+.order-field select:focus {
+    border-color: #36BFAF;
+    box-shadow: 0 0 0 3px rgba(54,220,200,.15);
+    background: #FFFFFF;
+}
+
+.order-filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 3px;
+}
+
+.orders-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 19px;
+    border: none;
+    border-radius: 11px;
+    background: #087F73;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.orders-button:hover {
+    background: #06685F;
+    transform: translateY(-2px);
+}
+
+.orders-reset {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid #F0DDA0;
+    border-radius: 11px;
+    background: #FFF4A8;
+    color: #684F00;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.orders-reset:hover {
+    background: #FBEA82;
+}
+
+/* HISTORIQUE */
+
+.orders-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 3px 13px;
+    color: #173B4D;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.orders-count {
+    padding: 7px 13px;
+    border: 1px dashed #BCA6DF;
+    border-radius: 20px;
+    background: #F1EAFE;
+    color: #49317A;
+    font-size: 13px;
+}
+
+/* TABLEAU — FEUILLE DE PAPIER */
+
+.orders-table-wrapper {
+    overflow: hidden;
+    border: 1px solid #E5DDEB;
+    border-radius: 19px;
+    background: #FFFFFF;
+    box-shadow: 0 7px 20px rgba(23,59,77,.055);
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.orders-table th {
+    padding: 15px 16px;
+    border-bottom: 2px solid #E9DDF0;
+    background: #F1EAFE;
+    color: #49317A;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.orders-table th a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.orders-table th a:hover {
+    color: #087F73;
+}
+
+.orders-table td {
+    padding: 16px;
+    border-bottom: 1px dashed #E4E9E5;
+    color: #173B4D;
+    font-size: 14px;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tbody tr {
+    transition: background .2s ease;
+}
+
+.orders-table tbody tr:hover {
+    background: #FFFCF2;
+}
+
+.order-number {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #DFF8F3;
+    color: #087F73;
+    font-size: 14px;
+}
+
+.order-amount {
+    color: #173B4D;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* PETITES ÉTIQUETTES DE STATUT */
+
+.order-status {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.status-pending {
+    border-color: #F0DDA0;
+    background: #FFF4A8;
+    color: #684F00;
+}
+
+.status-validated {
+    border-color: #B8E7D4;
+    background: #DDF5E9;
+    color: #08634F;
+}
+
+.status-preparing {
+    border-color: #D2BFF0;
+    background: #EDE3FC;
+    color: #49317A;
+}
+
+.status-completed {
+    border-color: #AEE8DE;
+    background: #D9F7F1;
+    color: #075F58;
+}
+
+.status-cancelled {
+    border-color: #EAB0BE;
+    background: #FCE5EA;
+    color: #762D40;
+}
+
+.status-default {
+    background: #EAF0EC;
+    color: #173B4D;
+}
+
+/* LIEN DÉTAILS */
+
+.order-details {
+    display: inline-block;
+    color: #087F73;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.order-details:hover {
+    color: #173B4D;
+    text-decoration: underline;
+}
+
+/* ÉTAT VIDE */
+
+.orders-empty {
+    position: relative;
+    padding: 45px 25px;
+    overflow: hidden;
+    border: 1px dashed #CDBBE7;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(245,183,197,.25), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(54,220,200,.16), transparent 30%),
+        #FFFDF5;
+    text-align: center;
+}
+
+.orders-empty-icon {
+    margin-bottom: 10px;
+    font-size: 42px;
+}
+
+.orders-empty h2 {
+    margin: 0 0 9px;
+    color: #173B4D;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 2rem;
+}
+
+.orders-empty p {
+    margin: 0 0 20px;
+    color: #58717C;
+    font-size: 15px;
+}
+
+/* TABLETTE */
+
+@media (max-width: 850px) {
+    .orders-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-search {
+        grid-column: 1 / -1;
+    }
+
+    .orders-header {
+        align-items: flex-start;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .orders-page {
+        width: calc(100% - 26px);
+        padding: 19px 0 40px;
+    }
+
+    .orders-header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 23px 20px;
+        border-radius: 19px;
+    }
+
+    .orders-header::after {
+        right: 10px;
+        bottom: -25px;
+        font-size: 90px;
+    }
+
+    .orders-eyebrow {
+        font-size: 11px;
+    }
+
+    .orders-header h1 {
+        font-size: 2.25rem;
+    }
+
+    .orders-header p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .orders-back {
+        width: 100%;
+        min-height: 44px;
+        box-sizing: border-box;
+    }
+
+    .orders-filters {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 17px;
+        border-radius: 17px;
+    }
+
+    .order-search {
+        grid-column: auto;
+    }
+
+    .order-field label {
+        font-size: 14px;
+    }
+
+    .order-field input,
+    .order-field select {
+        min-height: 47px;
+        font-size: 16px;
+    }
+
+    .order-filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .orders-button,
+    .orders-reset {
+        min-height: 45px;
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .orders-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        font-size: 14px;
+    }
+
+    /* LES COMMANDES DEVIENNENT DES FICHES */
+
+    .orders-table-wrapper {
+        overflow: visible;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .orders-table,
+    .orders-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .orders-table thead {
+        display: none;
+    }
+
+    .orders-table tbody {
+        display: grid;
+        gap: 13px;
+    }
+
+    .orders-table tbody tr {
+        display: block;
+        padding: 10px 15px;
+        border: 1px solid #E5DDEB;
+        border-left: 4px solid #DCCBFA;
+        border-radius: 16px;
+        background: #FFFFFF;
+        box-shadow: 0 5px 15px rgba(23,59,77,.05);
+    }
+
+    .orders-table tbody tr:nth-child(even) {
+        border-left-color: #F5B7C5;
+        background: #FFFEFC;
+    }
+
+    .orders-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 0;
+        border-bottom: 1px dashed #E4E9E5;
+        font-size: 14px;
+        text-align: right;
+    }
+
+    .orders-table td:last-child {
+        border-bottom: none;
+    }
+
+    .orders-table td::before {
+        content: attr(data-label);
+        color: #58717C;
+        font-size: 13px;
+        font-weight: 900;
+        text-align: left;
+    }
+
+    .order-number,
+    .order-amount {
+        font-size: 14px;
+    }
+
+    .order-status {
+        font-size: 12px;
+    }
+
+    .order-details {
+        font-size: 13px;
+    }
+
+    .orders-empty {
+        padding: 35px 18px;
+    }
+
+    .orders-empty h2 {
+        font-size: 1.8rem;
+    }
+
+    .orders-empty p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}

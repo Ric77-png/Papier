@@ -1,0 +1,810 @@
+
+:root {
+    --cream: #FFF9D9;
+    --yellow: #FFF4A8;
+    --turquoise: #36DCC8;
+    --turquoise-dark: #087F73;
+    --lavender: #DCCBFA;
+    --pink: #F5B7C5;
+    --ink: #173B4D;
+    --muted: #58717C;
+    --white: #FFFFFF;
+    --border: #DCE8E3;
+    --surface: #FFFEF8;
+    --shadow: 0 8px 25px rgba(23, 59, 77, 0.07);
+}
+
+/* Page */
+
+.home-page {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 55px;
+    color: var(--ink);
+    font-family: "Nunito", "Segoe UI", sans-serif;
+}
+
+/* Navigation */
+
+.home-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.home-actions form {
+    margin: 0;
+}
+
+.action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.action-orders {
+    background: var(--cream);
+    border-color: #F0E6A7;
+}
+
+.action-profile {
+    background: #F0E9FF;
+    border-color: var(--lavender);
+}
+
+.action-logout {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+}
+
+/* Bienvenue */
+
+.welcome-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 255px;
+    padding: 42px 48px;
+    margin-bottom: 48px;
+    overflow: hidden;
+    border: 1px solid rgba(220, 203, 250, 0.7);
+    border-radius: 26px;
+    background: linear-gradient(
+        115deg,
+        #FFF9D9 0%,
+        #FCEAF0 48%,
+        #DCCBFA 100%
+    );
+    box-shadow: var(--shadow);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.welcome-label,
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.welcome-content h1 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+.welcome-content p {
+    max-width: 530px;
+    margin: 0 0 25px;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 21px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.welcome-button:hover {
+    background: #24566A;
+    transform: translateY(-2px);
+}
+
+/* Décoration */
+
+.welcome-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 340px;
+    height: 100%;
+    pointer-events: none;
+}
+
+.decoration-circle {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+}
+
+.circle-one {
+    top: -75px;
+    right: -35px;
+    width: 240px;
+    height: 240px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.circle-two {
+    right: 90px;
+    bottom: -105px;
+    width: 210px;
+    height: 210px;
+    background: rgba(54, 220, 200, 0.25);
+}
+
+.circle-three {
+    top: 45px;
+    right: 55px;
+    width: 95px;
+    height: 95px;
+    background: rgba(245, 183, 197, 0.5);
+}
+
+.decoration-symbol {
+    position: absolute;
+    top: 50%;
+    right: 100px;
+    color: rgba(23, 59, 77, 0.65);
+    font-size: 90px;
+    transform: translateY(-50%) rotate(-15deg);
+}
+
+/* En-tête catalogue */
+
+.products-section {
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 2.1rem;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Filtres */
+
+.filter-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr)
+        minmax(150px, 1fr)
+        minmax(150px, 1fr)
+        auto;
+    align-items: end;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.search-field,
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter-card label {
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.filter-card input,
+.filter-card select {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    box-sizing: border-box;
+}
+
+.filter-card input:focus,
+.filter-card select:focus {
+    border-color: var(--turquoise-dark);
+    box-shadow: 0 0 0 3px rgba(54, 220, 200, 0.2);
+}
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-submit,
+.filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter-submit {
+    background: var(--turquoise);
+    color: var(--ink);
+}
+
+.filter-submit:hover {
+    background: #25C9B6;
+}
+
+.filter-reset {
+    border-color: var(--border);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.filter-reset:hover {
+    background: var(--cream);
+}
+
+/* Barre du catalogue */
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 28px 0 18px;
+}
+
+.product-count {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+}
+
+.sort-options span {
+    color: var(--muted);
+}
+
+.sort-options a {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.sort-options a:hover {
+    background: var(--cream);
+}
+
+/* Grille des cartes */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 5px 18px rgba(23, 59, 77, 0.045);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(23, 59, 77, 0.11);
+}
+
+.product-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.product-category {
+    max-width: 60%;
+    padding: 7px 11px;
+    overflow-wrap: anywhere;
+    border-radius: 9px;
+    background: #F0E9FF;
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.stock-available {
+    background: #D9F7E8;
+    color: #176B45;
+}
+
+.stock-low {
+    background: #FFF0C2;
+    color: #805600;
+}
+
+.stock-empty {
+    background: #FCE0E5;
+    color: #9B2942;
+}
+
+.product-card-content {
+    flex: 1;
+}
+
+.product-reference {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.product-name {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.55rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.product-description {
+    display: -webkit-box;
+    min-height: 45px;
+    margin: 0 0 20px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Prix et stock */
+
+.product-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #DCE8E3;
+}
+
+.product-price-block,
+.product-stock {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.price-label,
+.product-stock span {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.product-price {
+    color: var(--turquoise-dark);
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.product-stock strong {
+    color: var(--ink);
+    font-size: 0.95rem;
+}
+
+/* Voir le produit */
+
+.view-product {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--lavender);
+    border-radius: 11px;
+    background: #F5F0FF;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 900;
+    text-decoration: none;
+    transition: background 0.2s;
+    box-sizing: border-box;
+}
+
+.view-product:hover {
+    background: var(--lavender);
+}
+
+/* Aucun produit */
+
+.empty-products {
+    padding: 55px 20px;
+    border: 1px dashed #C9D9D3;
+    border-radius: 20px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.empty-icon {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--turquoise-dark);
+    font-size: 2.5rem;
+}
+
+.empty-products h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.7rem;
+}
+
+.empty-products p {
+    margin: 0 0 20px;
+    color: var(--muted);
+}
+
+.empty-reset {
+    display: inline-flex;
+    padding: 10px 17px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-buttons {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .home-page {
+        width: calc(100% - 24px);
+        padding-top: 18px;
+    }
+
+    /* Navigation */
+    .home-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .home-actions form {
+        grid-column: 1 / -1;
+    }
+
+    .action-link {
+        width: 100%;
+        min-height: 46px;
+        box-sizing: border-box;
+        padding: 11px;
+        font-size: 16px;
+    }
+
+    /* Bienvenue */
+    .welcome-card {
+        min-height: 235px;
+        padding: 28px 23px;
+        margin-bottom: 35px;
+        border-radius: 20px;
+    }
+
+    .welcome-label {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    .welcome-content h1 {
+        font-size: 2.3rem;
+    }
+
+    .welcome-content p {
+        max-width: 90%;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .welcome-button {
+        font-size: 16px;
+        padding: 13px 17px;
+    }
+
+    .welcome-decoration {
+        right: -150px;
+        opacity: 0.45;
+    }
+
+    /* Catalogue */
+    .section-eyebrow {
+        font-size: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 2rem;
+    }
+
+    .section-heading p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* Recherche et filtres */
+    .filter-card {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .filter-card label {
+        font-size: 16px;
+    }
+
+    .filter-card input,
+    .filter-card select {
+        min-height: 49px;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .filter-buttons {
+        grid-column: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .filter-submit,
+    .filter-reset {
+        min-height: 47px;
+        font-size: 15px;
+        padding: 11px;
+    }
+
+    /* Barre de tri */
+    .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .product-count {
+        font-size: 15px;
+    }
+
+    .sort-options {
+        gap: 9px;
+        font-size: 15px;
+    }
+
+    .sort-options a {
+        padding: 9px 13px;
+        font-size: 15px;
+    }
+
+    /* Cartes produits */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .product-card {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    .product-card-top {
+        margin-bottom: 18px;
+    }
+
+    .product-category {
+        max-width: 75%;
+        font-size: 15px;
+        padding: 8px 12px;
+    }
+
+    .product-reference {
+        font-size: 14px;
+    }
+
+    .product-name {
+        font-size: 1.7rem;
+        line-height: 1.3;
+    }
+
+    .product-description {
+        font-size: 16px;
+        line-height: 1.6;
+        min-height: auto;
+    }
+
+    /* Prix et disponibilité */
+    .product-card-footer {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .price-label {
+        font-size: 15px;
+    }
+
+    .product-price {
+        font-size: 1.3rem;
+    }
+
+    .stock-badge {
+        font-size: 14px;
+        padding: 9px 12px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* Bouton produit */
+    .view-product {
+        min-height: 49px;
+        font-size: 16px;
+        margin-top: 14px;
+    }
+
+    /* Aucun produit */
+    .empty-products {
+        padding: 40px 18px;
+    }
+
+    .empty-products h3 {
+        font-size: 1.8rem;
+    }
+
+    .empty-products p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .empty-reset {
+        font-size: 16px;
+    }
+}
+
+
+@media (min-width: 601px) and (max-width: 760px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -5,9 +5,21 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Utils\ListQuery;
+use flight\Session;
+
 
 class ProductController extends BaseController
 {
+    private Session $session;
+
+    public function __construct(
+        \flight\Engine $app,
+        ?\flight\database\SimplePdo $db,
+        Session $session
+    ) {
+        parent::__construct($app, $db);
+        $this->session = $session;
+    }
     //  LISTE DES PRODUITS
     public function index(): void
     {
@@ -272,6 +284,7 @@ class ProductController extends BaseController
             'direction' => $direction,
             'sortLinks' => ListQuery::sortLinks('/accueil', $queryParams, $sortColumns, $sort, $direction),
             'resetUrl' => '/accueil',
+            'prenom' => $this->session->get('user_prenom'),
         ]);
     }
 
