@@ -55,8 +55,8 @@ Routages, fonctions, sql, pagination
 | Tables `Category` et `Product` ajoutées au schéma | [x] |14/12/26 | ETU 1 |
 | Liste des produits avec leur catégorie | [x] | 14/12/26 | ETU 1 |
 | Détail d'un produit | [x] | 14/12/26 | ETU 1 |
-| Création et modification d'un produit (prix, stock, catégorie) | [x] | … | … |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
+| Création et modification d'un produit (prix, stock, catégorie) | [x] | 14/12/26 | ETU 1 |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [x] | 14/12/26 | ETU 1 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
