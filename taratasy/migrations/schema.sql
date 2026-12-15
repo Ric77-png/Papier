@@ -169,5 +169,7 @@ CREATE INDEX IF NOT EXISTS idx_mouvement_utilisateur
 CREATE INDEX IF NOT EXISTS idx_mouvement_date
     ON MouvementStock(date_mouvement);
 
-
+ALTER TABLE Utilisateur ADD COLUMN deleted_at TEXT DEFAULT NULL;
+ALTER TABLE Categorie   ADD COLUMN deleted_at TEXT DEFAULT NULL;
+ALTER TABLE Produit     ADD COLUMN deleted_at TEXT DEFAULT NULL;
 

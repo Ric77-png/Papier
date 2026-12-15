@@ -14,7 +14,7 @@ class ProductController extends BaseController
             "SELECT p.*, c.nom AS categorie_nom 
              FROM Produit p 
              JOIN Categorie c ON p.categorie_id = c.id 
-             WHERE p.actif = 1 
+             WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL 
              ORDER BY p.nom"
         );
 
@@ -38,7 +38,7 @@ class ProductController extends BaseController
 
         public function edit(string $id): void
     {
-        $product = $this->db->fetchRow("SELECT * FROM Produit WHERE id = ?", [$id]);
+        $product = $this->db->fetchRow("SELECT * FROM Produit WHERE id = ? AND deleted_at IS NULL", [$id]);
         if (!$product) {
             $this->app->notFound();
             return;
@@ -64,8 +64,8 @@ class ProductController extends BaseController
         if (!isset($data['quantite_stock']) || !is_numeric($data['quantite_stock']) || $data['quantite_stock'] < 0) $errors['quantite_stock'] = 'Stock invalide.';
 
         if ($errors) {
-            $product = $this->db->fetchRow("SELECT * FROM Produit WHERE id = ?", [$id]);
-            $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
+            $product = $this->db->fetchRow("SELECT * FROM Produit WHERE id = ? AND deleted_at IS NULL", [$id]);
+            $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 AND deleted_at IS NULL ORDER BY nom");
             $this->app->render('products/edit', [
                 'product' => $product,
                 'categories' => $categories,
@@ -95,9 +95,18 @@ class ProductController extends BaseController
     public function destroy(string $id): void
     {
        
-        $this->db->runQuery("UPDATE Produit SET actif = 0 WHERE id = ?", [$id]);
+        $this->db->runQuery(
+    "UPDATE Produit SET deleted_at = ? WHERE id = ?",
+    [$this->now(), $id]
+);
         $this->app->redirect('/products');
     }
+
+    public function forceDelete(string $id): void
+{
+    $this->db->runQuery("DELETE FROM Produit WHERE id = ?", [$id]);
+    $this->app->redirect('/products');
+}
 
     public function show(string $id): void
 {
@@ -105,7 +114,7 @@ class ProductController extends BaseController
         "SELECT p.*, c.nom AS categorie_nom
          FROM Produit p
          JOIN Categorie c ON p.categorie_id = c.id
-         WHERE p.id = ? AND p.actif = 1",
+         WHERE p.id = ? AND p.deleted_at IS NULL AND c.deleted_at IS NULL",
         [$id]
     );
 

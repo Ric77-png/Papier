@@ -396,11 +396,8 @@ $this->app->redirect('/commandes');
         ]);
     }
 
-    /**
-     * Modifier les quantités des produits.
-     *
-     * Formulaire attendu : quantites[ID_LIGNE] = quantité
-     */
+   
+     
     public function updateForUser(string $id): void
     {
         $userId = $this->getUserId();

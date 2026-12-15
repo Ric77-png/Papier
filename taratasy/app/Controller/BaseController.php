@@ -21,4 +21,9 @@ abstract class BaseController
         $this->app = $app;
         $this->db = $db;
     }
+
+    protected function now(): string
+{
+    return date('Y-m-d H:i:s');
+}
 }

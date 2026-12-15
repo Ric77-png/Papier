@@ -29,3 +29,13 @@
 </table>
 
 <a href="/clients">Retour</a>
+
+<!-- suppression définitive -->
+<div>
+<?php if (($_SESSION['role'] ?? '') === 'administrateur'): ?>
+    <form method="POST" action="/categories/<?= $cat['id'] ?>/force-delete" style="display:inline;"
+          onsubmit="return confirm('Supprimer DÉFINITIVEMENT cette catégorie ? Cette action est irréversible.');">
+        <button type="submit" style="color:red;">Supprimer définitivement</button>
+    </form>
+<?php endif; ?>
+</div>

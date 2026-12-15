@@ -127,17 +127,21 @@ Le prix unitaire est copié dans la ligne pour conserver le prix appliqué au mo
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [ ] Champ `deleted_at` présent sur les entités concernées
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
-- [ ] Suppression définitive réservée à l'administrateur
+- [x] Champ `deleted_at` présent sur les entités concernées
+- [x] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [x] Les listes et les recherches ignorent les lignes supprimées
+- [x] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
 **Règle choisie pour les données liées et justification :**
 
-…
+Règle choisie : suppression logique.
 
----
+Clients : la suppression logique (deleted_at) masque le client mais conserve ses commandes. La suppression définitive est bloquée par FOREIGN KEY ... ON DELETE RESTRICT .
+
+Catégories : la suppression logique est refusée si la catégorie contient des produits actifs .
+
+Produits : la suppression logique est autorisée ; les lignes de commande conservent prix_unitaire et produit_id. historique reste visible
 
 ## Étape 6 : Tableau de bord
 

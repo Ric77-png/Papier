@@ -18,8 +18,8 @@ class ClientController extends BaseController
 
         // Compter le total pour la pagination
         $total = (int) $this->db->fetchField(
-            "SELECT COUNT(*) FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1"
-        );
+    "SELECT COUNT(*) FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL"
+);
         $totalPages = (int) ceil($total / $perPage);
         if ($totalPages < 1) {
             $totalPages = 1;
@@ -27,9 +27,9 @@ class ClientController extends BaseController
 
         // Récupérer la page demandée
         $clients = $this->db->fetchAll(
-            "SELECT * FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom LIMIT ? OFFSET ?",
-            [$perPage, $offset]
-        );
+    "SELECT * FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL ORDER BY nom LIMIT ? OFFSET ?",
+    [$perPage, $offset]
+);
 
         $this->app->render('clients/index', [
             'clients' => $clients,
@@ -41,7 +41,7 @@ class ClientController extends BaseController
     public function show(string $id): void
     {
         $client = $this->db->fetchRow(
-            "SELECT * FROM Utilisateur WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+            "SELECT * FROM Utilisateur WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL",
             [$id]
         );
 
@@ -108,7 +108,7 @@ class ClientController extends BaseController
     {
         $client = $this->db->fetchRow(
             "SELECT * FROM Utilisateur 
-             WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL" ,
             [$id]
         );
 
@@ -128,7 +128,7 @@ class ClientController extends BaseController
     {
         $client = $this->db->fetchRow(
             "SELECT * FROM Utilisateur 
-             WHERE id = ? AND role = 'utilisateur' AND actif = 1",
+             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL" ,
             [$id]
         );
 
@@ -195,12 +195,23 @@ class ClientController extends BaseController
         $this->app->redirect('/clients');
     }
 
-    public function destroy(string $id): void
-    {
-        $this->db->runQuery(
-            "UPDATE Utilisateur SET actif = 0 WHERE id = ? AND role = 'utilisateur'",
-            [$id]
-        );
-        $this->app->redirect('/clients');
-    }
+    
+public function destroy(string $id): void
+{
+    $this->db->runQuery(
+        "UPDATE Utilisateur SET deleted_at = ? WHERE id = ? AND role = 'utilisateur'",
+        [$this->now(), $id]
+    );
+    $this->app->redirect('/clients');
+}
+
+
+public function forceDelete(string $id): void
+{
+    $this->db->runQuery(
+        "DELETE FROM Utilisateur WHERE id = ? AND role = 'utilisateur'",
+        [$id]
+    );
+    $this->app->redirect('/clients');
+}
 }

@@ -11,7 +11,7 @@ class CategoryController extends BaseController
     {
         // Jointure  table Produit avec Categorie pour avoir le nom de la catégorie
         $categories = $this->db->fetchAll(
-             "SELECT * FROM Categorie WHERE actif = 1 ORDER BY nom"
+            "SELECT * FROM Categorie WHERE deleted_at IS NULL ORDER BY nom"
         );
 
         $this->app->render('categories/index', [
@@ -78,11 +78,11 @@ class CategoryController extends BaseController
 
     public function destroy(string $id): void
 {
-  
-    $produitsLies = $this->db->fetchField(
-        "SELECT COUNT(*) FROM Produit WHERE categorie_id = ? AND actif = 1", 
-        [$id]
-    );
+  $this->db->runQuery(
+    "UPDATE Categorie SET deleted_at = ? WHERE id = ?",
+    [$this->now(), $id]
+);
+    
 
     if ($produitsLies > 0) {
         
@@ -90,10 +90,17 @@ class CategoryController extends BaseController
         return;
     }
 
-    // 2. Si aucun produit lié, suppression logique
+    
     $this->db->runQuery("UPDATE Categorie SET actif = 0 WHERE id = ?", [$id]);
     $this->app->redirect('/categories');
 }
+
+public function forceDelete(string $id): void
+{
+    $this->db->runQuery("DELETE FROM Categorie WHERE id = ?", [$id]);
+    $this->app->redirect('/categories');
+}
+
       //  ENREGISTRER LA NOUVELLE CATEGORIE
     public function store(): void
     {
