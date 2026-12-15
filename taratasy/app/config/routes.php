@@ -118,3 +118,21 @@ $router->group('/categories', function (Router $router) {
     $router->post('/@id', [CategoryController::class, 'update']);
     $router->post('/@id/delete', [CategoryController::class, 'destroy']);
 }, [SecurityHeadersMiddleware::class, AuthMiddleware::class, RoleMiddleware::class]);
+
+$router->group('/accueil', function (Router $router) {
+
+    $router->get('', [ProductController::class, 'AllProducts']);
+    $router->get('/mes-commandes', [
+        CommandeController::class,
+        'commandeByUser'
+    ]);
+    $router->get('/mes-commandes/@id', [
+        CommandeController::class,
+        'showForUser'
+    ]);
+    $router->get('/@id', [ProductController::class, 'detailProduit']);
+
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class
+]);

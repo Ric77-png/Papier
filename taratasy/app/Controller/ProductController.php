@@ -164,6 +164,38 @@ class ProductController extends BaseController
 
         $this->app->redirect('/products');
     }
-    
+
+    public function AllProducts(): void {
+        // Jointure  table Produit avec Categorie pour avoir le nom de la catégorie
+        $products = $this->db->fetchAll(
+            "SELECT p.*, c.nom AS categorie_nom 
+             FROM Produit p 
+             JOIN Categorie c ON p.categorie_id = c.id 
+             WHERE p.actif = 1 
+             ORDER BY p.nom"
+        );
+
+        $this->app->render('accueil/index', [
+            'products' => $products
+        ]);
+    }
+
+      public function detailProduit(string $id): void
+{
+    $product = $this->db->fetchRow(
+        "SELECT p.*, c.nom AS categorie_nom
+         FROM Produit p
+         JOIN Categorie c ON p.categorie_id = c.id
+         WHERE p.id = ? AND p.actif = 1",
+        [$id]
+    );
+
+    if (!$product) {
+        $this->app->notFound();
+        return;
+    }
+
+    $this->app->render('accueil/detail', ['product' => $product]);
+}  
   
 }

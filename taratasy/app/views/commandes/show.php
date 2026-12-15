@@ -1,4 +1,3 @@
-
 <h1>Détails de la commande #<?= htmlspecialchars((string)$commande['id']) ?></h1>
 
 <h2>Informations de la commande</h2>
@@ -57,5 +56,5 @@
 <?php endif; ?>
 
 <p>
-    <a href="/commandes">Retour à la liste des commandes</a>
+    <a href="<?= htmlspecialchars($back_url ?? '/commandes', ENT_QUOTES, 'UTF-8') ?>">Retour à la liste des commandes</a>
 </p>

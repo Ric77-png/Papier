@@ -105,6 +105,7 @@ class AuthController extends BaseController
         ]);
     }
 
+
     public function login(): void
     {
         $data = $this->app->request()->data;
@@ -136,7 +137,11 @@ class AuthController extends BaseController
                 $this->session->set('user_nom', $user['nom']);
                 $this->session->set('user_prenom', $user['prenom']);
 
-                $this->app->redirect('/clients');
+                if ($this->session->get('user_role') === 'administrateur' || $this->session->get('user_role') === 'gestionnaire') {
+                    $this->app->redirect('/clients');
+                } else {
+                    $this->app->redirect('/accueil');
+                }
                 return;
             }
         }
@@ -148,15 +153,18 @@ class AuthController extends BaseController
     }
 
     public function logout(): void
-{
-    // Vider les données de session
-    $this->session->clear();
+    {
+        // Vider les données de session
+        $this->session->clear();
 
-    // Détruire la session
-    $this->session->destroy($this->session->id());
+        // Détruire la session
+        $sessionId = $this->session->id();
+        if ($sessionId !== null) {
+            $this->session->destroy($sessionId);
+        }
 
-    // Rediriger vers la connexion
-    $this->app->redirect('/');
-}
+        // Rediriger vers la connexion
+        $this->app->redirect('/');
+    }
 
 }

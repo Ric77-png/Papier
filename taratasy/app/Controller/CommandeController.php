@@ -4,9 +4,20 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Controller\BaseController;
+use flight\Engine;
+use flight\database\SimplePdo;
+use flight\Session;
+
 class CommandeController extends BaseController
 {
+    private Session $session;
+
+    public function __construct(Engine $app, ?SimplePdo $db, Session $session)
+    {
+        parent::__construct($app, $db);
+        $this->session = $session;
+    }
+
     public function index(): void
     {
         $page = (int) ($this->app->request()->query['page'] ?? 1);
@@ -86,5 +97,78 @@ class CommandeController extends BaseController
         ]);
     }
 
+    public function commandeByUser(): void
+    {
+        $userId = $this->session->get('user_id');
+
+        if (!is_int($userId) || $userId <= 0) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commandes = $this->db->fetchAll(
+            "SELECT
+                c.id,
+                c.utilisateur_id,
+                u.nom AS nom_utilisateur,
+                u.prenom AS prenom_utilisateur,
+                c.date_commande,
+                c.montant_total,
+                c.statut
+            FROM Commande c
+            INNER JOIN Utilisateur u ON u.id = c.utilisateur_id
+            WHERE c.utilisateur_id = ?
+            ORDER BY c.date_commande DESC",
+            [$userId]
+        );
+
+        $this->app->render('accueil/commandes', [
+            'commandes' => $commandes
+        ]);
+    }
+
+    public function showForUser(string $id): void
+    {
+        $userId = $this->session->get('user_id');
+
+        if (!is_int($userId) || $userId <= 0) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $commande = $this->db->fetchRow(
+            "SELECT * FROM Commande WHERE id = ? AND utilisateur_id = ?",
+            [$id, $userId]
+        );
+
+        if (!$commande) {
+            $this->app->notFound();
+            return;
+        }
+
+        $lignes = $this->db->fetchAll(
+            "SELECT
+                lc.id,
+                lc.produit_id,
+                p.nom AS nom_produit,
+                p.reference AS reference_produit,
+                lc.quantite,
+                lc.prix_unitaire,
+                lc.sous_total
+            FROM LigneCommande lc
+            INNER JOIN Produit p ON p.id = lc.produit_id
+            WHERE lc.commande_id = ?
+            ORDER BY lc.id ASC",
+            [$id]
+        );
+
+        $this->app->render('commandes/show', [
+            'commande' => $commande,
+            'lignes' => $lignes,
+            'back_url' => '/accueil/mes-commandes'
+        ]);
+    }
+
+    
 }
 
