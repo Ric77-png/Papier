@@ -5,11 +5,41 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Controller\BaseController;
+use App\Utils\ListQuery;
 class ClientController extends BaseController
 {
     public function index(): void
     {
-        $page = (int) ($this->app->request()->query['page'] ?? 1);
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $dateFrom = ListQuery::date(ListQuery::text($query, 'date_from', 10));
+        $dateTo = ListQuery::date(ListQuery::text($query, 'date_to', 10));
+        $sortColumns = [
+            'id' => 'id',
+            'nom' => 'nom',
+            'prenom' => 'prenom',
+            'email' => 'email',
+            'date' => 'date_creation',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
+        $where = ["role = 'utilisateur'", 'actif = 1'];
+        $params = [];
+        if ($q !== '') {
+            $where[] = '(nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR telephone LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like, $like);
+        }
+        if ($dateFrom !== '') {
+            $where[] = 'date(date_creation) >= date(?)';
+            $params[] = $dateFrom;
+        }
+        if ($dateTo !== '') {
+            $where[] = 'date(date_creation) <= date(?)';
+            $params[] = $dateTo;
+        }
+        $whereSql = implode(' AND ', $where);
+
+        $page = (int) ($query['page'] ?? 1);
         if ($page < 1) {
             $page = 1;
         }
@@ -18,8 +48,14 @@ class ClientController extends BaseController
 
         // Compter le total pour la pagination
         $total = (int) $this->db->fetchField(
+<<<<<<< HEAD
     "SELECT COUNT(*) FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL"
 );
+=======
+            "SELECT COUNT(*) FROM Utilisateur WHERE {$whereSql}",
+            $params
+        );
+>>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
         $totalPages = (int) ceil($total / $perPage);
         if ($totalPages < 1) {
             $totalPages = 1;
@@ -27,14 +63,31 @@ class ClientController extends BaseController
 
         // Récupérer la page demandée
         $clients = $this->db->fetchAll(
+<<<<<<< HEAD
     "SELECT * FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL ORDER BY nom LIMIT ? OFFSET ?",
     [$perPage, $offset]
 );
+=======
+            "SELECT * FROM Utilisateur WHERE {$whereSql} ORDER BY {$orderBy}, id ASC LIMIT ? OFFSET ?",
+            array_merge($params, [$perPage, $offset])
+        );
+        $queryParams = ['q' => $q, 'date_from' => $dateFrom, 'date_to' => $dateTo, 'sort' => $sort, 'direction' => $direction];
+        $pagination = [
+            'previous' => $page > 1 ? ListQuery::url('/clients', array_merge($queryParams, ['page' => $page - 1])) : null,
+            'next' => $page < $totalPages ? ListQuery::url('/clients', array_merge($queryParams, ['page' => $page + 1])) : null,
+        ];
+>>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
 
         $this->app->render('clients/index', [
             'clients' => $clients,
             'page' => $page,
             'totalPages' => $totalPages,
+            'filters' => ['q' => $q, 'date_from' => $dateFrom, 'date_to' => $dateTo],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/clients', $queryParams, $sortColumns, $sort, $direction),
+            'pagination' => $pagination,
+            'resetUrl' => '/clients',
         ]);
     }
 

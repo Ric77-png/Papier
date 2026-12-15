@@ -4,18 +4,50 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\ListQuery;
+
 class CategoryController extends BaseController
 {
     //  LISTE DES PRODUITS
     public function index(): void
     {
-        // Jointure  table Produit avec Categorie pour avoir le nom de la catégorie
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $status = ListQuery::text($query, 'status', 10);
+        if (!in_array($status, ['active', 'inactive', 'all'], true)) {
+            $status = 'active';
+        }
+        $sortColumns = ['id' => 'id', 'nom' => 'nom', 'description' => 'description'];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
+        $where = [];
+        $params = [];
+        if ($status !== 'all') {
+            $where[] = 'actif = ?';
+            $params[] = $status === 'active' ? 1 : 0;
+        }
+        if ($q !== '') {
+            $where[] = '(nom LIKE ? OR description LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like);
+        }
+        $whereSql = $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
         $categories = $this->db->fetchAll(
+<<<<<<< HEAD
             "SELECT * FROM Categorie WHERE deleted_at IS NULL ORDER BY nom"
+=======
+             "SELECT * FROM Categorie{$whereSql} ORDER BY {$orderBy}, id ASC",
+             $params
+>>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
         );
+        $queryParams = ['q' => $q, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
         $this->app->render('categories/index', [
-            'categories' => $categories
+            'categories' => $categories,
+            'filters' => ['q' => $q, 'status' => $status],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/categories', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/categories',
         ]);
     }
 

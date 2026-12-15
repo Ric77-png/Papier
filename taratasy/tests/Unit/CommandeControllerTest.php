@@ -16,8 +16,11 @@ class CommandeControllerTest extends TestCase
     {
         $app = $this->getMockBuilder(Engine::class)
             ->disableOriginalConstructor()
-            ->addMethods(['render'])
+            ->addMethods(['render', 'request'])
             ->getMock();
+        $app->method('request')->willReturn((object) [
+            'query' => new \flight\util\Collection(),
+        ]);
 
         $db = $this->getMockBuilder(SimplePdo::class)
             ->disableOriginalConstructor()
@@ -41,7 +44,14 @@ class CommandeControllerTest extends TestCase
 
         $app->expects($this->once())
             ->method('render')
-            ->with('accueil/commandes', ['commandes' => []]);
+            ->with('accueil/commandes', $this->callback(static function (array $data): bool {
+                return $data['commandes'] === []
+                    && $data['filters'] === ['q' => '', 'status' => '', 'date_from' => '', 'date_to' => '']
+                    && $data['sort'] === 'date'
+                    && $data['direction'] === 'desc'
+                    && $data['resetUrl'] === '/accueil/mes-commandes'
+                    && isset($data['sortLinks']['date']);
+            }));
 
         $controller = new CommandeController($app, $db, $session);
         $controller->commandeByUser();

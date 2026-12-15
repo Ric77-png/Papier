@@ -4,22 +4,72 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Utils\ListQuery;
+
 class ProductController extends BaseController
 {
     //  LISTE DES PRODUITS
     public function index(): void
     {
-        // Jointure  table Produit avec Categorie pour avoir le nom de la catégorie
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $categoryId = ListQuery::text($query, 'category', 12);
+        if ($categoryId !== '' && !ctype_digit($categoryId)) {
+            $categoryId = '';
+        }
+        $status = ListQuery::text($query, 'status', 12);
+        if (!in_array($status, ['', 'available', 'low'], true)) {
+            $status = '';
+        }
+        $sortColumns = [
+            'reference' => 'p.reference',
+            'nom' => 'p.nom',
+            'categorie' => 'c.nom',
+            'prix' => 'p.prix',
+            'stock' => 'p.quantite_stock',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
+        $where = ['p.actif = 1'];
+        $params = [];
+        if ($q !== '') {
+            $where[] = '(p.nom LIKE ? OR p.reference LIKE ? OR p.description LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like);
+        }
+        if ($categoryId !== '') {
+            $where[] = 'p.categorie_id = ?';
+            $params[] = $categoryId;
+        }
+        if ($status === 'low') {
+            $where[] = 'p.quantite_stock <= p.seuil_alerte';
+        } elseif ($status === 'available') {
+            $where[] = 'p.quantite_stock > p.seuil_alerte';
+        }
+
         $products = $this->db->fetchAll(
             "SELECT p.*, c.nom AS categorie_nom 
              FROM Produit p 
              JOIN Categorie c ON p.categorie_id = c.id 
+<<<<<<< HEAD
              WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL 
              ORDER BY p.nom"
+=======
+             WHERE " . implode(' AND ', $where) . "
+             ORDER BY {$orderBy}, p.id ASC",
+            $params
+>>>>>>> 532724d01726520a873aa09995bb2e25c637ec12
         );
+        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
+        $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
         $this->app->render('products/index', [
-            'products' => $products
+            'products' => $products,
+            'categories' => $categories,
+            'filters' => ['q' => $q, 'category' => $categoryId, 'status' => $status],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/products',
         ]);
     }
 
@@ -175,17 +225,59 @@ class ProductController extends BaseController
     }
 
     public function AllProducts(): void {
-        // Jointure  table Produit avec Categorie pour avoir le nom de la catégorie
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $categoryId = ListQuery::text($query, 'category', 12);
+        if ($categoryId !== '' && !ctype_digit($categoryId)) {
+            $categoryId = '';
+        }
+        $status = ListQuery::text($query, 'status', 12);
+        if (!in_array($status, ['', 'available', 'low'], true)) {
+            $status = '';
+        }
+        $sortColumns = [
+            'reference' => 'p.reference',
+            'nom' => 'p.nom',
+            'categorie' => 'c.nom',
+            'prix' => 'p.prix',
+            'stock' => 'p.quantite_stock',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
+        $where = ['p.actif = 1'];
+        $params = [];
+        if ($q !== '') {
+            $where[] = '(p.nom LIKE ? OR p.reference LIKE ? OR p.description LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like);
+        }
+        if ($categoryId !== '') {
+            $where[] = 'p.categorie_id = ?';
+            $params[] = $categoryId;
+        }
+        if ($status === 'low') {
+            $where[] = 'p.quantite_stock <= p.seuil_alerte';
+        } elseif ($status === 'available') {
+            $where[] = 'p.quantite_stock > p.seuil_alerte';
+        }
         $products = $this->db->fetchAll(
             "SELECT p.*, c.nom AS categorie_nom 
              FROM Produit p 
              JOIN Categorie c ON p.categorie_id = c.id 
-             WHERE p.actif = 1 
-             ORDER BY p.nom"
+             WHERE " . implode(' AND ', $where) . "
+             ORDER BY {$orderBy}, p.id ASC",
+            $params
         );
+        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
+        $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
         $this->app->render('accueil/index', [
-            'products' => $products
+            'products' => $products,
+            'categories' => $categories,
+            'filters' => ['q' => $q, 'category' => $categoryId, 'status' => $status],
+            'sort' => $sort,
+            'direction' => $direction,
+            'sortLinks' => ListQuery::sortLinks('/accueil', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/accueil',
         ]);
     }
 
