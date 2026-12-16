@@ -417,6 +417,111 @@
     overflow-wrap: anywhere;
 }
 
+/* Chiffre d'affaires */
+
+.revenue-page .admin-page-header {
+    background: linear-gradient(120deg, #E9FAF5 0%, #FFFDF5 58%, #F1EAFE 100%);
+}
+
+.revenue-filter-card {
+    padding: 23px;
+}
+
+.revenue-section-title {
+    margin-bottom: 15px;
+}
+
+.revenue-section-title .admin-eyebrow {
+    margin-bottom: 3px;
+}
+
+.revenue-section-title h2 {
+    margin: 0;
+    color: var(--admin-ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.9rem;
+}
+
+.revenue-filter-form {
+    display: grid;
+    grid-template-columns: minmax(190px, 1.2fr) repeat(2, minmax(160px, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.revenue-filter-submit {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.revenue-total-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 30px;
+    margin-bottom: 30px;
+    border: 1px solid #BCEAE1;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #E9FAF5, #F5FFFB 70%, #FFFDF5);
+    box-shadow: var(--admin-shadow);
+}
+
+.revenue-total-card .admin-eyebrow {
+    margin-bottom: 4px;
+}
+
+.revenue-total-card h2 {
+    margin: 0;
+    color: var(--admin-ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.65rem;
+}
+
+.revenue-total-card p {
+    margin: 5px 0 0;
+    color: var(--admin-muted);
+    font-size: 0.82rem;
+}
+
+.revenue-total-card > strong {
+    color: var(--admin-turquoise-dark);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    white-space: nowrap;
+}
+
+.revenue-total-card > strong span {
+    font-size: 0.55em;
+}
+
+.revenue-section {
+    margin: 0 0 30px;
+}
+
+.revenue-orders-table {
+    min-width: 650px;
+}
+
+.revenue-chart-card {
+    padding: 20px;
+    border: 1px solid var(--admin-border);
+    border-radius: 19px;
+    background: var(--admin-white);
+    box-shadow: var(--admin-shadow);
+}
+
+.revenue-chart {
+    position: relative;
+    width: 100%;
+    height: 360px;
+}
+
+.revenue-chart-empty {
+    margin: 0 0 15px;
+    color: var(--admin-muted);
+    text-align: center;
+}
+
 /* Tableau de bord */
 
 .dashboard-links {
@@ -604,6 +709,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .revenue-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .revenue-filter-submit {
+        justify-content: flex-start;
+    }
+
     .dashboard-links {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -639,9 +752,29 @@
     }
 
     .admin-filter-form,
+    .revenue-filter-form,
     .admin-form-grid,
     .admin-detail-grid {
         grid-template-columns: 1fr;
+    }
+
+    .revenue-filter-submit .admin-button {
+        width: 100%;
+    }
+
+    .revenue-total-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 22px 19px;
+    }
+
+    .revenue-chart-card {
+        padding: 12px;
+    }
+
+    .revenue-chart {
+        height: 280px;
     }
 
     .dashboard-links {
