@@ -1,4 +1,3 @@
-
 <?php
 /** @var \flight\util\Collection $commande */
 /** @var array<int, array<string, mixed>> $lignes */
@@ -197,7 +196,7 @@ $commandeId = (int) $commande['id'];
                     action="/accueil/mes-commandes/<?= $commandeId ?>/annuler"
                     method="POST"
                     class="cancel-order-form"
-                    onsubmit="return confirm('Voulez-vous vraiment annuler cette commande ?');"
+                    data-confirm="Voulez-vous vraiment annuler cette commande ?"
                 >
                     <button type="submit" class="detail-cancel-button">
                         Annuler ma commande
@@ -231,3 +230,5 @@ $commandeId = (int) $commande['id'];
     </div>
 
 </div>
+
+<script src="/js/list-search.js" nonce="<?= htmlspecialchars($nonce ?? '', ENT_QUOTES, 'UTF-8') ?>" defer></script>

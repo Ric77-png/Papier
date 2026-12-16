@@ -89,12 +89,12 @@
                                 <a href="/clients/<?= $client['id'] ?>">Voir</a>
                                 <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
                                 <form method="POST" action="/clients/<?= $client['id'] ?>/delete"
-                                    onsubmit="return confirm('Supprimer ce client ?');">
+                                    data-confirm="Supprimer ce client ?" data-confirm-pending="Suppression…">
                                     <button class="admin-button admin-button-danger" type="submit">Supprimer</button>
                                 </form>
                                 <?php if (($user_role ?? '') === 'administrateur'): ?>
                                     <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete"
-                                        onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
+                                        data-confirm="Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.">
                                         <button class="admin-button admin-button-danger" type="submit">Suppression
                                             définitive</button>
                                     </form>

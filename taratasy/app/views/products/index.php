@@ -86,13 +86,13 @@
     <?php if (($user_role ?? '') === 'administrateur'): ?>
         <a href="/products/<?= $product['id'] ?>/edit">Modifier</a>
         <form method="POST" action="/products/<?= $product['id'] ?>/delete"
-              onsubmit="if(confirm('Supprimer ce produit ?')) { this.querySelector('button').disabled = true; this.querySelector('button').innerText = '...'; return true; } else { return false; }">
+              data-confirm="Supprimer ce produit ?" data-confirm-pending="Suppression…">
             <button class="admin-button admin-button-danger" type="submit">Supprimer</button>
         </form>
     <?php endif; ?>
     <?php if (($user_role ?? '') === 'administrateur'): ?>
         <form method="POST" action="/products/<?= $product['id'] ?>/force-delete"
-              onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce produit? Cette action est irréversible.');">
+              data-confirm="Supprimer DÉFINITIVEMENT ce produit ? Cette action est irréversible.">
             <button class="admin-button admin-button-danger" type="submit">Supprimer définitivement</button>
         </form>
     <?php endif; ?>

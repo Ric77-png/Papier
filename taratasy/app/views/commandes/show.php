@@ -46,7 +46,7 @@
                 <h2>Annuler cette commande</h2>
                 <p>Cette action est possible tant que la commande est en attente.</p>
             </div>
-            <form action="/commandes/<?= (int) $commande['id'] ?>/annuler" method="POST" onsubmit="return confirm('Annuler cette commande ?');">
+            <form action="/commandes/<?= (int) $commande['id'] ?>/annuler" method="POST" data-confirm="Annuler cette commande ?">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                 <button class="admin-button admin-button-danger" type="submit">Annuler la commande</button>
             </form>
@@ -94,3 +94,5 @@
         <?php endif; ?>
     </section>
 </main>
+
+<script src="/js/list-search.js" nonce="<?= htmlspecialchars($nonce ?? '', ENT_QUOTES, 'UTF-8') ?>" defer></script>

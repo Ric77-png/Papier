@@ -61,12 +61,12 @@
             <td><div class="admin-row-actions">
                 <a href="/categories/<?= $cat['id'] ?>/edit">Modifier</a>
                 <form method="POST" action="/categories/<?= $cat['id'] ?>/delete"
-                      onsubmit="if(confirm('Supprimer cette catégorie ?')) { this.querySelector('button').disabled = true; this.querySelector('button').innerText = '...'; return true; } else { return false; }">
+                      data-confirm="Supprimer cette catégorie ?" data-confirm-pending="Suppression…">
                     <button class="admin-button admin-button-danger" type="submit">Supprimer</button>
                 </form>
                 <?php if (($user_role ?? '') === 'administrateur'): ?>
                     <form method="POST" action="/categories/<?= $cat['id'] ?>/force-delete"
-                          onsubmit="return confirm('Supprimer DÉFINITIVEMENT cette catégorie ? Cette action est irréversible.');">
+                          data-confirm="Supprimer DÉFINITIVEMENT cette catégorie ? Cette action est irréversible.">
                         <button class="admin-button admin-button-danger" type="submit">Supprimer définitivement</button>
                     </form>
                 <?php endif; ?>
