@@ -228,5 +228,5 @@ $classesStatut = [
 
 </div>
 
-<script src="/js/list-search.js" defer></script>
+<script src="/js/list-search.js" nonce="<?= htmlspecialchars($nonce ?? '', ENT_QUOTES, 'UTF-8') ?>" defer></script>
 

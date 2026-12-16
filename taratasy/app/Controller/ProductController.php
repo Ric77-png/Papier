@@ -41,7 +41,7 @@ class ProductController extends BaseController
             'stock' => 'p.quantite_stock',
         ];
         [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
-        $where = ['p.actif = 1'];
+        $where = ['p.actif = 1', 'p.deleted_at IS NULL', 'c.deleted_at IS NULL'];
         $params = [];
         if ($q !== '') {
             $where[] = '(p.nom LIKE ? OR p.reference LIKE ? OR p.description LIKE ?)';
@@ -59,13 +59,14 @@ class ProductController extends BaseController
         }
 
         $products = $this->db->fetchAll(
-            "SELECT p.*, c.nom AS categorie_nom 
-             FROM Produit p 
-             JOIN Categorie c ON p.categorie_id = c.id 
-             WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL 
-             ORDER BY p.nom"
+            "SELECT p.*, c.nom AS categorie_nom
+             FROM Produit p
+             JOIN Categorie c ON p.categorie_id = c.id
+             WHERE " . implode(' AND ', $where) . "
+             ORDER BY {$orderBy}, p.id ASC",
+            $params
         );
-        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
+        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 AND deleted_at IS NULL ORDER BY nom");
         $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
         $this->app->render('products/index', [
@@ -76,7 +77,7 @@ class ProductController extends BaseController
             'direction' => $direction,
             'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
             'resetUrl' => '/products',
-             'user_role' => $this->session->get('user_role'),
+            'user_role' => $this->session->get('user_role'),
         ]);
     }
 
@@ -267,25 +268,25 @@ class ProductController extends BaseController
             $where[] = 'p.quantite_stock > p.seuil_alerte';
         }
         $products = $this->db->fetchAll(
-            "SELECT p.*, c.nom AS categorie_nom 
-             FROM Produit p 
-             JOIN Categorie c ON p.categorie_id = c.id 
-             WHERE " . implode(' AND ', $where) . "
+            "SELECT p.*, c.nom AS categorie_nom
+             FROM Produit p
+             JOIN Categorie c ON p.categorie_id = c.id
+             WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL AND " . implode(' AND ', $where) . "
              ORDER BY {$orderBy}, p.id ASC",
             $params
         );
-        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom");
+        $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 AND deleted_at IS NULL ORDER BY nom");
         $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
-        $this->app->render('accueil/index', [
+        $this->app->render('products/index', [
             'products' => $products,
             'categories' => $categories,
             'filters' => ['q' => $q, 'category' => $categoryId, 'status' => $status],
             'sort' => $sort,
             'direction' => $direction,
-            'sortLinks' => ListQuery::sortLinks('/accueil', $queryParams, $sortColumns, $sort, $direction),
-            'resetUrl' => '/accueil',
-            'prenom' => $this->session->get('user_prenom'),
+            'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/products',
+             'user_role' => $this->session->get('user_role'),
         ]);
     }
 

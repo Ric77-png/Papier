@@ -68,7 +68,7 @@ $viewsPath = $projectRoot . $ds . 'app' . $ds . 'views';
 // Map Flight render → moteur PHP natif
 // Usage : $app->render('clients/index', ['clients' => $clients])
 // Charge app/views/clients/index.php et extrait les variables du tableau $data
-$app->map('render', function (string $template, array $data = []) use ($app, $viewsPath) {
+$app->map('render', function (string $template, array $data = []) use ($app, $viewsPath, $nonce) {
     // Enlever une éventuelle extension .php ou .twig déjà présente
     $template = preg_replace('/\.(php|twig)$/', '', $template);
 
@@ -78,7 +78,11 @@ $app->map('render', function (string $template, array $data = []) use ($app, $vi
         throw new RuntimeException("Vue introuvable : {$file}");
     }
 
-    // Extraire les variables pour qu'elles soient accessibles dans la vue
+    // Injecter les valeurs globales dans chaque vue PHP
+    $data = array_merge([
+        'nonce' => $nonce,
+        'csp_nonce' => $nonce,
+    ], $data);
     extract($data, EXTR_SKIP);
 
     // Capturer la sortie de la vue

@@ -30,7 +30,7 @@ class CategoryController extends BaseController
         }
         $sortColumns = ['id' => 'id', 'nom' => 'nom', 'description' => 'description'];
         [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
-        $where = [];
+        $where = ['deleted_at IS NULL'];
         $params = [];
         if ($status !== 'all') {
             $where[] = 'actif = ?';
@@ -41,9 +41,10 @@ class CategoryController extends BaseController
             $like = '%' . $q . '%';
             array_push($params, $like, $like);
         }
-        $whereSql = $where === [] ? '' : ' WHERE ' . implode(' AND ', $where);
+        $whereSql = ' WHERE ' . implode(' AND ', $where);
         $categories = $this->db->fetchAll(
-            "SELECT * FROM Categorie WHERE deleted_at IS NULL ORDER BY nom"
+            "SELECT * FROM Categorie{$whereSql} ORDER BY {$orderBy}, id ASC",
+            $params
         );
         $queryParams = ['q' => $q, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 

@@ -23,28 +23,37 @@
         <?php endif; ?>
         <a class="admin-button admin-button-secondary" href="/profil">Mon profil</a>
         <a class="admin-button admin-button-secondary" href="/commandes">Voir les commandes</a>
-       
+
     </nav>
 
     <section class="admin-filter-card">
         <form class="admin-filter-form" method="GET" action="/clients" data-list-search>
             <div class="admin-field">
                 <label for="client-search">Rechercher un client</label>
-                <input id="client-search" type="search" name="q" value="<?= htmlspecialchars((string) ($filters['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Nom, prénom, e-mail, téléphone" data-search-debounce>
+                <input id="client-search" type="search" name="q"
+                    value="<?= htmlspecialchars((string) ($filters['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    placeholder="Nom, prénom, e-mail, téléphone" data-search-debounce>
             </div>
             <div class="admin-field">
                 <label for="client-date-from">Créé à partir du</label>
-                <input id="client-date-from" type="date" name="date_from" value="<?= htmlspecialchars((string) ($filters['date_from'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+                <input id="client-date-from" type="date" name="date_from"
+                    value="<?= htmlspecialchars((string) ($filters['date_from'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    data-submit-change>
             </div>
             <div class="admin-field">
                 <label for="client-date-to">Jusqu'au</label>
-                <input id="client-date-to" type="date" name="date_to" value="<?= htmlspecialchars((string) ($filters['date_to'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+                <input id="client-date-to" type="date" name="date_to"
+                    value="<?= htmlspecialchars((string) ($filters['date_to'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    data-submit-change>
             </div>
-            <input type="hidden" name="sort" value="<?= htmlspecialchars((string) ($sort ?? 'nom'), ENT_QUOTES, 'UTF-8') ?>">
-            <input type="hidden" name="direction" value="<?= htmlspecialchars((string) ($direction ?? 'asc'), ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="sort"
+                value="<?= htmlspecialchars((string) ($sort ?? 'nom'), ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="direction"
+                value="<?= htmlspecialchars((string) ($direction ?? 'asc'), ENT_QUOTES, 'UTF-8') ?>">
             <div class="admin-filter-actions">
                 <button class="admin-button" type="submit">Filtrer</button>
-                <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($resetUrl ?? '/clients', ENT_QUOTES, 'UTF-8') ?>">Réinitialiser</a>
+                <a class="admin-button admin-button-secondary"
+                    href="<?= htmlspecialchars($resetUrl ?? '/clients', ENT_QUOTES, 'UTF-8') ?>">Réinitialiser</a>
             </div>
         </form>
     </section>
@@ -63,7 +72,10 @@
             </thead>
             <tbody>
                 <?php if (empty($clients)): ?>
-                    <tr><td class="admin-empty-cell" colspan="6">Aucun client ne correspond à votre recherche ou à vos filtres.</td></tr>
+                    <tr>
+                        <td class="admin-empty-cell" colspan="6">Aucun client ne correspond à votre recherche ou à vos
+                            filtres.</td>
+                    </tr>
                 <?php endif; ?>
                 <?php foreach ($clients as $client): ?>
                     <tr>
@@ -76,12 +88,15 @@
                             <div class="admin-row-actions">
                                 <a href="/clients/<?= $client['id'] ?>">Voir</a>
                                 <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
-                                <form method="POST" action="/clients/<?= $client['id'] ?>/delete" onsubmit="return confirm('Supprimer ce client ?');">
+                                <form method="POST" action="/clients/<?= $client['id'] ?>/delete"
+                                    onsubmit="return confirm('Supprimer ce client ?');">
                                     <button class="admin-button admin-button-danger" type="submit">Supprimer</button>
                                 </form>
                                 <?php if (($user_role ?? '') === 'administrateur'): ?>
-                                    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete" onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
-                                        <button class="admin-button admin-button-danger" type="submit">Suppression définitive</button>
+                                    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete"
+                                        onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
+                                        <button class="admin-button admin-button-danger" type="submit">Suppression
+                                            définitive</button>
                                     </form>
                                 <?php endif; ?>
                             </div>
@@ -94,17 +109,19 @@
 
     <nav class="admin-pagination" aria-label="Pagination des clients">
         <?php if ($pagination['previous'] !== null): ?>
-            <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($pagination['previous'], ENT_QUOTES, 'UTF-8') ?>">← Précédent</a>
+            <a class="admin-button admin-button-secondary"
+                href="<?= htmlspecialchars($pagination['previous'], ENT_QUOTES, 'UTF-8') ?>">← Précédent</a>
         <?php else: ?>
             <span></span>
         <?php endif; ?>
         <strong>Page <?= $page ?> / <?= $totalPages ?></strong>
         <?php if ($pagination['next'] !== null): ?>
-            <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($pagination['next'], ENT_QUOTES, 'UTF-8') ?>">Suivant →</a>
+            <a class="admin-button admin-button-secondary"
+                href="<?= htmlspecialchars($pagination['next'], ENT_QUOTES, 'UTF-8') ?>">Suivant →</a>
         <?php else: ?>
             <span></span>
         <?php endif; ?>
     </nav>
 
-    <script src="/js/list-search.js" defer></script>
+    <script src="/js/list-search.js" nonce="<?= htmlspecialchars($nonce ?? '', ENT_QUOTES, 'UTF-8') ?>" defer></script>
 </main>

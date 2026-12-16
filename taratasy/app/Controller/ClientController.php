@@ -59,20 +59,22 @@ class ClientController extends BaseController
         $perPage = 10;
         $offset = ($page - 1) * $perPage;
 
-        // Compter le total pour la pagination
+        // Compter le total avec les filtres actifs
         $total = (int) $this->db->fetchField(
-    "SELECT COUNT(*) FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL"
-);
+            "SELECT COUNT(*) FROM Utilisateur WHERE {$whereSql} AND deleted_at IS NULL",
+            $params
+        );
         $totalPages = (int) ceil($total / $perPage);
         if ($totalPages < 1) {
             $totalPages = 1;
         }
 
-        // Récupérer la page demandée
+        // Récupérer la page demandée avec les filtres et le tri actifs
         $clients = $this->db->fetchAll(
-    "SELECT * FROM Utilisateur WHERE role = 'utilisateur' AND deleted_at IS NULL ORDER BY nom LIMIT ? OFFSET ?",
-    [$perPage, $offset]
-);
+            "SELECT * FROM Utilisateur WHERE {$whereSql} AND deleted_at IS NULL
+             ORDER BY {$orderBy}, id ASC LIMIT ? OFFSET ?",
+            array_merge($params, [$perPage, $offset])
+        );
         
         $queryParams = ['q' => $q, 'date_from' => $dateFrom, 'date_to' => $dateTo, 'sort' => $sort, 'direction' => $direction];
         $pagination = [

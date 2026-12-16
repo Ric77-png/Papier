@@ -42,7 +42,7 @@
         </form>
     </section>
 
-    <script>
+    <script nonce="<?= htmlspecialchars($nonce ?? '', ENT_QUOTES, 'UTF-8') ?>">
     function submitForm(form) {
         const btn = form.querySelector('#submit-btn');
         btn.disabled = true;
