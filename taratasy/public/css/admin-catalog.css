@@ -844,3 +844,199 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Commandes */
+
+.order-filter-form {
+    grid-template-columns: minmax(210px, 2fr) minmax(150px, 1fr) repeat(2, minmax(130px, 0.8fr)) minmax(180px, 1.2fr);
+}
+
+.order-filter-form .admin-filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 3px;
+}
+
+.order-list-table,
+.order-pending-table {
+    min-width: 760px;
+}
+
+.order-list-table .admin-row-actions {
+    min-width: 120px;
+}
+
+.order-status-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border: 1px solid #DCE8E3;
+    border-radius: 20px;
+    background: #EAF0EC;
+    color: var(--admin-ink);
+    font-size: 0.75rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.order-status-chip[data-status="en_attente"] {
+    border-color: #F0DDA0;
+    background: var(--admin-yellow);
+    color: #684F00;
+}
+
+.order-status-chip[data-status="validee"] {
+    border-color: #B8E7D4;
+    background: #DDF5E9;
+    color: #08634F;
+}
+
+.order-status-chip[data-status="en_preparation"] {
+    border-color: #D2BFF0;
+    background: #EDE3FC;
+    color: #49317A;
+}
+
+.order-status-chip[data-status="terminee"] {
+    border-color: #AEE8DE;
+    background: #D9F7F1;
+    color: #075F58;
+}
+
+.order-status-chip[data-status="annulee"] {
+    border-color: #EAB0BE;
+    background: #FCE5EA;
+    color: #762D40;
+}
+
+.order-detail-card .revenue-section-title {
+    margin: 0 16px 3px;
+}
+
+.order-total-value {
+    color: var(--admin-turquoise-dark) !important;
+    font-size: 1.2rem !important;
+}
+
+.order-actions-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    margin: 0 0 28px;
+    border: 1px solid #EAB0BE;
+    border-radius: 17px;
+    background: #FFF7F8;
+}
+
+.order-actions-card h2 {
+    margin: 0;
+    color: var(--admin-ink);
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.6rem;
+}
+
+.order-actions-card p {
+    margin: 5px 0 0;
+    color: var(--admin-muted);
+    font-size: 0.82rem;
+}
+
+.order-actions-card form {
+    margin: 0;
+}
+
+.order-lines-section {
+    margin-top: 28px;
+}
+
+.order-lines-table {
+    min-width: 720px;
+}
+
+.order-quantity-chip {
+    display: inline-flex;
+    min-width: 32px;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #DFF8F3;
+    color: var(--admin-turquoise-dark);
+    font-weight: 900;
+}
+
+.order-pending-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 19px;
+    margin-bottom: 16px;
+    border: 1px solid #F0DDA0;
+    border-radius: 15px;
+    background: #FFFDF0;
+    color: var(--admin-ink);
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.order-pending-summary strong {
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 50%;
+    background: var(--admin-yellow);
+    color: #684F00;
+    font-size: 1rem;
+}
+
+.admin-form-global-error {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #E9BABA;
+    border-radius: 12px;
+    background: #FFF0F0;
+    color: #9B2525;
+    font-size: 0.87rem;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+    .order-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-filter-form .admin-filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .order-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .order-filter-form .admin-filter-actions {
+        grid-column: auto;
+    }
+
+    .order-actions-card {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .order-actions-card .admin-button {
+        width: 100%;
+    }
+
+    .order-detail-card .revenue-section-title {
+        margin-right: 0;
+        margin-left: 0;
+    }
+}

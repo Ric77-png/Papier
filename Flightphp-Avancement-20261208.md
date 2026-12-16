@@ -234,7 +234,7 @@ ORDER BY periode ASC;
 - [ ] Changer son mot de passe en saisissant l'ancien
 
 **Adresse du dernier commit : …**
-
+https://github.com/Ric77-png/Papier
 ---
 
 ## Usage de l'IA
@@ -242,16 +242,15 @@ ORDER BY periode ASC;
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
-| ----- | ------------- | ----------------------- | ---------------------- | ----------------------------------- |
-| …     | …             | …                       | …                      | …                                   |
+| 5 | deepseek | différence entre la suppression definitive et de supprimer | ---------------------- | ca a marché mais il y avait des petites erreurs |
+| 9  |    chatgpt   |template/css                   | …                      |template adapté pour tous les pages             |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
-
-…
+dans les index de categories, produits et clients il a mis le role dans $SESSION et l'option suppression definitive n'a pas marché ; reperé car il n'y avait pas de supprimer definitivement dans /categories et /produits
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
-
-…
+la suppression logique ou soft delete: en utilisant deleted_at = NOW() la ligne reste en base meme si supprimé 
+la suppression definitive ou hard delete en admin la ligne disparait pour toujours
 
 ---
 
@@ -269,8 +268,8 @@ Une ligne par séance de travail.
 
 | Membre           | Principales contributions |
 | ---------------- | ------------------------- |
-| Membre 1 (ETU 1) | …                         |
-| Membre 2 (ETU 2) | …                         |
+| Membre 1 (ETU 1) | 4308                        |
+| Membre 2 (ETU 2) | 4369                         |
 
 ---
 
@@ -278,8 +277,10 @@ Une ligne par séance de travail.
 
 **Points réussis :** …
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** filtrage, suppression definitive, 
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
 
+
 **Points à reprendre avec l'enseignant :** …
+sql, routage avec les roles, routes groupé 
