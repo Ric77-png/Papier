@@ -73,16 +73,16 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x] | 16-12-26 | ETU 2 |
+| Lien de vérification envoyé à l'inscription | [x] | 16-12-26 | ETU 2 |
+| Renvoi possible du lien | [x] | 16-12-26 | ETU 2 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [x] | 16-12-26 | ETU 2 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [x] | 16-12-26 | ETU 2 |
+| Ancienne adresse conservée jusqu'à la confirmation | [X] | 16-12-26 | ETU 2 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas verifie
 
 ---
 
