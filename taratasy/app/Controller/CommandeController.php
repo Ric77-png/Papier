@@ -101,9 +101,13 @@ class CommandeController extends BaseController
         );
         $categories = $this->db->fetchAll('SELECT id, nom FROM Categorie WHERE actif = 1 ORDER BY nom');
         $queryParams = [
-            'q' => $q, 'status' => $status, 'date_from' => $dateFrom,
-            'date_to' => $dateTo, 'category' => $categoryId,
-            'sort' => $sort, 'direction' => $direction,
+            'q' => $q,
+            'status' => $status,
+            'date_from' => $dateFrom,
+            'date_to' => $dateTo,
+            'category' => $categoryId,
+            'sort' => $sort,
+            'direction' => $direction,
         ];
         $pagination = [
             'previous' => $page > 1 ? ListQuery::url('/commandes', array_merge($queryParams, ['page' => $page - 1])) : null,
@@ -126,122 +130,122 @@ class CommandeController extends BaseController
 
 
 
-public function create(): void
-{
-    
-    $clients = $this->db->fetchAll(
-        "SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom"
-    );
-    
-    $produits = $this->db->fetchAll(
-        "SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom"
-    );
+    public function create(): void
+    {
 
-    $this->app->render('commandes/create', [
-        'clients'  => $clients,
-        'produits' => $produits,
-        'errors'   => [],
-        'old'      => [],
-    ]);
-}
-
-// Enregistrer la commande + sa première ligne
-public function store(): void
-{
-    $data   = $this->app->request()->data;
-    $errors = [];
-
-    // Validation
-    if (empty($data['utilisateur_id']) || !is_numeric($data['utilisateur_id'])) {
-        $errors['utilisateur_id'] = 'Le client est obligatoire.';
-    }
-    if (empty($data['produit_id']) || !is_numeric($data['produit_id'])) {
-        $errors['produit_id'] = 'Le produit est obligatoire.';
-    }
-    if (empty($data['quantite']) || !is_numeric($data['quantite']) || (int)$data['quantite'] <= 0) {
-        $errors['quantite'] = 'La quantité doit être un entier positif.';
-    }
-
-    // Vérifier le stock disponible
-    $produit = null;
-    if (empty($errors['produit_id'])) {
-        $produit = $this->db->fetchRow(
-            "SELECT * FROM Produit WHERE id = ? AND actif = 1",
-            [$data['produit_id']]
+        $clients = $this->db->fetchAll(
+            "SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom"
         );
-        if (!$produit) {
-            $errors['produit_id'] = 'Produit introuvable.';
-        } elseif (!empty($data['quantite']) && (int)$data['quantite'] > (int)$produit['quantite_stock']) {
-            $errors['quantite'] = 'Stock insuffisant (disponible : ' . $produit['quantite_stock'] . ').';
-        }
-    }
 
-    if ($errors) {
-        $clients  = $this->db->fetchAll("SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom");
-        $produits = $this->db->fetchAll("SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom");
+        $produits = $this->db->fetchAll(
+            "SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom"
+        );
+
         $this->app->render('commandes/create', [
-            'clients'  => $clients,
+            'clients' => $clients,
             'produits' => $produits,
-            'errors'   => $errors,
-            'old'      => $data,
+            'errors' => [],
+            'old' => [],
         ]);
-        return;
     }
 
-    // Transaction : créer la commande + la ligne + mettre à jour le stock
-    $quantite   = (int)$data['quantite'];
-    $prixUni    = (int)$produit['prix'];
-    $sousTotal  = $quantite * $prixUni;
+    // Enregistrer la commande + sa première ligne
+    public function store(): void
+    {
+        $data = $this->app->request()->data;
+        $errors = [];
 
-    
-try {
-    $commandeId = $this->db->transaction(function ($db) use ($data, $produit, $quantite, $prixUni, $sousTotal) {
-        // 1. Commande
-        $db->runQuery(
-            "INSERT INTO Commande (utilisateur_id, date_commande, montant_total, statut)
+        // Validation
+        if (empty($data['utilisateur_id']) || !is_numeric($data['utilisateur_id'])) {
+            $errors['utilisateur_id'] = 'Le client est obligatoire.';
+        }
+        if (empty($data['produit_id']) || !is_numeric($data['produit_id'])) {
+            $errors['produit_id'] = 'Le produit est obligatoire.';
+        }
+        if (empty($data['quantite']) || !is_numeric($data['quantite']) || (int) $data['quantite'] <= 0) {
+            $errors['quantite'] = 'La quantité doit être un entier positif.';
+        }
+
+        // Vérifier le stock disponible
+        $produit = null;
+        if (empty($errors['produit_id'])) {
+            $produit = $this->db->fetchRow(
+                "SELECT * FROM Produit WHERE id = ? AND actif = 1",
+                [$data['produit_id']]
+            );
+            if (!$produit) {
+                $errors['produit_id'] = 'Produit introuvable.';
+            } elseif (!empty($data['quantite']) && (int) $data['quantite'] > (int) $produit['quantite_stock']) {
+                $errors['quantite'] = 'Stock insuffisant (disponible : ' . $produit['quantite_stock'] . ').';
+            }
+        }
+
+        if ($errors) {
+            $clients = $this->db->fetchAll("SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom");
+            $produits = $this->db->fetchAll("SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom");
+            $this->app->render('commandes/create', [
+                'clients' => $clients,
+                'produits' => $produits,
+                'errors' => $errors,
+                'old' => $data,
+            ]);
+            return;
+        }
+
+        // Transaction : créer la commande + la ligne + mettre à jour le stock
+        $quantite = (int) $data['quantite'];
+        $prixUni = (int) $produit['prix'];
+        $sousTotal = $quantite * $prixUni;
+
+
+        try {
+            $commandeId = $this->db->transaction(function ($db) use ($data, $produit, $quantite, $prixUni, $sousTotal) {
+                // 1. Commande
+                $db->runQuery(
+                    "INSERT INTO Commande (utilisateur_id, date_commande, montant_total, statut)
              VALUES (?, datetime('now'), ?, 'en_attente')",
-            [$data['utilisateur_id'], $sousTotal]
-        );
-        $commandeId = (int)$db->lastInsertId();
+                    [$data['utilisateur_id'], $sousTotal]
+                );
+                $commandeId = (int) $db->lastInsertId();
 
-        // 2. Ligne de commande
-        $db->runQuery(
-            "INSERT INTO LigneCommande (commande_id, produit_id, quantite, prix_unitaire, sous_total)
+                // 2. Ligne de commande
+                $db->runQuery(
+                    "INSERT INTO LigneCommande (commande_id, produit_id, quantite, prix_unitaire, sous_total)
              VALUES (?, ?, ?, ?, ?)",
-            [$commandeId, $produit['id'], $quantite, $prixUni, $sousTotal]
-        );
+                    [$commandeId, $produit['id'], $quantite, $prixUni, $sousTotal]
+                );
 
-        // 3. Mise à jour du stock
-        $db->runQuery(
-            "UPDATE Produit SET quantite_stock = quantite_stock - ? WHERE id = ?",
-            [$quantite, $produit['id']]
-        );
+                // 3. Mise à jour du stock
+                $db->runQuery(
+                    "UPDATE Produit SET quantite_stock = quantite_stock - ? WHERE id = ?",
+                    [$quantite, $produit['id']]
+                );
 
-        // 4. Mouvement de stock (traçabilité)
-        $userId = $this->session->get('user_id') ?? 1;
-        $db->runQuery(
-            "INSERT INTO MouvementStock (produit_id, utilisateur_id, type_mouvement, quantite, motif, date_mouvement)
+                // 4. Mouvement de stock (traçabilité)
+                $userId = $this->session->get('user_id') ?? 1;
+                $db->runQuery(
+                    "INSERT INTO MouvementStock (produit_id, utilisateur_id, type_mouvement, quantite, motif, date_mouvement)
              VALUES (?, ?, 'sortie', ?, ?, datetime('now'))",
-            [$produit['id'], $userId, $quantite, "Commande #$commandeId"]
-        );
+                    [$produit['id'], $userId, $quantite, "Commande #$commandeId"]
+                );
 
-        return $commandeId;
-    });
-} catch (\Throwable $e) {
-    $errors['global'] = 'Erreur lors de la création de la commande : ' . $e->getMessage();
-    $clients  = $this->db->fetchAll("SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom");
-    $produits = $this->db->fetchAll("SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom");
-    $this->app->render('commandes/create', [
-        'clients'  => $clients,
-        'produits' => $produits,
-        'errors'   => $errors,
-        'old'      => $data,
-    ]);
-    return;
-}
+                return $commandeId;
+            });
+        } catch (\Throwable $e) {
+            $errors['global'] = 'Erreur lors de la création de la commande : ' . $e->getMessage();
+            $clients = $this->db->fetchAll("SELECT id, nom, prenom FROM Utilisateur WHERE role = 'utilisateur' AND actif = 1 ORDER BY nom");
+            $produits = $this->db->fetchAll("SELECT id, nom, prix, quantite_stock FROM Produit WHERE actif = 1 ORDER BY nom");
+            $this->app->render('commandes/create', [
+                'clients' => $clients,
+                'produits' => $produits,
+                'errors' => $errors,
+                'old' => $data,
+            ]);
+            return;
+        }
 
-$this->app->redirect('/commandes');
-}
+        $this->app->redirect('/commandes');
+    }
 
     public function show(string $id): void
     {
@@ -326,6 +330,20 @@ $this->app->redirect('/commandes');
 
         if (!is_int($userId) || $userId <= 0) {
             $this->app->redirect('/');
+            return;
+        }
+        // Vérifier si l'adresse email est confirmée
+        $emailVerified = $this->db->fetchField(
+            "SELECT email_verified_at
+     FROM Utilisateur
+     WHERE id = ?",
+            [$userId]
+        );
+
+        if ($emailVerified === null) {
+            $this->app->render('accueil/verification-requise', [
+                'nonce' => (string) $this->app->get('csp_nonce'),
+            ]);
             return;
         }
 
@@ -431,7 +449,7 @@ $this->app->redirect('/commandes');
             'commande' => $commande,
             'lignes' => $lignes,
         ]);
-    } 
+    }
 
 
     /**
@@ -503,8 +521,8 @@ $this->app->redirect('/commandes');
         ]);
     }
 
-   
-     
+
+
     public function updateForUser(string $id): void
     {
         $userId = $this->getUserId();
@@ -732,7 +750,7 @@ $this->app->redirect('/commandes');
         $this->app->redirect('/accueil/mes-commandes');
     }
 
-    
+
 }
 
 

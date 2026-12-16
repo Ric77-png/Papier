@@ -278,15 +278,16 @@ class ProductController extends BaseController
         $categories = $this->db->fetchAll("SELECT id, nom FROM Categorie WHERE actif = 1 AND deleted_at IS NULL ORDER BY nom");
         $queryParams = ['q' => $q, 'category' => $categoryId, 'status' => $status, 'sort' => $sort, 'direction' => $direction];
 
-        $this->app->render('products/index', [
+        $this->app->render('accueil/index', [
             'products' => $products,
             'categories' => $categories,
             'filters' => ['q' => $q, 'category' => $categoryId, 'status' => $status],
             'sort' => $sort,
             'direction' => $direction,
-            'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
-            'resetUrl' => '/products',
+            'sortLinks' => ListQuery::sortLinks('/accueil', $queryParams, $sortColumns, $sort, $direction),
+            'resetUrl' => '/accueil',
              'user_role' => $this->session->get('user_role'),
+             'prenom' => $this->session->get('user_prenom'),
         ]);
     }
 

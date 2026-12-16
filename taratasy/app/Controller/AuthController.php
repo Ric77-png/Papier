@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Controller\BaseController;
 use flight\Session;
+use App\services\EmailVerificationService;
 
 class AuthController extends BaseController
 {
@@ -19,6 +20,8 @@ class AuthController extends BaseController
         parent::__construct($app, $db);
         $this->session = $session;
     }
+
+
 
 
 
@@ -78,41 +81,32 @@ class AuthController extends BaseController
             ]
         );
 
-        // Récupération de l'identifiant du nouvel utilisateur
         $userId = (int) $this->db->fetchField(
             "SELECT last_insert_rowid()"
         );
 
-        // Récupération des informations du compte créé
-        $user = $this->db->fetchRow(
-            "SELECT id, nom, prenom, role
-         FROM Utilisateur
-         WHERE id = ? AND actif = 1",
-            [$userId]
-        );
+        // Génération du token de vérification
+        $verificationService = new EmailVerificationService($this->db);
+        $token = $verificationService->generateToken($userId);
 
-        if (!$user) {
-            throw new \RuntimeException(
-                "Impossible de récupérer le compte nouvellement créé."
-            );
-        }
+        $lienVerification = '/verification-email/' . $token;
 
-        // Initialisation de la session comme pour le login
+        // Connexion automatique de l'utilisateur
         $this->session->regenerate();
+        $this->session->set('user_id', $userId);
+        $this->session->set('user_role', 'utilisateur');
+        $this->session->set('user_nom', $nom);
+        $this->session->set('user_prenom', $prenom);
 
-        $this->session->set('user_id', (int) $user['id']);
-        $this->session->set('user_role', $user['role']);
-        $this->session->set('user_nom', $user['nom']);
-        $this->session->set('user_prenom', $user['prenom']);
-
-        // Message de succès pour l'accueil
-        $this->session->set(
-            'success_message',
-            'Votre compte a été créé avec succès ! Bienvenue sur Taratasy.'
-        );
-
-        $this->app->redirect('/accueil');
+        // Affichage de la page de vérification
+        $this->app->render('auth/verification', [
+            'lienVerification' => $lienVerification,
+            'email' => $email,
+            'nonce' => (string) $this->app->get('csp_nonce'),
+        ]);
     }
+
+
 
 
     public function registerForm(): void
@@ -133,6 +127,7 @@ class AuthController extends BaseController
     }
 
 
+
     public function login(): void
     {
         $data = $this->app->request()->data;
@@ -146,7 +141,8 @@ class AuthController extends BaseController
             $errors['connexion'] = 'Email ou mot de passe incorrect.';
         } else {
             $user = $this->db->fetchRow(
-                "SELECT id, nom, prenom, email, mot_de_passe, role
+                "SELECT id, nom, prenom, email, mot_de_passe, role,
+                    email_verified_at
              FROM Utilisateur
              WHERE email = ? AND actif = 1",
                 [$email]
@@ -164,21 +160,20 @@ class AuthController extends BaseController
                 $this->session->set('user_nom', $user['nom']);
                 $this->session->set('user_prenom', $user['prenom']);
 
-                $role = $this->session->get('user_role');
-
-                if ($role === 'administrateur') {
+                // Redirection selon le rôle
+                if ($user['role'] === 'administrateur') {
                     $this->app->redirect('/admin/tableau-de-bord');
-                } elseif ($role === 'gestionnaire') {
+                } elseif ($user['role'] === 'gestionnaire') {
                     $this->app->redirect('/clients');
                 } else {
                     $this->app->redirect('/accueil');
                 }
 
                 return;
-                return;
             }
         }
 
+        // Afficher les erreurs de connexion
         $this->app->render('auth/login', [
             'errors' => $errors,
             'old' => ['email' => $email],
@@ -186,12 +181,61 @@ class AuthController extends BaseController
     }
 
 
+
+    public function verifyEmail(string $token): void
+    {
+        $verificationService = new EmailVerificationService($this->db);
+        $userId = $verificationService->verifyToken($token);
+
+        if ($userId === false) {
+            $this->app->render('auth/verification-result', [
+                'success' => false,
+                'message' => 'Ce lien est invalide ou a expiré.',
+            ]);
+            return;
+        }
+
+        // Récupérer les informations de l'utilisateur
+        $user = $this->db->fetchRow(
+            "SELECT id, nom, prenom, role
+         FROM Utilisateur
+         WHERE id = ? AND actif = 1",
+            [$userId]
+        );
+
+        if (!$user) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        // Créer la session
+        $this->session->regenerate();
+        $this->session->set('user_id', (int) $user['id']);
+        $this->session->set('user_role', $user['role']);
+        $this->session->set('user_nom', $user['nom']);
+        $this->session->set('user_prenom', $user['prenom']);
+
+        // Redirection vers l'accueil
+        $this->app->redirect('/accueil');
+    }
+
+    public function verificationInfo(): void
+    {
+        $this->app->render('auth/verification-result', [
+            'success' => false,
+            'message' => 'Veuillez utiliser le lien de vérification affiché après votre inscription.',
+        ]);
+    }
+
+
+
+
     public function profileForm(): void
     {
         $userId = (int) $this->session->get('user_id');
 
         $user = $this->db->fetchRow(
-            "SELECT id, nom, prenom, email
+            "SELECT id, nom, prenom, email, pending_email
          FROM Utilisateur
          WHERE id = ?",
             [$userId]
@@ -210,6 +254,7 @@ class AuthController extends BaseController
             'profileSuccess' => $this->session->get('profileSuccess'),
             'profileError' => $this->session->get('profileError'),
             'passwordSuccess' => $this->session->get('passwordSuccess'),
+            'emailChangeLink' => $this->session->get('emailChangeLink'),
 
             // Données conservées après une erreur
             'errors' => $this->session->get('profileErrors') ?? [],
@@ -224,7 +269,11 @@ class AuthController extends BaseController
         $this->session->set('profileErrors', null);
         $this->session->set('passwordErrors', null);
         $this->session->set('oldProfile', null);
+        $this->session->set('emailChangeLink', null);
     }
+
+
+
 
     public function updateProfile(): void
     {
@@ -236,6 +285,18 @@ class AuthController extends BaseController
         $email = trim($data['email'] ?? '');
 
         $errors = [];
+
+        $user = $this->db->fetchRow(
+            "SELECT email FROM Utilisateur WHERE id = ?",
+            [$userId]
+        );
+
+        if (!$user) {
+            $this->app->redirect('/profil');
+            return;
+        }
+
+        $ancienEmail = (string) $user['email'];
 
         if ($nom === '') {
             $errors[] = 'Le nom est obligatoire.';
@@ -250,11 +311,11 @@ class AuthController extends BaseController
         } elseif (
             $this->db->fetchField(
                 "SELECT 1 FROM Utilisateur
-         WHERE email = ? COLLATE NOCASE AND id != ?",
+             WHERE email = ? COLLATE NOCASE AND id != ?",
                 [$email, $userId]
             )
         ) {
-            $errors[] = 'Cet email est déjà utilisé.';
+            $errors[] = 'Cette adresse email est déjà utilisée.';
         }
 
         if (!empty($errors)) {
@@ -271,20 +332,54 @@ class AuthController extends BaseController
         }
 
         try {
+            // Modifier immédiatement le nom et le prénom
             $this->db->runQuery(
                 "UPDATE Utilisateur
-             SET nom = ?, prenom = ?, email = ?
+             SET nom = ?, prenom = ?
              WHERE id = ?",
-                [$nom, $prenom, $email, $userId]
+                [$nom, $prenom, $userId]
             );
 
             $this->session->set('user_nom', $nom);
             $this->session->set('user_prenom', $prenom);
 
-            $this->session->set(
-                'profileSuccess',
-                'Votre profil a été modifié avec succès !'
-            );
+            // Si l'adresse email a changé
+            if (strcasecmp($email, $ancienEmail) !== 0) {
+                $verificationService = new EmailVerificationService($this->db);
+
+                $token = $verificationService->generateEmailChangeToken(
+                    $userId,
+                    $email
+                );
+
+                $lienVerification = '/profil/email/verification/' . $token;
+
+                $this->session->set(
+                    'profileSuccess',
+                    'Vos informations ont été modifiées. Votre ancienne adresse email est conservée jusqu’à la confirmation de la nouvelle.'
+                );
+
+                $this->session->set('emailChangeLink', $lienVerification);
+            } else {
+                // Annuler une éventuelle demande de changement précédente
+                $this->db->runQuery(
+                    "DELETE FROM EmailChangeToken WHERE user_id = ?",
+                    [$userId]
+                );
+
+                $this->db->runQuery(
+                    "UPDATE Utilisateur
+                 SET pending_email = NULL
+                 WHERE id = ?",
+                    [$userId]
+                );
+
+                $this->session->set('emailChangeLink', null);
+                $this->session->set(
+                    'profileSuccess',
+                    'Votre profil a été modifié avec succès !'
+                );
+            }
         } catch (\Throwable $e) {
             $this->session->set(
                 'profileError',
@@ -300,6 +395,29 @@ class AuthController extends BaseController
 
         $this->app->redirect('/profil');
     }
+
+
+    public function verifyEmailChange(string $token): void
+    {
+        $verificationService = new EmailVerificationService($this->db);
+
+        $success = $verificationService->verifyEmailChangeToken($token);
+
+        if ($success) {
+            $this->session->set(
+                'profileSuccess',
+                'Votre nouvelle adresse email a été confirmée avec succès !'
+            );
+        } else {
+            $this->session->set(
+                'profileError',
+                'Le lien de confirmation est invalide ou a expiré. Vous pouvez demander un nouveau lien.'
+            );
+        }
+
+        $this->app->redirect('/profil');
+    }
+
     public function changePassword(): void
     {
         $userId = (int) $this->session->get('user_id');
@@ -358,6 +476,59 @@ class AuthController extends BaseController
         }
 
         $this->app->redirect('/profil');
+    }
+
+    public function resendVerificationForm(): void
+    {
+        $this->app->render('auth/verification-resend', [
+            'errors' => [],
+            'old' => [],
+            'nonce' => (string) $this->app->get('csp_nonce'),
+        ]);
+    }
+
+    public function resendVerificationLink(): void
+    {
+        $data = $this->app->request()->data;
+        $email = trim($data['email'] ?? '');
+        $errors = [];
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Veuillez saisir une adresse email valide.';
+        }
+
+        if ($errors !== []) {
+            $this->app->render('auth/verification-resend', [
+                'errors' => $errors,
+                'old' => ['email' => $email],
+                'nonce' => (string) $this->app->get('csp_nonce'),
+            ]);
+            return;
+        }
+
+        $user = $this->db->fetchRow(
+            "SELECT id, email_verified_at
+         FROM Utilisateur
+         WHERE email = ? AND actif = 1",
+            [$email]
+        );
+
+        if (!$user || $user['email_verified_at'] !== null) {
+            $this->app->render('auth/verification-result', [
+                'success' => false,
+                'message' => 'Aucun compte non vérifié ne correspond à cette adresse email.',
+            ]);
+            return;
+        }
+
+        $verificationService = new EmailVerificationService($this->db);
+        $token = $verificationService->generateToken((int) $user['id']);
+
+        $this->app->render('auth/verification', [
+            'lienVerification' => '/verification-email/' . $token,
+            'email' => $email,
+            'nonce' => (string) $this->app->get('csp_nonce'),
+        ]);
     }
     public function logout(): void
     {

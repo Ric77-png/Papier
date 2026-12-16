@@ -1,4 +1,3 @@
-
 <?php
 $urlRetour = match ($user_role ?? '') {
     'administrateur' => '/admin/tableau-de-bord',
@@ -24,8 +23,7 @@ $email = (string) ($old['email'] ?? $user['email']);
             <p>Gérez vos informations personnelles et votre sécurité.</p>
         </div>
 
-        <a class="profile-back"
-           href="<?= htmlspecialchars($urlRetour, ENT_QUOTES, 'UTF-8') ?>">
+        <a class="profile-back" href="<?= htmlspecialchars($urlRetour, ENT_QUOTES, 'UTF-8') ?>">
             ← Retour
         </a>
     </header>
@@ -48,6 +46,25 @@ $email = (string) ($old['email'] ?? $user['email']);
             </div>
         </div>
     <?php endif; ?>
+
+
+    <?php if (!empty($emailChangeLink)): ?>
+        <div class="profile-notice profile-notice-success">
+            <span>✉</span>
+            <div>
+                <strong>Confirmation de votre nouvelle adresse</strong>
+                <p>
+                    Votre ancienne adresse est toujours utilisée.
+                    Cliquez sur le lien ci-dessous pour confirmer la nouvelle.
+                    Le lien expire après 30 minutes.
+                </p>
+                <a href="<?= htmlspecialchars($emailChangeLink, ENT_QUOTES, 'UTF-8') ?>">
+                    Confirmer ma nouvelle adresse email
+                </a>
+            </div>
+        </div>
+    <?php endif; ?>
+
 
     <!-- Erreurs de validation du profil -->
     <?php if (!empty($errors)): ?>
@@ -78,36 +95,32 @@ $email = (string) ($old['email'] ?? $user['email']);
 
                 <div class="profile-field">
                     <label for="nom">Nom</label>
-                    <input
-                        type="text"
-                        id="nom"
-                        name="nom"
-                        value="<?= htmlspecialchars($nom, ENT_QUOTES, 'UTF-8') ?>"
-                        required
-                    >
+                    <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom, ENT_QUOTES, 'UTF-8') ?>"
+                        required>
                 </div>
 
                 <div class="profile-field">
                     <label for="prenom">Prénom</label>
-                    <input
-                        type="text"
-                        id="prenom"
-                        name="prenom"
-                        value="<?= htmlspecialchars($prenom, ENT_QUOTES, 'UTF-8') ?>"
-                        required
-                    >
+                    <input type="text" id="prenom" name="prenom"
+                        value="<?= htmlspecialchars($prenom, ENT_QUOTES, 'UTF-8') ?>" required>
                 </div>
 
                 <div class="profile-field profile-field-full">
                     <label for="email">Adresse e-mail</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
-                        required
-                    >
+                    <input type="email" id="email" name="email"
+                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" required>
                 </div>
+
+
+                <?php if (!empty($user['pending_email'])): ?>
+                    <p class="profile-pending-email">
+                        Nouvelle adresse en attente de confirmation :
+                        <strong>
+                            <?= htmlspecialchars($user['pending_email'], ENT_QUOTES, 'UTF-8') ?>
+                        </strong>
+                    </p>
+                <?php endif; ?>
+
 
             </div>
 
@@ -160,50 +173,30 @@ $email = (string) ($old['email'] ?? $user['email']);
                     <label for="ancien_mot_de_passe">
                         Ancien mot de passe
                     </label>
-                    <input
-                        type="password"
-                        id="ancien_mot_de_passe"
-                        name="ancien_mot_de_passe"
-                        autocomplete="current-password"
-                        required
-                    >
+                    <input type="password" id="ancien_mot_de_passe" name="ancien_mot_de_passe"
+                        autocomplete="current-password" required>
                 </div>
 
                 <div class="profile-field">
                     <label for="nouveau_mot_de_passe">
                         Nouveau mot de passe
                     </label>
-                    <input
-                        type="password"
-                        id="nouveau_mot_de_passe"
-                        name="nouveau_mot_de_passe"
-                        minlength="6"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" minlength="6"
+                        autocomplete="new-password" required>
                 </div>
 
                 <div class="profile-field">
                     <label for="confirmation_mot_de_passe">
                         Confirmer le mot de passe
                     </label>
-                    <input
-                        type="password"
-                        id="confirmation_mot_de_passe"
-                        name="confirmation_mot_de_passe"
-                        minlength="6"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <input type="password" id="confirmation_mot_de_passe" name="confirmation_mot_de_passe" minlength="6"
+                        autocomplete="new-password" required>
                 </div>
 
             </div>
 
             <div class="profile-form-footer">
-                <button
-                    type="submit"
-                    class="profile-button profile-button-secondary"
-                >
+                <button type="submit" class="profile-button profile-button-secondary">
                     Modifier mon mot de passe
                 </button>
             </div>

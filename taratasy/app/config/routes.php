@@ -220,9 +220,9 @@ $router->group('/admin', function (Router $router) {
     ]);
 
     $router->get('/evolution-ca', [
-    DashboardController::class,
-    'evolutionCA'
-]);
+        DashboardController::class,
+        'evolutionCA'
+    ]);
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
@@ -233,10 +233,44 @@ $router->group('/profil', function (Router $router) {
     $router->get('', [AuthController::class, 'profileForm']);
     $router->post('', [AuthController::class, 'updateProfile']);
     $router->post('/mot-de-passe', [
+        AuthController::class,
+        'changePassword'
+    ]);
+    $router->get('/email/verification/@token', [
     AuthController::class,
-    'changePassword'
+    'verifyEmailChange'
 ]);
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class
+]);
+
+$router->group('/verification-email', function (Router $router) {
+
+    // Demander un nouveau lien
+    $router->get('/renvoyer', [
+        AuthController::class,
+        'resendVerificationForm'
+    ]);
+
+    $router->post('/renvoyer', [
+        AuthController::class,
+        'resendVerificationLink'
+    ]);
+
+    // Informations sur la vérification
+    $router->get('', [
+        AuthController::class,
+        'verificationInfo'
+    ]);
+
+    // Vérifier l'adresse email avec le token
+    // Toujours laisser cette route à la fin.
+    $router->get('/@token', [
+        AuthController::class,
+        'verifyEmail'
+    ]);
+
+}, [
+    SecurityHeadersMiddleware::class
 ]);
