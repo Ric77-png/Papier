@@ -1,18 +1,56 @@
-<h1>Détail du produit</h1>
+<link rel="stylesheet" href="/css/admin-catalog.css">
 
-<p><strong>Référence :</strong> <?= htmlspecialchars($product['reference'] ?? '-') ?></p>
-<p><strong>Nom :</strong> <?= htmlspecialchars($product['nom']) ?></p>
-<p><strong>Catégorie :</strong> <?= htmlspecialchars($product['categorie_nom']) ?></p>
-<p><strong>Description :</strong> <?= htmlspecialchars($product['description'] ?? '-') ?></p>
-<p><strong>Prix :</strong> <?= htmlspecialchars((string)$product['prix']) ?> Ar</p>
-<p><strong>Quantité en stock :</strong> <?= htmlspecialchars((string)$product['quantite_stock']) ?></p>
-<p><strong>Seuil d'alerte :</strong> <?= htmlspecialchars((string)$product['seuil_alerte']) ?></p>
-<p><strong>Statut :</strong>
-    <?php if ($product['quantite_stock'] <= $product['seuil_alerte']): ?>
-        <span style="color:red;font-weight:bold;">Stock bas</span>
-    <?php else: ?>
-        <span style="color:green;">OK</span>
-    <?php endif; ?>
-</p>
+<main class="admin-catalog-page">
+<header class="admin-page-header">
+    <div>
+        <span class="admin-eyebrow">Administration · Catalogue</span>
+        <h1>Détail du produit</h1>
+        <p>Consultez les informations et la disponibilité de ce produit.</p>
+    </div>
+</header>
 
-<a href="/products">Retour à la liste</a>
+<section class="admin-detail-card">
+    <dl class="admin-detail-grid">
+        <div class="admin-detail-item">
+            <dt>Référence</dt>
+            <dd><?= htmlspecialchars($product['reference'] ?? '-') ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Nom</dt>
+            <dd><?= htmlspecialchars($product['nom']) ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Catégorie</dt>
+            <dd><?= htmlspecialchars($product['categorie_nom']) ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Description</dt>
+            <dd><?= htmlspecialchars($product['description'] ?? '-') ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Prix</dt>
+            <dd><?= htmlspecialchars((string) $product['prix']) ?> Ar</dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Quantité en stock</dt>
+            <dd><?= htmlspecialchars((string) $product['quantite_stock']) ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Seuil d'alerte</dt>
+            <dd><?= htmlspecialchars((string) $product['seuil_alerte']) ?></dd>
+        </div>
+        <div class="admin-detail-item">
+            <dt>Statut</dt>
+            <dd>
+                <?php if ($product['quantite_stock'] <= $product['seuil_alerte']): ?>
+                    <span class="admin-status admin-status-low">Stock bas</span>
+                <?php else: ?>
+                    <span class="admin-status admin-status-ok">Disponible</span>
+                <?php endif; ?>
+            </dd>
+        </div>
+    </dl>
+</section>
+
+<a class="admin-back-link" href="/products">← Retour à la liste des produits</a>
+</main>

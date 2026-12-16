@@ -1,13 +1,3 @@
-<h1>Liste des clients</h1>
-<?php if (($user_role ?? '') === 'administrateur'): ?>
-    <a href="/admin/tableau-de-bord">← Retour au tableau de bord</a>
-<?php endif; ?>
-<p>
-    <a href="/profil">Mon profil</a>
-</p>
-
-<a href="/clients/create">+ Nouveau client</a>
-
 <?php
 /** @var array<string, mixed> $filters */
 /** @var array<string, string> $sortLinks */
@@ -15,83 +5,106 @@
 /** @var int $page */
 /** @var int $totalPages */
 ?>
-<form method="GET" action="/clients" data-list-search style="margin-top: 16px;">
-    <label>Rechercher un client
-        <input type="search" name="q" value="<?= htmlspecialchars((string) ($filters['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Nom, prénom, e-mail, téléphone" data-search-debounce>
-    </label>
-    <label>Créé à partir du
-        <input type="date" name="date_from" value="<?= htmlspecialchars((string) ($filters['date_from'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
-    </label>
-    <label>Jusqu'au
-        <input type="date" name="date_to" value="<?= htmlspecialchars((string) ($filters['date_to'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
-    </label>
-    <input type="hidden" name="sort" value="<?= htmlspecialchars((string) ($sort ?? 'nom'), ENT_QUOTES, 'UTF-8') ?>">
-    <input type="hidden" name="direction" value="<?= htmlspecialchars((string) ($direction ?? 'asc'), ENT_QUOTES, 'UTF-8') ?>">
-    <button type="submit">Rechercher / filtrer</button>
-    <a href="<?= htmlspecialchars($resetUrl ?? '/clients', ENT_QUOTES, 'UTF-8') ?>">Réinitialiser</a>
-</form>
+<link rel="stylesheet" href="/css/admin-catalog.css">
 
-<table border="1">
-    <thead>
-        <tr>
-            <th><a href="<?= htmlspecialchars($sortLinks['id'], ENT_QUOTES, 'UTF-8') ?>">ID ↕</a></th>
-            <th><a href="<?= htmlspecialchars($sortLinks['nom'], ENT_QUOTES, 'UTF-8') ?>">Nom ↕</a></th>
-            <th><a href="<?= htmlspecialchars($sortLinks['prenom'], ENT_QUOTES, 'UTF-8') ?>">Prénom ↕</a></th>
-            <th><a href="<?= htmlspecialchars($sortLinks['email'], ENT_QUOTES, 'UTF-8') ?>">Email ↕</a></th>
-            <th><a href="<?= htmlspecialchars($sortLinks['date'], ENT_QUOTES, 'UTF-8') ?>">Créé le ↕</a></th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php if (empty($clients)): ?>
-            <tr><td colspan="6">Aucun client ne correspond à votre recherche ou à vos filtres.</td></tr>
+<main class="admin-catalog-page">
+    <header class="admin-page-header">
+        <div>
+            <span class="admin-eyebrow">Administration · Comptes</span>
+            <h1>Liste des clients</h1>
+            <p>Consultez et gérez les comptes de vos clients.</p>
+        </div>
+        <a class="admin-button" href="/clients/create">+ Nouveau client</a>
+    </header>
+
+    <nav class="admin-page-actions" aria-label="Actions rapides">
+        <?php if (($user_role ?? '') === 'administrateur'): ?>
+            <a class="admin-button admin-button-secondary" href="/admin/tableau-de-bord">← Tableau de bord</a>
         <?php endif; ?>
-        <?php foreach ($clients as $client): ?>
-            <tr>
-                <td><?= htmlspecialchars($client['id']) ?></td>
-                <td><?= htmlspecialchars($client['nom']) ?></td>
-                <td><?= htmlspecialchars($client['prenom']) ?></td>
-                <td><?= htmlspecialchars($client['email']) ?></td>
-                <td><?= htmlspecialchars((string) $client['date_creation']) ?></td>
-                <td>
-                    <a href="/clients/<?= $client['id'] ?>">Voir</a>
-                    <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
-                    <form method="POST" action="/clients/<?= $client['id'] ?>/delete" style="display:inline;"
-                        onsubmit="return confirm('Supprimer ce client ?');">
-                        <button type="submit">Supprimer</button>
-                    </form>
-                    
-<?php if (($_SESSION['role'] ?? '') === 'administrateur'): ?>
-    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete" style="display:inline;"
-          onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
-        <button type="submit" style="color:red;">Supprimer définitivement</button>
-    </form>
-<?php endif; ?>
+        <a class="admin-button admin-button-secondary" href="/profil">Mon profil</a>
+        <a class="admin-button admin-button-secondary" href="/commandes">Voir les commandes</a>
+       
+    </nav>
 
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        <form method="POST" action="/logout">
-            <button type="submit">Se déconnecter</button>
+    <section class="admin-filter-card">
+        <form class="admin-filter-form" method="GET" action="/clients" data-list-search>
+            <div class="admin-field">
+                <label for="client-search">Rechercher un client</label>
+                <input id="client-search" type="search" name="q" value="<?= htmlspecialchars((string) ($filters['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" placeholder="Nom, prénom, e-mail, téléphone" data-search-debounce>
+            </div>
+            <div class="admin-field">
+                <label for="client-date-from">Créé à partir du</label>
+                <input id="client-date-from" type="date" name="date_from" value="<?= htmlspecialchars((string) ($filters['date_from'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+            </div>
+            <div class="admin-field">
+                <label for="client-date-to">Jusqu'au</label>
+                <input id="client-date-to" type="date" name="date_to" value="<?= htmlspecialchars((string) ($filters['date_to'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-submit-change>
+            </div>
+            <input type="hidden" name="sort" value="<?= htmlspecialchars((string) ($sort ?? 'nom'), ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="direction" value="<?= htmlspecialchars((string) ($direction ?? 'asc'), ENT_QUOTES, 'UTF-8') ?>">
+            <div class="admin-filter-actions">
+                <button class="admin-button" type="submit">Filtrer</button>
+                <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($resetUrl ?? '/clients', ENT_QUOTES, 'UTF-8') ?>">Réinitialiser</a>
+            </div>
         </form>
-        <a href="/commandes">Voir les commandes</a>
-    </tbody>
-</table>
+    </section>
 
-<!-- Pagination -->
-<div>
-    <?php if ($pagination['previous'] !== null): ?>
-        <a href="<?= htmlspecialchars($pagination['previous'], ENT_QUOTES, 'UTF-8') ?>">Précédent</a>
-    <?php endif; ?>
-    <span>Page <?= $page ?> / <?= $totalPages ?></span>
-    <?php if ($pagination['next'] !== null): ?>
-        <a href="<?= htmlspecialchars($pagination['next'], ENT_QUOTES, 'UTF-8') ?>">Suivant</a>
-    <?php endif; ?>
+    <div class="admin-table-wrap">
+        <table class="admin-table admin-client-table">
+            <thead>
+                <tr>
+                    <th><a href="<?= htmlspecialchars($sortLinks['id'], ENT_QUOTES, 'UTF-8') ?>">ID ↕</a></th>
+                    <th><a href="<?= htmlspecialchars($sortLinks['nom'], ENT_QUOTES, 'UTF-8') ?>">Nom ↕</a></th>
+                    <th><a href="<?= htmlspecialchars($sortLinks['prenom'], ENT_QUOTES, 'UTF-8') ?>">Prénom ↕</a></th>
+                    <th><a href="<?= htmlspecialchars($sortLinks['email'], ENT_QUOTES, 'UTF-8') ?>">E-mail ↕</a></th>
+                    <th><a href="<?= htmlspecialchars($sortLinks['date'], ENT_QUOTES, 'UTF-8') ?>">Créé le ↕</a></th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($clients)): ?>
+                    <tr><td class="admin-empty-cell" colspan="6">Aucun client ne correspond à votre recherche ou à vos filtres.</td></tr>
+                <?php endif; ?>
+                <?php foreach ($clients as $client): ?>
+                    <tr>
+                        <td><?= htmlspecialchars((string) $client['id']) ?></td>
+                        <td><?= htmlspecialchars($client['nom']) ?></td>
+                        <td><?= htmlspecialchars($client['prenom']) ?></td>
+                        <td><?= htmlspecialchars($client['email']) ?></td>
+                        <td><?= htmlspecialchars((string) $client['date_creation']) ?></td>
+                        <td>
+                            <div class="admin-row-actions">
+                                <a href="/clients/<?= $client['id'] ?>">Voir</a>
+                                <a href="/clients/<?= $client['id'] ?>/edit">Modifier</a>
+                                <form method="POST" action="/clients/<?= $client['id'] ?>/delete" onsubmit="return confirm('Supprimer ce client ?');">
+                                    <button class="admin-button admin-button-danger" type="submit">Supprimer</button>
+                                </form>
+                                <?php if (($user_role ?? '') === 'administrateur'): ?>
+                                    <form method="POST" action="/clients/<?= $client['id'] ?>/force-delete" onsubmit="return confirm('Supprimer DÉFINITIVEMENT ce client ? Cette action est irréversible.');">
+                                        <button class="admin-button admin-button-danger" type="submit">Suppression définitive</button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 
-     <a href="/products">Voir les produits</a>
-     <a href="/categories">Voir les categories</a>
-</div>
+    <nav class="admin-pagination" aria-label="Pagination des clients">
+        <?php if ($pagination['previous'] !== null): ?>
+            <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($pagination['previous'], ENT_QUOTES, 'UTF-8') ?>">← Précédent</a>
+        <?php else: ?>
+            <span></span>
+        <?php endif; ?>
+        <strong>Page <?= $page ?> / <?= $totalPages ?></strong>
+        <?php if ($pagination['next'] !== null): ?>
+            <a class="admin-button admin-button-secondary" href="<?= htmlspecialchars($pagination['next'], ENT_QUOTES, 'UTF-8') ?>">Suivant →</a>
+        <?php else: ?>
+            <span></span>
+        <?php endif; ?>
+    </nav>
 
-<!-- suppression définitive -->
-
-<script src="/js/list-search.js" defer></script>
+    <script src="/js/list-search.js" defer></script>
+</main>

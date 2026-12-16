@@ -1,19 +1,32 @@
-<h1>Nouvelle catégorie</h1>
+<link rel="stylesheet" href="/css/admin-catalog.css">
 
-<form method="POST" action="/categories" onsubmit="return submitForm(this);">
+<main class="admin-catalog-page">
+<header class="admin-page-header">
     <div>
-        <label for="nom">Nom *</label>
-        <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($old['nom'] ?? '') ?>">
-        <?php if (isset($errors['nom'])): ?><span style="color:red;"><?= $errors['nom'] ?></span><?php endif; ?>
+        <span class="admin-eyebrow">Administration · Catalogue</span>
+        <h1>Nouvelle catégorie</h1>
+        <p>Ajoutez une famille pour mieux organiser les produits.</p>
     </div>
-    <div>
+</header>
+
+<section class="admin-form-card">
+<form class="admin-form-grid" method="POST" action="/categories" onsubmit="return submitForm(this);">
+    <div class="admin-field admin-field-full">
+        <label for="nom">Nom <span aria-hidden="true">*</span></label>
+        <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($old['nom'] ?? '') ?>">
+        <?php if (isset($errors['nom'])): ?><span class="admin-field-error"><?= $errors['nom'] ?></span><?php endif; ?>
+    </div>
+    <div class="admin-field admin-field-full">
         <label for="description">Description</label>
         <textarea id="description" name="description"><?= htmlspecialchars($old['description'] ?? '') ?></textarea>
     </div>
 
-    <button type="submit" id="submit-btn">Créer</button>
-    <a href="/categories">Annuler</a>
+    <div class="admin-form-actions admin-field-full">
+        <a class="admin-button admin-button-secondary" href="/categories">Annuler</a>
+        <button class="admin-button" type="submit" id="submit-btn">Créer la catégorie</button>
+    </div>
 </form>
+</section>
 
 <script>
 function submitForm(form) {
@@ -24,3 +37,4 @@ function submitForm(form) {
     return false;
 }
 </script>
+</main>

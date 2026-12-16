@@ -5,9 +5,20 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Utils\ListQuery;
+use flight\Session;
 
 class CategoryController extends BaseController
 {
+     private Session $session;
+
+    public function __construct(
+        \flight\Engine $app,
+        ?\flight\database\SimplePdo $db,
+        Session $session
+    ) {
+        parent::__construct($app, $db);
+        $this->session = $session;
+    }
     //  LISTE DES PRODUITS
     public function index(): void
     {
@@ -43,6 +54,7 @@ class CategoryController extends BaseController
             'direction' => $direction,
             'sortLinks' => ListQuery::sortLinks('/categories', $queryParams, $sortColumns, $sort, $direction),
             'resetUrl' => '/categories',
+            'user_role' => $this->session->get('user_role'),
         ]);
     }
 
@@ -123,11 +135,7 @@ class CategoryController extends BaseController
     $this->app->redirect('/categories');
 }
 
-public function forceDelete(string $id): void
-{
-    $this->db->runQuery("DELETE FROM Categorie WHERE id = ?", [$id]);
-    $this->app->redirect('/categories');
-}
+
 
       //  ENREGISTRER LA NOUVELLE CATEGORIE
     public function store(): void
@@ -170,5 +178,11 @@ public function forceDelete(string $id): void
         $this->app->redirect('/categories');
     }
     
+
+    public function forceDelete(string $id): void
+{
+    $this->db->runQuery("DELETE FROM Categorie WHERE id = ?", [$id]);
+    $this->app->redirect('/categories');
+}
 
 }

@@ -76,6 +76,7 @@ class ProductController extends BaseController
             'direction' => $direction,
             'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
             'resetUrl' => '/products',
+             'user_role' => $this->session->get('user_role'),
         ]);
     }
 
