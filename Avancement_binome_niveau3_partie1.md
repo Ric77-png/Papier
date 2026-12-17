@@ -131,9 +131,9 @@ Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas
 
 | Test | Résultat attendu | Résultat constaté |
 |---|---|---|
-| Jeton de réinitialisation expiré | Refusé avec un message clair | … |
-| Jeton de réinitialisation déjà utilisé | Refusé | … |
-| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | … |
+| Jeton de réinitialisation expiré | Refusé avec un message clair | lien expiré|
+| Jeton de réinitialisation déjà utilisé | Refusé | Message que le jeton a été déja utilisé et meme si on réinitialise , ca ne marche pas |
+| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | Si un compte existe avec cette adresse, un lien de réinitialisation a été envoyé. |
 | Plusieurs demandes rapprochées | Limite appliquée | … |
 | Accès au journal avec un compte non administrateur | Refus (403) | … |
 | Changement de statut non autorisé par un utilisateur | Refus | … |
@@ -144,21 +144,21 @@ Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas
 
 ## Étape 6 : Jalon de la partie 1
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
-- [ ] `schema.sql` et `seed.sql` à jour
-- [ ] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
+- [x] Dépôt Git propre, avec un historique de commits lisible
+- [x] `README` à jour (installation, lancement, comptes de démonstration, méthode d'envoi des e-mails)
+- [x] `schema.sql` et `seed.sql` à jour
+- [x] Les trois fonctions (mot de passe oublié, vérification de l'e-mail, journal) présentables en démonstration
 
 **Adresse du dernier commit : …**
 
----
+https://github.com/Ric77-png/Papier
 
 ## Usage de l'IA
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
-|---|---|---|---|---|
+|1|deepseek|forgotpassword|verification de la base et controller et views |Nouveau controller , routes, table, view|
 | … | … | … | … | … |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
@@ -181,7 +181,7 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 (ETU 1) | … |
+| Membre 1 (ETU 1) | mot de passe oublié, test, front- end |
 | Membre 2 (ETU 2) | … |
 
 ---
@@ -190,8 +190,12 @@ Une ligne par séance de travail.
 
 **Points réussis :** …
 
-**Difficultés principales :** …
+**Difficultés principales :** mot de passe oublié
 
 **Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
+Notion "mot de passe oublier" créer un nouveau controller car un controller = une responsabilité donc un nouveau table aussi. dans le controller on le stock dans une session, on fait les requetes pour le lien et la reinitialisation , on génere les token  avec des nouveaux fonctions comme : 
+  bin2hex(random_bytes(32));
+hash('sha256', $token);
+et on cree une vue pour le controller
 
 **Points à reprendre avec l'enseignant :** …
