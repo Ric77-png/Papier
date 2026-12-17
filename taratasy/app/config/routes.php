@@ -24,6 +24,8 @@ use App\Controller\CategoryController;
 use App\Controller\DashboardController;
 use App\Controller\ChiffreAffairesController;
 use App\Controller\AdminJournalController;
+use App\Controller\TrashController;
+use App\Controller\ForgotPasswordController;
 
 // ==========================================
 // ROUTES PUBLIQUES
@@ -310,9 +312,26 @@ $router->group('/verification-email', function (Router $router) {
 }, [
     SecurityHeadersMiddleware::class
 ]);
-use App\Controller\ForgotPasswordController;
+
 
 $router->get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'requestForm']);
 $router->post('/mot-de-passe-oublie', [ForgotPasswordController::class, 'request']);
 $router->get('/reinitialiser/@token', [ForgotPasswordController::class, 'resetForm']);
 $router->post('/reinitialiser', [ForgotPasswordController::class, 'reset']);
+
+$router->group('/admin/corbeille', function (Router $router) {
+    $router->get('', [TrashController::class, 'index']);
+    $router->post('/@type/@id/restaurer', [TrashController::class, 'restore']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    AdminMiddleware::class
+]);
+
+$router->group('/admin/corbeille', function (Router $router) {
+    $router->post('/@type/@id/supprimer', [TrashController::class, 'forceDelete']);
+}, [
+    SecurityHeadersMiddleware::class,
+    AuthMiddleware::class,
+    AdminMiddleware::class
+]);
