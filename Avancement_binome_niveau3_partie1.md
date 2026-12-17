@@ -137,8 +137,8 @@ Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas
 | Jeton de réinitialisation déjà utilisé | Refusé | Message que le jeton a été déja utilisé et meme si on réinitialise , ca ne marche pas |
 | Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | Si un compte existe avec cette adresse, un lien de réinitialisation a été envoyé. |
 | Plusieurs demandes rapprochées | Limite appliquée | … |
-| Accès au journal avec un compte non administrateur | Refus (403) | … |
-| Changement de statut non autorisé par un utilisateur | Refus | … |
+| Accès au journal avec un compte non administrateur | Refus (403) | message forbidden |
+| Changement de statut non autorisé par un utilisateur | Refus | message forbidden|
 
 **Autres tests réalisés :** …
 
@@ -184,7 +184,7 @@ Une ligne par séance de travail.
 | Membre | Principales contributions |
 |---|---|
 | Membre 1 (ETU 1) | mot de passe oublié, test, front- end |
-| Membre 2 (ETU 2) | … |
+| Membre 2 (ETU 2) | verification de l'email, enregistrement des donnees sensibles auditlog |
 
 ---
 
@@ -192,12 +192,13 @@ Une ligne par séance de travail.
 
 **Points réussis :** …
 
-**Difficultés principales :** mot de passe oublié
+**Difficultés principales :** mot de passe oublié, generation des tokens pours les emails
 
 **Notion de sécurité mieux comprise après cette partie, expliquée avec les mots du binôme :** …
 Notion "mot de passe oublier" créer un nouveau controller car un controller = une responsabilité donc un nouveau table aussi. dans le controller on le stock dans une session, on fait les requetes pour le lien et la reinitialisation , on génere les token  avec des nouveaux fonctions comme : 
   bin2hex(random_bytes(32));
 hash('sha256', $token);
-et on cree une vue pour le controller
+et on cree une vue pour le controller  
+Pour verifier un email, il faut leurs attribuer a chacun un token, generer pas un service dedie et integrer dans le controller
 
 **Points à reprendre avec l'enseignant :** …
