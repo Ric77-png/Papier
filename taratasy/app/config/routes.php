@@ -274,3 +274,9 @@ $router->group('/verification-email', function (Router $router) {
 }, [
     SecurityHeadersMiddleware::class
 ]);
+use App\Controller\ForgotPasswordController;
+
+$router->get('/mot-de-passe-oublie', [ForgotPasswordController::class, 'requestForm']);
+$router->post('/mot-de-passe-oublie', [ForgotPasswordController::class, 'request']);
+$router->get('/reinitialiser/@token', [ForgotPasswordController::class, 'resetForm']);
+$router->post('/reinitialiser', [ForgotPasswordController::class, 'reset']);

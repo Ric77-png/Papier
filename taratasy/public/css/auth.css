@@ -224,6 +224,23 @@ body {
     margin-top: 5px;
 }
 
+.alert-info {
+    color: #075F58;
+    background: #E9FAF5;
+    border: 1px solid #BCEAE1;
+}
+
+.auth-recovery-card {
+    max-width: 500px;
+}
+
+.auth-field-error {
+    color: var(--error-text);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
 /* Bas de carte */
 
 .auth-footer {

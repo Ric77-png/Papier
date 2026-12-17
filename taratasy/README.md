@@ -217,3 +217,8 @@ Projet **Taratasy** — application de gestion de papeterie.
 path = Path("/mnt/data/README.md")
 path.write_text(content, encoding="utf-8")
 print(f"README créé : {path}")
+
+
+**TEST DE MOT DE PASSE oublié:** 
+- Verifier le lien envoyé dans app/log/emails.log.
+- Copier coller le /reinitialiser/{token} pour réinitialiser le mot de passe.
