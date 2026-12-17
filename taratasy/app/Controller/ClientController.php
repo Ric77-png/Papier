@@ -8,6 +8,7 @@ use App\Controller\BaseController;
 use App\Utils\ListQuery;
 
 use flight\Session;
+use App\services\AuditLogService;
 
 class ClientController extends BaseController
 {
@@ -75,7 +76,7 @@ class ClientController extends BaseController
              ORDER BY {$orderBy}, id ASC LIMIT ? OFFSET ?",
             array_merge($params, [$perPage, $offset])
         );
-        
+
         $queryParams = ['q' => $q, 'date_from' => $dateFrom, 'date_to' => $dateTo, 'sort' => $sort, 'direction' => $direction];
         $pagination = [
             'previous' => $page > 1 ? ListQuery::url('/clients', array_merge($queryParams, ['page' => $page - 1])) : null,
@@ -166,7 +167,7 @@ class ClientController extends BaseController
     {
         $client = $this->db->fetchRow(
             "SELECT * FROM Utilisateur 
-             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL" ,
+             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL",
             [$id]
         );
 
@@ -186,7 +187,7 @@ class ClientController extends BaseController
     {
         $client = $this->db->fetchRow(
             "SELECT * FROM Utilisateur 
-             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL" ,
+             WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL",
             [$id]
         );
 
@@ -253,23 +254,88 @@ class ClientController extends BaseController
         $this->app->redirect('/clients');
     }
 
-    
-public function destroy(string $id): void
-{
-    $this->db->runQuery(
-        "UPDATE Utilisateur SET deleted_at = ? WHERE id = ? AND role = 'utilisateur'",
-        [$this->now(), $id]
-    );
-    $this->app->redirect('/clients');
-}
+
+    public function destroy(string $id): void
+    {
+        $client = $this->db->fetchRow(
+            "SELECT id, nom, prenom
+         FROM Utilisateur
+         WHERE id = ? AND role = 'utilisateur' AND deleted_at IS NULL",
+            [$id]
+        );
+
+        if (!$client) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->db->runQuery(
+            "UPDATE Utilisateur SET deleted_at = ? WHERE id = ?",
+            [$this->now(), $id]
+        );
+
+        $audit = new AuditLogService($this->db, $this->session);
+
+        $audit->enregistrer(
+            'SUPPRESSION_LOGIQUE',
+            'Utilisateur',
+            (int) $client['id'],
+            'Suppression logique du client : ' . $client['prenom'] . ' ' . $client['nom']
+        );
+
+        $this->app->redirect('/clients');
+    }
 
 
-public function forceDelete(string $id): void
-{
-    $this->db->runQuery(
-        "DELETE FROM Utilisateur WHERE id = ? AND role = 'utilisateur'",
-        [$id]
-    );
-    $this->app->redirect('/clients');
-}
+    public function forceDelete(string $id): void
+    {
+        $client = $this->db->fetchRow(
+            "SELECT id, nom, prenom
+         FROM Utilisateur
+         WHERE id = ? AND role = 'utilisateur'",
+            [$id]
+        );
+
+        if (!$client) {
+            $this->app->notFound();
+            return;
+        }
+
+        // Vérifier si le client possède des commandes
+        $commande = $this->db->fetchRow(
+            "SELECT id
+         FROM Commande
+         WHERE utilisateur_id = ?
+         LIMIT 1",
+            [$id]
+        );
+
+        if ($commande) {
+            $this->session->set(
+                'error',
+                'Impossible de supprimer définitivement ce client : il possède une ou plusieurs commandes.'
+            );
+
+            $this->app->redirect('/clients');
+            return;
+        }
+
+        // Suppression définitive
+        $this->db->runQuery(
+            "DELETE FROM Utilisateur WHERE id = ? AND role = 'utilisateur'",
+            [$id]
+        );
+
+        // Enregistrement dans AuditLog
+        $audit = new AuditLogService($this->db, $this->session);
+
+        $audit->enregistrer(
+            'SUPPRESSION_DEFINITIVE',
+            'Utilisateur',
+            (int) $client['id'],
+            'Suppression définitive du client : ' . $client['prenom'] . ' ' . $client['nom']
+        );
+
+        $this->app->redirect('/clients');
+    }
 }

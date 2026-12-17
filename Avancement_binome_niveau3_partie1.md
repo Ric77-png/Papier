@@ -90,19 +90,20 @@ Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table `AuditLog` ajoutée au schéma | [ ] | … | … |
-| Connexions échouées enregistrées | [ ] | … | … |
-| Suppressions (logiques et définitives) enregistrées | [ ] | … | … |
-| Changements de rôle enregistrés | [ ] | … | … |
-| Écran `/admin/journal` réservé à l'administrateur | [ ] | … | … |
-| Liste paginée avec filtre par action, utilisateur et date | [ ] | … | … |
-| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ] | … | … |
+| Table `AuditLog` ajoutée au schéma | [x] | 17-12-26 | ETU 2 |
+| Connexions échouées enregistrées | [x] | 17-12-26 | ETU 2 |
+| Suppressions (logiques et définitives) enregistrées | [x] | 17-12-26 | ETU 2 |
+| Changements de rôle enregistrés | [x] | 17-12-26 | ETU 2 |
+| Écran `/admin/journal` réservé à l'administrateur | [x] | 17-12-26 | ETU 2 |
+| Liste paginée avec filtre par action, utilisateur et date | [x] | 17-12-26 | ETU 2 |
+| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [x] | 17-12-26 | ETU 2 |
 
 **Liste des actions journalisées et justification de chacune :**
 
 | Action | Raison de la journaliser |
 |---|---|
-| … | … |
+| Supprimer un produit |  |
+| Supprimer un Un client |  |
 
 ---
 
@@ -110,16 +111,17 @@ Un utilisateur n'a pas acces a la liste des ses commandes si son email n'est pas
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ ] | … | … |
-| Enregistrement automatique à chaque changement de statut | [ ] | … | … |
-| Affichage chronologique dans le détail d'une commande | [ ] | … | … |
+| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [x] | 17-12-26 | ETU 2 |
+| Enregistrement automatique à chaque changement de statut | [x] | 17-12-26 | ETU 2 |
+| Affichage chronologique dans le détail d'une commande | [x] | 17-12-26 | ETU 2 |
 | Transitions de statut autorisées définies et contrôlées côté serveur | [ ] | … | … |
 
 **Transitions autorisées (à compléter) :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
-| … | … | … |
+| en attente | annnuler, en preparation | admin, gestionnaire |
+| en preparation | annnuler, valider | admin, gestionnaire |
 
 ---
 

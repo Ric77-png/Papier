@@ -23,6 +23,11 @@
         <?php endif; ?>
         <a class="admin-button admin-button-secondary" href="/profil">Mon profil</a>
         <a class="admin-button admin-button-secondary" href="/commandes">Voir les commandes</a>
+         <form method="POST" action="/logout">
+            <button type="submit" class="action-link action-logout">
+                Se déconnecter
+            </button>
+        </form>
 
     </nav>
 
