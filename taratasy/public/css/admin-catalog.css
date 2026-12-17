@@ -582,6 +582,11 @@
     color: #762D40;
 }
 
+.dashboard-link-trash .dashboard-link-icon {
+    background: #FCE5EA;
+    color: #762D40;
+}
+
 .dashboard-link-copy {
     display: flex;
     flex: 1;
@@ -1027,6 +1032,66 @@
     font-size: 0.87rem;
     font-weight: 800;
     line-height: 1.5;
+}
+
+/* Corbeille */
+
+.trash-section {
+    margin: 0 0 30px;
+}
+
+.trash-section .revenue-section-title {
+    margin-bottom: 12px;
+}
+
+.trash-section .revenue-section-title h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trash-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px dashed #BCA6DF;
+    border-radius: 20px;
+    background: #F1EAFE;
+    color: #49317A;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    font-size: 0.78rem;
+    line-height: 1;
+}
+
+.trash-table {
+    min-width: 680px;
+}
+
+.trash-table .admin-row-actions {
+    min-width: 230px;
+}
+
+.trash-table .admin-row-actions form {
+    display: inline-flex;
+}
+
+.trash-table .admin-row-actions .admin-button {
+    min-height: 35px;
+    padding: 7px 11px;
+    font-size: 0.76rem;
+}
+
+.trash-empty-state {
+    padding: 22px;
+    border: 1px dashed #CDBBE7;
+    border-radius: 16px;
+    background: #FFFDF5;
+    color: var(--admin-muted);
+    font-size: 0.9rem;
+    text-align: center;
 }
 
 @media (max-width: 1000px) {
