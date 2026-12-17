@@ -7,6 +7,7 @@ namespace Tests\Unit;
 use App\Controller\ProductController;
 use flight\database\SimplePdo;
 use flight\Engine;
+use flight\Session;
 use flight\util\Collection;
 use PHPUnit\Framework\TestCase;
 
@@ -30,8 +31,15 @@ class ProductControllerTest extends TestCase
 
         $db = $this->getMockBuilder(SimplePdo::class)
             ->disableOriginalConstructor()
-            ->onlyMethods(['fetchAll'])
+            ->onlyMethods(['fetchAll', 'fetchField'])
             ->getMock();
+        $db->expects($this->once())
+            ->method('fetchField')
+            ->with($this->callback(static function (string $sql): bool {
+                return str_contains($sql, 'p.quantite_stock <= p.seuil_alerte')
+                    && str_contains($sql, 'p.deleted_at IS NULL');
+            }))
+            ->willReturn(3);
         $calls = 0;
         $db->expects($this->exactly(2))
             ->method('fetchAll')
@@ -57,10 +65,18 @@ class ProductControllerTest extends TestCase
                 return $data['filters'] === ['q' => 'stylo', 'category' => '4', 'status' => 'low']
                     && $data['sort'] === 'nom'
                     && $data['direction'] === 'desc'
+                    && $data['lowStockCount'] === 3
                     && str_contains($data['sortLinks']['prix'], 'q=stylo')
                     && str_contains($data['sortLinks']['prix'], 'category=4');
             }));
 
-        (new ProductController($app, $db))->index();
+        $session = new Session([
+            'start_session' => false,
+            'test_mode' => true,
+            'test_session_id' => 'product-index-test',
+        ]);
+        $session->set('user_role', 'gestionnaire');
+
+        (new ProductController($app, $db, $session))->index();
     }
 }

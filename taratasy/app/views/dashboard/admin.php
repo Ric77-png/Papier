@@ -18,6 +18,27 @@
         <a class="admin-button admin-button-secondary" href="/profil">Mon profil</a>
     </header>
 
+    <?php if ($commandesEnRetard > 0): ?>
+        <section class="dashboard-orders-section" role="alert">
+            <div class="dashboard-section-heading">
+                <div>
+                    <span class="admin-eyebrow">Attention requise</span>
+                    <h2>⚠ Commandes en retard</h2>
+                    <p>
+                        <?= $commandesEnRetard ?>
+                        commande<?= $commandesEnRetard > 1 ? 's' : '' ?>
+                        <?= $commandesEnRetard > 1 ? 'ont dépassé' : 'a dépassé' ?>
+                        la date de livraison prévue.
+                    </p>
+                </div>
+
+                <a class="admin-button admin-button-danger" href="/admin/commandes-en-retard">
+                    Voir les commandes →
+                </a>
+            </div>
+        </section>
+    <?php endif; ?>
+
     <section class="dashboard-links" aria-label="Raccourcis d'administration">
         <a class="dashboard-link-card dashboard-link-sales" href="/admin/chiffre-affaires">
             <span class="dashboard-link-icon" aria-hidden="true">↗</span>

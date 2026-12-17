@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="/css/admin-catalog.css">
+<?php /** @var int $lowStockCount */ ?>
 
 <main class="admin-catalog-page">
 <header class="admin-page-header">
@@ -11,6 +12,24 @@
     <a class="admin-button" href="/products/create">+ Nouveau produit</a>
 <?php endif; ?>
 </header>
+
+<?php if (in_array($user_role ?? '', ['gestionnaire', 'administrateur'], true) && $lowStockCount > 0): ?>
+    <section class="dashboard-orders-section dashboard-stock-alert" role="alert">
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="admin-eyebrow">Attention requise</span>
+                <h2>⚠ Stocks bas</h2>
+                <p>
+                    <?= (int) $lowStockCount ?> produit<?= $lowStockCount > 1 ? 's sont' : ' est' ?>
+                    au niveau ou sous <?= $lowStockCount > 1 ? 'leur' : 'son' ?> seuil d'alerte.
+                </p>
+            </div>
+            <a class="admin-button admin-button-danger" href="/products?status=low">
+                Voir les produits concernés →
+            </a>
+        </div>
+    </section>
+<?php endif; ?>
 
 <?php
 /** @var array<string, mixed> $filters */
