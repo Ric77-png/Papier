@@ -70,6 +70,14 @@
             </span>
             <span class="dashboard-link-arrow" aria-hidden="true">→</span>
         </a>
+        <a class="dashboard-link-card dashboard-link-trash" href="/admin/corbeille">
+            <span class="dashboard-link-icon" aria-hidden="true">▣</span>
+            <span class="dashboard-link-copy">
+                <strong>Corbeille</strong>
+                <span>Restaurer ou supprimer les éléments archivés</span>
+            </span>
+            <span class="dashboard-link-arrow" aria-hidden="true">→</span>
+        </a>
     </section>
 
     <section class="dashboard-orders-section">
