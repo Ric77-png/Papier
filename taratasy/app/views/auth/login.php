@@ -61,7 +61,11 @@ $old = $old ?? [];
             <div class="auth-footer">
                 <p>Pas encore de compte ?</p>
                 <a href="/register">Créer un compte</a>
+                <a href="/mot-de-passe-oublie" >Mot de passe oublié ?</a>
             </div>
+
+               
+
 
         </section>
 

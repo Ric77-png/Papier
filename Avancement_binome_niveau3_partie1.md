@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (user git) | Ric77-png |
+| ETU 1 (numéro étudiant du membre 1) | 4308 |
+| Membre 2 (user git) | Anjasoa06 |
+| ETU 2 (numéro étudiant du membre 2) | 4369 |
+| Contexte choisi (gargote, papeterie, autre) | papeterie |
+| Nom du projet | Taratasy |
+| Adresse du dépôt Git | https://github.com/Ric77-png/Papier |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -22,11 +22,11 @@
 
 ## Prérequis : niveau 2 validé
 
-- [ ] Produits, commandes et lignes de commande fonctionnent, avec le total recalculé
-- [ ] Tri, recherche et filtres fonctionnent côté serveur
-- [ ] La suppression logique (`deleted_at`) fonctionne
-- [ ] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
-- [ ] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
+- [x] Produits, commandes et lignes de commande fonctionnent, avec le total recalculé
+- [x] Tri, recherche et filtres fonctionnent côté serveur
+- [x] La suppression logique (`deleted_at`) fonctionne
+- [x] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
+- [x] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
 
 **Points du niveau 2 encore fragiles à corriger avant de continuer :** …
 
@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Mot de passe oublié | À faire | … |
+| 1 | Mot de passe oublié | Terminé | 16/12/26 |
 | 2 | Vérification de l'adresse e-mail | À faire | … |
 | 3 | Journal des actions sensibles | À faire | … |
 | 4 | Historique des changements de statut des commandes | À faire | … |
@@ -49,23 +49,27 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Page de demande de réinitialisation | [ ] | … | … |
-| Jeton aléatoire stocké avec une date d'expiration | [ ] | … | … |
-| Lien de réinitialisation envoyé (envoi réel ou simulé) | [ ] | … | … |
-| Page de saisie du nouveau mot de passe | [ ] | … | … |
-| Jeton à usage unique, invalidé après emploi | [ ] | … | … |
-| Message identique que le compte existe ou non | [ ] | … | … |
-| Limite du nombre de demandes par adresse ou par période | [ ] | … | … |
+| Page de demande de réinitialisation | [x] | 16/12/26 | ETU 1 |
+| Jeton aléatoire stocké avec une date d'expiration | [x] | 16/12/26 | ETU 1 |
+| Lien de réinitialisation envoyé (envoi réel ou simulé) | [x] | 16/12/26 | ETU 1 |
+| Page de saisie du nouveau mot de passe | [x] | 16/12/26 | ETU 1 |
+| Jeton à usage unique, invalidé après emploi | [x] | 16/12/26 | ETU 1 |
+| Message identique que le compte existe ou non | [x] | 16/12/26 | ETU 1 |
+| Limite du nombre de demandes par adresse ou par période | [x] | 16/12/26 | ETU 1 |
 
 **Choix à justifier :**
 
-- Durée de validité du jeton et raison de ce choix : …
-- Jeton stocké en clair ou haché, avec la raison : …
-- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : …
+- Durée de validité du jeton et raison de ce choix : 30 minutes parce que c'est assez long pour que l'utilisateur clique sur le lien
+
+- Jeton stocké en clair ou haché, avec la raison : 
+Jeton haché car si la base est compromise, le jeton brut est pas lisible
+
+- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : 
+Envoi stimulé dans app/log/email.log
 
 **Explication en 3 lignes : pourquoi le jeton doit expirer et ne servir qu'une fois :**
 
-…
+Pour la sécurité , car un jeton a usage unique empeche qu'un lien deja utilisé soit rejoué pour reprendre controle d'un compte
 
 ---
 
