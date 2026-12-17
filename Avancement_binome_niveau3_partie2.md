@@ -49,19 +49,19 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Écran de la corbeille (éléments dont `deleted_at` est rempli) | [ ] | … | … |
-| Restauration d'un élément | [ ] | … | … |
-| Suppression définitive depuis la corbeille, réservée à l'administrateur | [ ] | … | … |
-| Restauration et suppression définitive écrites dans le journal | [ ] | … | … |
-| Règle appliquée aux données liées lors d'une restauration | [ ] | … | … |
+| Écran de la corbeille (éléments dont `deleted_at` est rempli) | [X] | 17/12/26 | ETU 1 |
+| Restauration d'un élément | [x] | 17/12/26 | ETU 1 |
+| Suppression définitive depuis la corbeille, réservée à l'administrateur | [x] | 17/12/26 | ETU 1 |
+| Restauration et suppression définitive écrites dans le journal | [x] | 17/12/26 | ETU 1 |
+| Règle appliquée aux données liées lors d'une restauration | [x] | 17/12/26 | ETU 1 |
 
 **Règle retenue pour les données liées (exemple : restaurer un client restaure-t-il ses commandes ?) et justification :**
-
+Restaurer un client ne restaure pas ses commandes car chaque entité gère son propre deleted at.
 …
 
 **Question à trancher et réponse du binôme : faut-il vider la corbeille automatiquement après un certain délai ? Pourquoi ?**
 
-…
+Non , vider la corbeille automatiquement est inutile car le but de corbeille est de garder les informations supprimés accidentellement ou qq chose comme ca.
 
 ---
 
