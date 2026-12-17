@@ -69,21 +69,66 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Alerte de stock bas, avec un seuil défini | [ ] | … | … |
-| Alerte de commandes en retard | [ ] | … | … |
-| Alertes affichées avec un texte et une icône, pas la couleur seule | [ ] | … | … |
-| Lien de chaque alerte vers la liste filtrée correspondante | [ ] | … | … |
-| Calcul des alertes réalisé côté base de données | [ ] | … | … |
+| Alerte de stock bas, avec un seuil défini | [x] | 17-12-26 | ETU 2|
+| Alerte de commandes en retard | [x] | 17-12-26 | ETU 2 |
+| Alertes affichées avec un texte et une icône, pas la couleur seule | [x] | 17-12-26 | ETU 2 |
+| Lien de chaque alerte vers la liste filtrée correspondante | [x] | 17-12-26 | ETU 2 |
+| Calcul des alertes réalisé côté base de données | [x] | 17-12-26 | ETU 2 |
 
 **Définitions retenues :**
 
-- Seuil de stock bas (valeur fixe ou propre à chaque produit) : …
-- Critère d'une commande en retard : …
+- Seuil de stock bas (valeur fixe ou propre à chaque produit) : valeur propre a chaque produit
+- Critère d'une commande en retard : la date actuelle depasse la date de livraison prevue
 
 **Requête SQL de l'alerte de stock bas (à coller) :**
 
 ```sql
-…
+ if (in_array($userRole, ['gestionnaire', 'administrateur'], true)) {
+            $lowStockCount = (int) $this->db->fetchField(
+                "SELECT COUNT(*)
+                 FROM Produit p
+                 JOIN Categorie c ON p.categorie_id = c.id
+                 WHERE p.actif = 1
+                   AND p.deleted_at IS NULL
+                   AND c.deleted_at IS NULL
+                   AND p.quantite_stock <= p.seuil_alerte"
+            );
+        }
+
+        $query = $this->app->request()->query->getData();
+        $q = ListQuery::text($query, 'q');
+        $categoryId = ListQuery::text($query, 'category', 12);
+        if ($categoryId !== '' && !ctype_digit($categoryId)) {
+            $categoryId = '';
+        }
+        $status = ListQuery::text($query, 'status', 12);
+        if (!in_array($status, ['', 'available', 'low'], true)) {
+            $status = '';
+        }
+        $sortColumns = [
+            'reference' => 'p.reference',
+            'nom' => 'p.nom',
+            'categorie' => 'c.nom',
+            'prix' => 'p.prix',
+            'stock' => 'p.quantite_stock',
+        ];
+        [$sort, $direction, $orderBy] = ListQuery::sort($query, $sortColumns, 'nom');
+        $where = ['p.actif = 1', 'p.deleted_at IS NULL', 'c.deleted_at IS NULL'];
+        $params = [];
+        if ($q !== '') {
+            $where[] = '(p.nom LIKE ? OR p.reference LIKE ? OR p.description LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like);
+        }
+        if ($categoryId !== '') {
+            $where[] = 'p.categorie_id = ?';
+            $params[] = $categoryId;
+        }
+        if ($status === 'low') {
+            $where[] = 'p.quantite_stock <= p.seuil_alerte';
+        } elseif ($status === 'available') {
+            $where[] = 'p.quantite_stock > p.seuil_alerte';
+        }
 ```
 
 ---
