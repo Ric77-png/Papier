@@ -23,6 +23,7 @@ use App\Controller\ProductController;
 use App\Controller\CategoryController;
 use App\Controller\DashboardController;
 use App\Controller\ChiffreAffairesController;
+use App\Controller\AdminJournalController;
 
 // ==========================================
 // ROUTES PUBLIQUES
@@ -81,14 +82,37 @@ $router->group('/clients', function (Router $router) {
 // ROUTES COMMANDES
 // ==========================================
 
+// ==========================================
+// ROUTES COMMANDES
+// ==========================================
+
 $router->group('/commandes', function (Router $router) {
-
     $router->get('', [CommandeController::class, 'index']);
-    $router->get('/create', [CommandeController::class, 'create']);
-    $router->post('', [CommandeController::class, 'store']);
-    $router->get('/@id', [CommandeController::class, 'show']);
-    $router->post('/@id/annuler', [CommandeController::class, 'cancelByManager']);
 
+    $router->get('/create', [CommandeController::class, 'create']);
+
+    $router->post('', [CommandeController::class, 'store']);
+
+    // Historique : avant la route dynamique /@id
+    $router->get('/historique-statuts', [
+        CommandeController::class,
+        'historiqueStatuts'
+    ]);
+
+    $router->post('/@id/statut', [
+        CommandeController::class,
+        'changerStatut'
+    ]);
+
+    $router->post('/@id/annuler', [
+        CommandeController::class,
+        'cancelByManager'
+    ]);
+
+    $router->get('/@id', [
+        CommandeController::class,
+        'show'
+    ]);
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
@@ -203,7 +227,9 @@ $router->group('/accueil', function (Router $router) {
     AuthMiddleware::class
 ]);
 
+
 $router->group('/admin', function (Router $router) {
+
     $router->get('/tableau-de-bord', [
         DashboardController::class,
         'index'
@@ -223,11 +249,19 @@ $router->group('/admin', function (Router $router) {
         DashboardController::class,
         'evolutionCA'
     ]);
+
+    // Journal d'activité : administrateur uniquement
+    $router->get('/journal', [
+        AdminJournalController::class,
+        'index'
+    ]);
+
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
     AdminMiddleware::class
 ]);
+
 
 $router->group('/profil', function (Router $router) {
     $router->get('', [AuthController::class, 'profileForm']);
@@ -237,9 +271,9 @@ $router->group('/profil', function (Router $router) {
         'changePassword'
     ]);
     $router->get('/email/verification/@token', [
-    AuthController::class,
-    'verifyEmailChange'
-]);
+        AuthController::class,
+        'verifyEmailChange'
+    ]);
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class

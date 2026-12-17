@@ -207,6 +207,15 @@ class CommandeController extends BaseController
                     [$data['utilisateur_id'], $sousTotal]
                 );
                 $commandeId = (int) $db->lastInsertId();
+                // Enregistrer le statut initial dans l'historique
+                $acteurId = $this->getUserId();
+
+                $db->runQuery(
+                    "INSERT INTO HistoriqueStatutCommande
+        (commande_id, ancien_statut, nouveau_statut, utilisateur_id)
+     VALUES (?, NULL, 'en_attente', ?)",
+                    [$commandeId, $acteurId]
+                );
 
                 // 2. Ligne de commande
                 $db->runQuery(
@@ -316,9 +325,11 @@ class CommandeController extends BaseController
             return;
         }
 
-        $this->db->runQuery(
-            "UPDATE Commande SET statut = ? WHERE id = ? AND statut = 'en_attente'",
-            ['annulee', $id]
+        $this->changerStatutAvecHistorique(
+            (int) $id,
+            'annulee',
+            $this->getUserId(),
+            'en_attente'
         );
 
         $this->app->redirect('/commandes/' . rawurlencode($id));
@@ -450,6 +461,65 @@ class CommandeController extends BaseController
             'lignes' => $lignes,
         ]);
     }
+
+
+    /**
+     * Modifie le statut d'une commande et enregistre son historique.
+     */
+    private function changerStatutAvecHistorique(
+        int $commandeId,
+        string $nouveauStatut,
+        ?int $utilisateurId,
+        ?string $statutAttendu = null
+    ): bool {
+        return $this->db->transaction(
+            function ($db) use ($commandeId, $nouveauStatut, $utilisateurId, $statutAttendu): bool {
+                $commande = $db->fetchRow(
+                    "SELECT statut FROM Commande WHERE id = ?",
+                    [$commandeId]
+                );
+
+                if (!$commande) {
+                    return false;
+                }
+
+                $ancienStatut = (string) $commande['statut'];
+
+                // Vérifier le statut attendu, si nécessaire
+                if (
+                    $statutAttendu !== null
+                    && $ancienStatut !== $statutAttendu
+                ) {
+                    return false;
+                }
+
+                // Ne pas enregistrer un changement inexistant
+                if ($ancienStatut === $nouveauStatut) {
+                    return false;
+                }
+
+                $db->runQuery(
+                    "UPDATE Commande SET statut = ? WHERE id = ?",
+                    [$nouveauStatut, $commandeId]
+                );
+
+                $db->runQuery(
+                    "INSERT INTO HistoriqueStatutCommande
+                    (commande_id, ancien_statut, nouveau_statut, utilisateur_id)
+                 VALUES (?, ?, ?, ?)",
+                    [
+                        $commandeId,
+                        $ancienStatut,
+                        $nouveauStatut,
+                        $utilisateurId
+                    ]
+                );
+
+                return true;
+            }
+        );
+    }
+
 
 
     /**
@@ -738,17 +808,200 @@ class CommandeController extends BaseController
             return;
         }
 
-        $this->db->runQuery(
-            "UPDATE Commande
-             SET statut = 'annulee'
-             WHERE id = ?
-               AND utilisateur_id = ?
-               AND statut = 'en_attente'",
+        // Vérifier que la commande appartient bien au client
+// et enregistrer son annulation.
+        $commande = $this->db->fetchRow(
+            "SELECT id FROM Commande
+     WHERE id = ?
+       AND utilisateur_id = ?
+       AND statut = 'en_attente'",
             [$id, $userId]
         );
 
+        if ($commande) {
+            $this->changerStatutAvecHistorique(
+                (int) $id,
+                'annulee',
+                $userId,
+                'en_attente'
+            );
+        }
+
         $this->app->redirect('/accueil/mes-commandes');
     }
+
+
+
+    public function changerStatut(string $id): void
+    {
+        $role = $this->session->get('user_role');
+
+        if (!in_array($role, ['administrateur', 'gestionnaire'], true)) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $data = $this->app->request()->data;
+
+        // Vérification CSRF
+        $submittedToken = $data['csrf_token'] ?? null;
+        $sessionToken = $this->session->get('csrf_token');
+
+        if (
+            !is_string($submittedToken)
+            || !is_string($sessionToken)
+            || !hash_equals($sessionToken, $submittedToken)
+        ) {
+            $this->app->redirect('/commandes/' . rawurlencode($id));
+            return;
+        }
+
+        // Transitions autorisées
+        $transitions = [
+            'en_attente' => ['validee', 'annulee'],
+            'validee' => ['en_preparation', 'annulee'],
+            'en_preparation' => ['terminee'],
+            'terminee' => [],
+            'annulee' => [],
+        ];
+
+        $nouveauStatut = trim($data['statut'] ?? '');
+
+        $commande = $this->db->fetchRow(
+            "SELECT statut FROM Commande WHERE id = ?",
+            [$id]
+        );
+
+        if (!$commande) {
+            $this->app->redirect('/commandes');
+            return;
+        }
+
+        $ancienStatut = $commande['statut'];
+
+        if (
+            !in_array(
+                $nouveauStatut,
+                $transitions[$ancienStatut] ?? [],
+                true
+            )
+        ) {
+            $this->app->redirect('/commandes/' . rawurlencode($id));
+            return;
+        }
+
+        $this->changerStatutAvecHistorique(
+            (int) $id,
+            $nouveauStatut,
+            $this->getUserId(),
+            $ancienStatut
+        );
+
+        $this->app->redirect('/commandes/' . rawurlencode($id));
+    }
+
+
+
+
+    public function historiqueStatuts(): void
+    {
+        $role = $this->session->get('user_role');
+
+        if (!in_array($role, ['administrateur', 'gestionnaire'], true)) {
+            $this->app->redirect('/');
+            return;
+        }
+
+        $statuts = [
+            'en_attente',
+            'validee',
+            'en_preparation',
+            'terminee',
+            'annulee'
+        ];
+
+        $query = $this->app->request()->query->getData();
+
+        $filtres = [
+            'statut' => trim($query['statut'] ?? ''),
+            'commande' => trim($query['commande'] ?? ''),
+            'utilisateur' => trim($query['utilisateur'] ?? ''),
+            'date_debut' => trim($query['date_debut'] ?? ''),
+            'date_fin' => trim($query['date_fin'] ?? ''),
+        ];
+
+        $conditions = [];
+        $params = [];
+
+        if (in_array($filtres['statut'], $statuts, true)) {
+            $conditions[] = 'h.nouveau_statut = ?';
+            $params[] = $filtres['statut'];
+        }
+
+        if ($filtres['commande'] !== '' && ctype_digit($filtres['commande'])) {
+            $conditions[] = 'h.commande_id = ?';
+            $params[] = (int) $filtres['commande'];
+        }
+
+        if ($filtres['utilisateur'] !== '') {
+            $conditions[] = "(
+            u.nom LIKE ?
+            OR u.prenom LIKE ?
+            OR (u.prenom || ' ' || u.nom) LIKE ?
+        )";
+
+            $recherche = '%' . $filtres['utilisateur'] . '%';
+            array_push($params, $recherche, $recherche, $recherche);
+        }
+
+        if (
+            $filtres['date_debut'] !== ''
+            && preg_match('/^\d{4}-\d{2}-\d{2}$/', $filtres['date_debut'])
+        ) {
+            $conditions[] = 'date(h.date_changement) >= date(?)';
+            $params[] = $filtres['date_debut'];
+        }
+
+        if (
+            $filtres['date_fin'] !== ''
+            && preg_match('/^\d{4}-\d{2}-\d{2}$/', $filtres['date_fin'])
+        ) {
+            $conditions[] = 'date(h.date_changement) <= date(?)';
+            $params[] = $filtres['date_fin'];
+        }
+
+        $sql = "
+        SELECT
+            h.id,
+            h.commande_id,
+            h.ancien_statut,
+            h.nouveau_statut,
+            h.date_changement,
+            COALESCE(
+                u.prenom || ' ' || u.nom,
+                'Utilisateur supprimé'
+            ) AS utilisateur
+        FROM HistoriqueStatutCommande h
+        LEFT JOIN Utilisateur u
+            ON u.id = h.utilisateur_id
+    ";
+
+        if (!empty($conditions)) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+
+        $sql .= ' ORDER BY h.date_changement DESC, h.id DESC';
+
+        $historique = $this->db->fetchAll($sql, $params);
+
+        $this->app->render('commandes/historique', [
+            'historique' => $historique,
+            'filtres' => $filtres,
+            'statuts' => $statuts,
+            'nonce' => (string) $this->app->get('csp_nonce'),
+        ]);
+    }
+
 
 
 }

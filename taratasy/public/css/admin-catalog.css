@@ -836,6 +836,29 @@
     }
 }
 
+.order-status-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.order-status-actions form {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .order-status-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .order-status-actions form,
+    .order-status-actions button {
+        width: 100%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .admin-catalog-page *,
     .admin-catalog-page *::before,

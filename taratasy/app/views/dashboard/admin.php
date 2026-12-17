@@ -3,10 +3,10 @@
 ?>
 
 <link rel="stylesheet" href="/css/admin-catalog.css">
-                <a>
- <form method="POST" action="/logout">
-            <button class="admin-button admin-button-danger" type="submit">Se déconnecter</button>
-        </form>
+<a>
+    <form method="POST" action="/logout">
+        <button class="admin-button admin-button-danger" type="submit">Se déconnecter</button>
+    </form>
 </a>
 <main class="admin-catalog-page admin-dashboard-page">
     <header class="admin-page-header">
@@ -27,7 +27,7 @@
             </span>
             <span class="dashboard-link-arrow" aria-hidden="true">→</span>
         </a>
-      
+
         <a class="dashboard-link-card dashboard-link-pending" href="/admin/commandes-en-attente">
             <span class="dashboard-link-icon" aria-hidden="true">◷</span>
             <span class="dashboard-link-copy">
@@ -36,6 +36,16 @@
             </span>
             <span class="dashboard-link-arrow" aria-hidden="true">→</span>
         </a>
+
+        <a class="dashboard-link-card dashboard-link-sales" href="/admin/journal">
+            <span class="dashboard-link-icon" aria-hidden="true">◷</span>
+            <span class="dashboard-link-copy">
+                <strong>Journal d'activité</strong>
+                <span>Consulter l'historique des actions administratives</span>
+            </span>
+            <span class="dashboard-link-arrow" aria-hidden="true">→</span>
+        </a>
+
         <a class="dashboard-link-card dashboard-link-clients" href="/clients">
             <span class="dashboard-link-icon" aria-hidden="true">♧</span>
             <span class="dashboard-link-copy">
@@ -61,7 +71,7 @@
             <span class="dashboard-link-arrow" aria-hidden="true">→</span>
         </a>
     </section>
-   
+
     <section class="dashboard-orders-section">
         <div class="dashboard-section-heading">
             <div>
@@ -102,9 +112,14 @@
                                     'UTF-8'
                                 ) ?></td>
                                 <td><?= htmlspecialchars($commande['date_commande'], ENT_QUOTES, 'UTF-8') ?></td>
-                                <td><strong class="dashboard-order-amount"><?= number_format((float) $commande['montant_total'], 0, ',', ' ') ?> Ar</strong></td>
-                                <td><span class="dashboard-order-status"><?= htmlspecialchars($commande['statut'], ENT_QUOTES, 'UTF-8') ?></span></td>
-                                <td><a class="dashboard-order-detail" href="/commandes/<?= (int) $commande['id'] ?>">Voir la commande →</a></td>
+                                <td><strong
+                                        class="dashboard-order-amount"><?= number_format((float) $commande['montant_total'], 0, ',', ' ') ?>
+                                        Ar</strong></td>
+                                <td><span
+                                        class="dashboard-order-status"><?= htmlspecialchars($commande['statut'], ENT_QUOTES, 'UTF-8') ?></span>
+                                </td>
+                                <td><a class="dashboard-order-detail" href="/commandes/<?= (int) $commande['id'] ?>">Voir la
+                                        commande →</a></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

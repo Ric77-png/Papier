@@ -1,0 +1,267 @@
+
+.historique-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px 24px;
+    color: #173B4D;
+}
+
+.historique-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.historique-subtitle {
+    color: #087F73;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.historique-header h1 {
+    margin: 8px 0;
+    font-family: 'Patrick Hand', 'Segoe Print', cursive;
+    font-size: 34px;
+}
+
+.historique-header p,
+.historique-card-header p {
+    margin: 0;
+    color: #58717C;
+}
+
+.historique-back {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 12px;
+    background: #DCCBFA;
+    color: #173B4D;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.historique-back:hover {
+    background: #CBB3F3;
+}
+
+.historique-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #DCE8E3;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(23, 59, 77, 0.06);
+}
+
+.historique-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    background: #FFF9D9;
+    border-bottom: 1px solid #F0E8C5;
+}
+
+.historique-card-header h2 {
+    margin: 0 0 5px;
+    font-family: 'Patrick Hand', 'Segoe Print', cursive;
+    font-size: 25px;
+}
+
+.historique-icon {
+    font-size: 30px;
+}
+
+.historique-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.historique-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.historique-table th {
+    padding: 16px;
+    background: #F2FAF8;
+    color: #173B4D;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.historique-table td {
+    padding: 16px;
+    border-bottom: 1px solid #EAF0ED;
+    font-size: 14px;
+}
+
+.historique-table tbody tr:hover {
+    background: #FFFCF0;
+}
+
+.historique-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.statut-badge,
+.historique-initial {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.statut-ancien {
+    background: #F5B7C5;
+    color: #71394B;
+}
+
+.statut-nouveau {
+    background: #B9F0E5;
+    color: #075C52;
+}
+
+.historique-initial {
+    background: #FFF4A8;
+    color: #665500;
+}
+
+.historique-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.historique-empty > span {
+    font-size: 42px;
+}
+
+.historique-empty h3 {
+    margin: 12px 0 7px;
+    font-family: 'Patrick Hand', 'Segoe Print', cursive;
+    font-size: 25px;
+}
+
+.historique-empty p {
+    margin: 0;
+    color: #58717C;
+}
+
+
+.historique-filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 22px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCE8E3;
+}
+
+.filtre-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filtre-champ label {
+    color: #173B4D;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.filtre-champ input,
+.filtre-champ select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #DCE8E3;
+    border-radius: 9px;
+    background: #FFFEF8;
+    color: #173B4D;
+    font: inherit;
+}
+
+.filtre-champ input:focus,
+.filtre-champ select:focus {
+    outline: 2px solid #36DCC8;
+    outline-offset: 1px;
+}
+
+.filtre-actions {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.historique-filtrer,
+.historique-reset {
+    min-height: 42px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.historique-filtrer {
+    background: #087F73;
+    color: #FFFFFF;
+}
+
+.historique-reset {
+    display: inline-flex;
+    align-items: center;
+    background: #DCCBFA;
+    color: #173B4D;
+}
+
+@media (max-width: 650px) {
+    .historique-filtres {
+        padding: 16px;
+        grid-template-columns: 1fr;
+    }
+
+    .filtre-actions {
+        align-items: stretch;
+    }
+
+    .filtre-actions > * {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 650px) {
+    .historique-page {
+        padding: 20px 12px;
+    }
+
+    .historique-header {
+        align-items: flex-start;
+    }
+
+    .historique-header h1 {
+        font-size: 29px;
+    }
+
+    .historique-card-header {
+        padding: 17px;
+    }
+
+    .historique-table th,
+    .historique-table td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}

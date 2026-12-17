@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Controller\BaseController;
 use flight\Session;
 use App\services\EmailVerificationService;
+use App\services\AuditLogService;
 
 class AuthController extends BaseController
 {
@@ -136,6 +137,7 @@ class AuthController extends BaseController
         $password = $data['mot_de_passe'] ?? '';
 
         $errors = [];
+        $user = null;
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
             $errors['connexion'] = 'Email ou mot de passe incorrect.';
@@ -173,12 +175,23 @@ class AuthController extends BaseController
             }
         }
 
+        // Enregistrer la tentative échouée
+        $audit = new AuditLogService($this->db, $this->session);
+
+        $audit->enregistrer(
+            'CONNEXION_ECHOUEE',
+            'Utilisateur',
+            isset($user['id']) ? (int) $user['id'] : null,
+            'Tentative de connexion échouée'
+        );
+
         // Afficher les erreurs de connexion
         $this->app->render('auth/login', [
             'errors' => $errors,
             'old' => ['email' => $email],
         ]);
     }
+
 
 
 
