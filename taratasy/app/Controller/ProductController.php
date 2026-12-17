@@ -23,6 +23,20 @@ class ProductController extends BaseController
     //  LISTE DES PRODUITS
     public function index(): void
     {
+        $userRole = $this->session->get('user_role');
+        $lowStockCount = 0;
+        if (in_array($userRole, ['gestionnaire', 'administrateur'], true)) {
+            $lowStockCount = (int) $this->db->fetchField(
+                "SELECT COUNT(*)
+                 FROM Produit p
+                 JOIN Categorie c ON p.categorie_id = c.id
+                 WHERE p.actif = 1
+                   AND p.deleted_at IS NULL
+                   AND c.deleted_at IS NULL
+                   AND p.quantite_stock <= p.seuil_alerte"
+            );
+        }
+
         $query = $this->app->request()->query->getData();
         $q = ListQuery::text($query, 'q');
         $categoryId = ListQuery::text($query, 'category', 12);
@@ -77,7 +91,8 @@ class ProductController extends BaseController
             'direction' => $direction,
             'sortLinks' => ListQuery::sortLinks('/products', $queryParams, $sortColumns, $sort, $direction),
             'resetUrl' => '/products',
-            'user_role' => $this->session->get('user_role'),
+            'user_role' => $userRole,
+            'lowStockCount' => $lowStockCount,
         ]);
     }
 

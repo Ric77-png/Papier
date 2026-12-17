@@ -616,6 +616,21 @@
 .dashboard-orders-section {
     margin-top: 10px;
 }
+.dashboard-stock-alert {
+    padding: 18px 22px;
+    border: 1px solid #EAB0BE;
+    border-radius: 19px;
+    background: #FFF4F6;
+    box-shadow: var(--admin-shadow);
+}
+.dashboard-stock-alert .dashboard-section-heading {
+    align-items: center;
+    margin: 0;
+}
+.dashboard-stock-alert .dashboard-section-heading p {
+    margin: 7px 0 0;
+    color: var(--admin-muted);
+}
 
 .dashboard-section-heading {
     display: flex;

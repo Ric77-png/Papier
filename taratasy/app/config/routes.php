@@ -258,6 +258,8 @@ $router->group('/admin', function (Router $router) {
         'index'
     ]);
 
+    $router->get('/commandes-en-retard', [DashboardController::class, 'commandesEnRetard']);
+
 }, [
     SecurityHeadersMiddleware::class,
     AuthMiddleware::class,
